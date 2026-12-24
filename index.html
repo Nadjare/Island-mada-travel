@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Island Mada Travel - Voyages Authentiques à Madagascar</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-   <style>
+<style>
     /* ===== RESET & BASE ===== */
     * {
         margin: 0;
@@ -16,9 +16,10 @@
 
     html { scroll-behavior: smooth; }
 
+    /* ===== FOND GLOBAL — PLUS SOMBRE (Destinations/Services) ===== */
     body {
         background:
-            linear-gradient(rgba(26, 26, 26, 0.72), rgba(26, 26, 26, 0.82)),
+            linear-gradient(rgba(15, 15, 15, 0.88), rgba(15, 15, 15, 0.92)),
             url('back.jpg') center/cover no-repeat fixed;
         background-color: #1a1a1a;
         color: #f5f5f5;
@@ -321,11 +322,11 @@
         .menu-toggle { width: 40px; height: 40px; font-size: 1.1rem; }
     }
 
-    /* ===== HERO — PHOTO DE PLAGE ===== */
+    /* ===== HERO — PHOTO DE PLAGE PLUS CLAIRE ===== */
     .hero {
         min-height: 100vh;
         display: flex; align-items: center;
-        background: linear-gradient(rgba(26, 26, 26, 0.75), rgba(26, 26, 26, 0.85)),
+        background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
                     url('plage.jpg');
         background-size: cover;
         background-position: center;
@@ -359,7 +360,7 @@
         padding: 0 10px;
     }
 
-    /* ===== FEATURES — DISPOSITION TRIANGULAIRE (3 CADRES) ===== */
+    /* ===== FEATURES — TRIANGLE DESKTOP + MOBILE ===== */
     .hero-features {
         display: flex;
         flex-wrap: wrap;
@@ -375,33 +376,13 @@
         max-width: 300px;
     }
 
-    /* Le 2e cadre (Culture Vivante) est décalé vers le bas pour créer le triangle */
+    /* 2e cadre décalé vers le bas → triangle */
     .hero-features .feature-card:nth-child(2) {
         transform: translateY(30px);
     }
 
     .hero-features .feature-card:nth-child(2):hover {
         transform: translateY(25px);
-    }
-
-    @media (max-width: 768px) {
-        .hero-features {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 15px;
-            padding: 5px 20px 20px;
-            margin: 40px -20px;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-        .hero-features::-webkit-scrollbar { display: none; }
-        .hero-features .feature-card {
-            flex: 0 0 80%;
-            max-width: none;
-            scroll-snap-align: center;
-            transform: none !important;
-        }
     }
 
     .feature-card {
@@ -433,6 +414,99 @@
     .feature-icon { font-size: 2.2rem; color: var(--color-gold); margin-bottom: 20px; }
     .feature-card h3 { font-size: 1.2rem; margin-bottom: 15px; color: var(--color-light); }
     .feature-card p { color: #cccccc; font-size: 0.9rem; line-height: 1.6; }
+
+    /* MOBILE : triangle compact — 3 cadres côte à côte */
+    @media (max-width: 768px) {
+        .hero-features {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 25px 0;
+            padding: 0 5px;
+            overflow: visible;
+        }
+
+        .hero-features .feature-card {
+            flex: 1 1 0;
+            max-width: none;
+            padding: 12px 8px;
+            border-radius: 12px;
+        }
+
+        .hero-features .feature-card:nth-child(2) {
+            transform: translateY(18px);
+        }
+
+        .hero-features .feature-card:nth-child(2):hover {
+            transform: translateY(15px);
+        }
+
+        .feature-icon {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card h3 {
+            font-size: 0.72rem;
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .feature-card p {
+            font-size: 0.62rem;
+            line-height: 1.35;
+        }
+    }
+
+    /* PETITS MOBILES : encore plus compact */
+    @media (max-width: 480px) {
+        .hero {
+            min-height: auto;
+            padding: 50px 0 30px;
+        }
+
+        .hero-title {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .hero-features {
+            gap: 6px;
+            margin: 15px 0;
+        }
+
+        .hero-features .feature-card {
+            padding: 9px 5px;
+            border-radius: 10px;
+        }
+
+        .hero-features .feature-card:nth-child(2) {
+            transform: translateY(14px);
+        }
+
+        .feature-icon {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .feature-card h3 {
+            font-size: 0.62rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 0.55rem;
+            line-height: 1.25;
+        }
+    }
 
     /* ===== BOUTONS ===== */
     .btn {
@@ -828,9 +902,9 @@
     .service-card h3 { font-size: 1.2rem; color: var(--color-light); margin-bottom: 15px; }
     .service-card p { color: #bbbbbb; font-size: 0.9rem; line-height: 1.6; }
 
-    /* ===== CONTACT — PHOTO DE PLAGE ===== */
+    /* ===== CONTACT — PHOTO DE PLAGE PLUS CLAIRE ===== */
     .contact {
-        background: linear-gradient(rgba(26, 26, 26, 0.75), rgba(26, 26, 26, 0.85)),
+        background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
                     url('plage.jpg');
         background-size: cover;
         background-position: center;
