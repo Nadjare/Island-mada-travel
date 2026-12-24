@@ -16,10 +16,10 @@
 
     html { scroll-behavior: smooth; }
 
-    /* ===== FOND GLOBAL — PLUS SOMBRE (Destinations/Services) ===== */
+    /* ===== FOND GLOBAL — ADAPTATIF ===== */
     body {
         background:
-            linear-gradient(rgba(15, 15, 15, 0.88), rgba(15, 15, 15, 0.92)),
+            linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
             url('back.jpg') center/cover no-repeat fixed;
         background-color: #1a1a1a;
         color: #f5f5f5;
@@ -28,8 +28,14 @@
         min-height: 100vh;
     }
 
+    /* MOBILE : image adaptée à l'écran, centrée, même clarté */
     @media (max-width: 768px) {
-        body { background-attachment: scroll; }
+        body {
+            background:
+                linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
+                url('back.jpg') center center/cover no-repeat scroll;
+            background-color: #1a1a1a;
+        }
     }
 
     img { max-width: 100%; height: auto; display: block; }
@@ -75,14 +81,35 @@
 
     .logo { display: flex; align-items: center; gap: 12px; }
 
+    /* ===== LOGO — TOUJOURS ROND PARFAIT ===== */
     .logo-icon {
-        width: 50px; height: 50px;
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        min-height: 50px;
+        max-width: 50px;
+        max-height: 50px;
         border-radius: 50%;
         overflow: hidden;
-        display: flex; align-items: center; justify-content: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        aspect-ratio: 1 / 1;
+        position: relative;
     }
 
-    .logo-image { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .logo-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        display: block;
+    }
 
     .logo-text { display: flex; flex-direction: column; }
     .logo-title { font-size: 1.4rem; font-weight: 800; color: var(--color-light); line-height: 1.1; }
@@ -305,7 +332,14 @@
 
     @media (max-width: 768px) {
         .header-spacer { height: 70px; }
-        .logo-icon { width: 45px; height: 45px; }
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            min-height: 45px;
+            max-width: 45px;
+            max-height: 45px;
+        }
         .logo-title { font-size: 1.2rem; }
         .logo-tagline { font-size: 0.7rem; }
         .menu-toggle { width: 45px; height: 45px; font-size: 1.2rem; }
@@ -314,7 +348,14 @@
 
     @media (max-width: 480px) {
         .header-spacer { height: 65px; }
-        .logo-icon { width: 40px; height: 40px; }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            min-height: 40px;
+            max-width: 40px;
+            max-height: 40px;
+        }
         .logo-title { font-size: 1rem; }
         .logo-tagline { font-size: 0.65rem; }
         .mobile-controls { gap: 10px; }
@@ -327,15 +368,16 @@
         min-height: 100vh;
         display: flex; align-items: center;
         background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
-                    url('plage.jpg');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
+                    url('plage.jpg') center/cover no-repeat fixed;
         padding: 80px 0;
     }
 
     @media (max-width: 768px) {
-        .hero { background-attachment: scroll; padding: 60px 0; }
+        .hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
+                        url('plage.jpg') center center/cover no-repeat scroll;
+            padding: 60px 0;
+        }
     }
 
     .hero-content { max-width: 900px; text-align: center; margin: 0 auto; padding: 20px; }
@@ -376,7 +418,6 @@
         max-width: 300px;
     }
 
-    /* 2e cadre décalé vers le bas → triangle */
     .hero-features .feature-card:nth-child(2) {
         transform: translateY(30px);
     }
@@ -905,14 +946,14 @@
     /* ===== CONTACT — PHOTO DE PLAGE PLUS CLAIRE ===== */
     .contact {
         background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
-                    url('plage.jpg');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
+                    url('plage.jpg') center/cover no-repeat fixed;
     }
 
     @media (max-width: 768px) {
-        .contact { background-attachment: scroll; }
+        .contact {
+            background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
+                        url('plage.jpg') center center/cover no-repeat scroll;
+        }
     }
 
     .contact-grid {
