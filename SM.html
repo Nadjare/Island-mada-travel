@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island Mada Travel - Côte Est & Sainte-Marie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* ===== FOND GLOBAL ===== */
+        body {
+            background:
+                linear-gradient(rgba(15, 15, 15, 0.45), rgba(15, 15, 15, 0.55)),
+                url('back-cote-est.jpg') center/cover no-repeat fixed;
+            background-color: #1a1a1a;
+            color: #f5f5f5;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background:
+                    linear-gradient(rgba(15, 15, 15, 0.35), rgba(15, 15, 15, 0.45)),
+                    url('back-cote-est.jpg') center/contain no-repeat scroll,
+                    url('back-cote-est.jpg') center/cover no-repeat scroll;
+            }
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PALETTE CÔTE EST & SAINTE-MARIE ===== */
+        :root {
+            --color-primary: #1d3557;
+            --color-secondary: #e9c46a;
+            --color-accent: #2a9d8f;
+            --color-dark: #0a1a2a;
+            --color-light: #f1faee;
+            --color-gold: #f4a261;
+            --color-turquoise: #1d3557;
+            --color-ocean: #457b9d;
+            --color-sand: #e9c46a;
+        }
+
+        /* ===== HEADER ===== */
+        #header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            background:
+                linear-gradient(rgba(10, 26, 42, 0.75), rgba(10, 26, 42, 0.85)),
+                url('header-bg.jpg') center/cover no-repeat;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 12px 5%;
+            border-bottom: 3px solid var(--color-primary);
+            box-shadow: 0 5px 20px rgba(29, 53, 87, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 65px;
+            gap: 15px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .logo:hover { transform: scale(1.03); }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            min-width: 45px; min-height: 45px;
+            max-width: 45px; max-height: 45px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            border: 2px solid var(--color-sand);
+            box-shadow: 0 0 12px rgba(29, 53, 87, 0.6);
+        }
+
+        .logo-image {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+
+        .logo-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+            white-space: nowrap;
+        }
+
+        .logo-tagline {
+            font-size: 0.68rem;
+            color: var(--color-sand);
+            margin-top: 2px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        /* ===== NAV DESKTOP ===== */
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 992px) { .nav-desktop { display: none; } }
+
+        .nav-link {
+            color: #ffffff;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.82rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--color-sand);
+            background: rgba(233, 196, 106, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active { color: var(--color-sand); font-weight: 700; }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px; left: 50%;
+            transform: translateX(-50%);
+            width: 28px; height: 3px;
+            background: linear-gradient(90deg, var(--color-sand), var(--color-accent));
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(233, 196, 106, 0.5);
+        }
+
+        /* ===== LANGUE DESKTOP ===== */
+        .language-desktop-btn {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.35), rgba(69, 123, 157, 0.35));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            min-width: 78px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(29, 53, 87, 0.4);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .language-desktop-btn:hover {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.55), rgba(69, 123, 157, 0.55));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(29, 53, 87, 0.6);
+            border-color: var(--color-primary);
+        }
+
+        .language-selector { position: relative; }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%; right: 0;
+            width: 220px;
+            background: rgba(10, 26, 42, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+            opacity: 0; visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--color-primary);
+            z-index: 1001;
+        }
+
+        .language-selector:hover .language-dropdown {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+
+        .language-option {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 15px;
+            color: #ffffff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .language-option:hover {
+            background: linear-gradient(90deg, rgba(29, 53, 87, 0.3), rgba(233, 196, 106, 0.2));
+            transform: translateX(8px);
+            border-left: 3px solid var(--color-sand);
+        }
+
+        .language-option.active {
+            background: linear-gradient(90deg, rgba(29, 53, 87, 0.4), rgba(233, 196, 106, 0.3));
+            color: var(--color-sand);
+            font-weight: 700;
+            border-left: 3px solid var(--color-sand);
+        }
+
+        .flag-icon {
+            width: 25px; height: 25px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--color-sand);
+        }
+
+        /* ===== CONTROLES MOBILE ===== */
+        .mobile-controls { display: none; align-items: center; gap: 15px; }
+        @media (max-width: 992px) { .mobile-controls { display: flex; } }
+
+        .language-mobile-btn {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.35), rgba(69, 123, 157, 0.35));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            padding: 9px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex; align-items: center; gap: 7px;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            min-width: 62px; justify-content: center;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .language-mobile-btn:hover {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.55), rgba(69, 123, 157, 0.55));
+            transform: scale(1.05);
+            border-color: var(--color-primary);
+        }
+
+        .menu-toggle {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            width: 45px; height: 45px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(29, 53, 87, 0.5);
+        }
+
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+            box-shadow: 0 6px 20px rgba(29, 53, 87, 0.7);
+            background: linear-gradient(135deg, var(--color-ocean), var(--color-primary));
+        }
+
+        /* ===== MENU MOBILE ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 100%; max-width: 380px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 26, 42, 0.98), rgba(69, 123, 157, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 100px 35px 35px;
+            box-shadow: -5px 0 30px rgba(29, 53, 87, 0.4);
+            transition: right 0.4s ease;
+            z-index: 999;
+            overflow-y: auto;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .close-menu {
+            position: absolute;
+            top: 30px; right: 30px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(29, 53, 87, 0.5);
+        }
+
+        .close-menu:hover {
+            transform: rotate(180deg);
+            background: linear-gradient(135deg, var(--color-ocean), var(--color-primary));
+        }
+
+        .mobile-nav { list-style: none; margin-bottom: 50px; }
+        .mobile-nav li { margin-bottom: 15px; }
+
+        .mobile-nav a {
+            display: flex; align-items: center; gap: 18px;
+            padding: 18px 22px;
+            background: linear-gradient(90deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.05));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border: 2px solid rgba(29, 53, 87, 0.3);
+            color: #ffffff;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav a.active {
+            background: linear-gradient(90deg, rgba(29, 53, 87, 0.3), rgba(233, 196, 106, 0.15));
+            border-left-color: var(--color-sand);
+            transform: translateX(10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 5px 15px rgba(29, 53, 87, 0.4);
+        }
+
+        .mobile-nav i {
+            width: 28px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--color-sand);
+        }
+
+        /* ===== LANGUE MOBILE ===== */
+        .mobile-language-section {
+            padding: 30px 0;
+            border-top: 2px solid rgba(29, 53, 87, 0.4);
+            border-bottom: 2px solid rgba(233, 196, 106, 0.4);
+            margin-bottom: 35px;
+        }
+
+        .mobile-language-title {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex; align-items: center; gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mobile-language-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .mobile-language-option {
+            display: flex; align-items: center; gap: 15px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.15), rgba(69, 123, 157, 0.15));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid rgba(29, 53, 87, 0.3);
+        }
+
+        .mobile-language-option:hover {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.3), rgba(233, 196, 106, 0.2));
+            transform: translateX(8px);
+            border-color: var(--color-sand);
+            box-shadow: 0 5px 15px rgba(29, 53, 87, 0.4);
+        }
+
+        .mobile-language-option.active {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.4), rgba(233, 196, 106, 0.3));
+            color: var(--color-sand);
+            font-weight: 700;
+            border-left: 5px solid var(--color-sand);
+            border-color: var(--color-sand);
+        }
+
+        .header-spacer { height: 80px; width: 100%; }
+
+        /* ===== RESPONSIVE HEADER ===== */
+        @media (max-width: 992px) {
+            #header { padding: 10px 4%; }
+            .header-content { min-height: 58px; gap: 10px; }
+            .logo-title { font-size: 1rem; }
+            .logo-tagline { font-size: 0.62rem; }
+        }
+
+        @media (max-width: 768px) {
+            #header { padding: 9px 4%; }
+            .logo-icon {
+                width: 42px; height: 42px;
+                min-width: 42px; min-height: 42px;
+                max-width: 42px; max-height: 42px;
+            }
+            .logo-title { font-size: 0.95rem; }
+            .logo-tagline { font-size: 0.58rem; }
+            .header-spacer { height: 68px; }
+        }
+
+        @media (max-width: 480px) {
+            #header { padding: 8px 4%; }
+            .logo-icon {
+                width: 38px; height: 38px;
+                min-width: 38px; min-height: 38px;
+                max-width: 38px; max-height: 38px;
+            }
+            .logo-title { font-size: 0.85rem; letter-spacing: 0.3px; }
+            .logo-tagline { font-size: 0.55rem; }
+            .header-spacer { height: 62px; }
+            .mobile-controls { gap: 8px; }
+            .language-mobile-btn { padding: 7px 10px; font-size: 0.75rem; min-width: 55px; }
+            .menu-toggle { width: 40px; height: 40px; font-size: 1.05rem; }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: auto;
+            display: flex; align-items: center;
+            background: linear-gradient(rgba(29, 53, 87, 0.55), rgba(10, 26, 42, 0.65)),
+                        url('plage.jpg') center/cover no-repeat fixed;
+            padding: 50px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.1));
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background: linear-gradient(rgba(29, 53, 87, 0.55), rgba(10, 26, 42, 0.65)),
+                            url('plage.jpg') center center/cover no-repeat scroll;
+                padding: 30px 0 25px;
+            }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--color-primary), var(--color-sand), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--color-light);
+            margin-bottom: 35px;
+            line-height: 1.6;
+            opacity: 0.95;
+            padding: 0 20px;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FEATURES — TRIANGLE ===== */
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .hero-features .feature-card {
+            flex: 0 1 300px;
+            max-width: 300px;
+        }
+
+        .hero-features .feature-card:nth-child(2) {
+            transform: translateY(30px);
+        }
+
+        .hero-features .feature-card:nth-child(2):hover {
+            transform: translateY(25px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-features {
+                flex-wrap: nowrap;
+                gap: 8px;
+                margin: 20px 0;
+                padding: 0 5px;
+            }
+            .hero-features .feature-card {
+                flex: 1 1 0;
+                max-width: none;
+                padding: 12px 8px;
+                border-radius: 12px;
+            }
+            .hero-features .feature-card:nth-child(2) {
+                transform: translateY(18px);
+            }
+            .feature-icon { font-size: 1.4rem; margin-bottom: 8px; }
+            .feature-card h3 { font-size: 0.72rem; margin-bottom: 6px; line-height: 1.2; }
+            .feature-card p { font-size: 0.62rem; line-height: 1.35; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { min-height: auto; padding: 30px 0 25px; }
+            .hero-title { font-size: 1.6rem; margin-bottom: 12px; }
+            .hero-subtitle { font-size: 0.85rem; margin-bottom: 20px; line-height: 1.4; }
+            .hero-features { gap: 6px; margin: 15px 0; }
+            .hero-features .feature-card { padding: 9px 5px; border-radius: 10px; }
+            .hero-features .feature-card:nth-child(2) { transform: translateY(14px); }
+            .feature-icon { font-size: 1.2rem; margin-bottom: 5px; }
+            .feature-card h3 { font-size: 0.62rem; margin-bottom: 4px; }
+            .feature-card p { font-size: 0.55rem; line-height: 1.25; }
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(233, 196, 106, 0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 5px; height: 100%;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-sand));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 15px 35px rgba(29, 53, 87, 0.4);
+        }
+
+        .feature-icon { font-size: 2.8rem; color: var(--color-sand); margin-bottom: 25px; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 18px; color: var(--color-light); font-weight: 700; }
+        .feature-card p { color: #e0e0e0; font-size: 1rem; line-height: 1.7; font-weight: 300; }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            color: var(--color-light);
+            padding: 18px 35px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-sand);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(29, 53, 87, 0.5);
+            position: relative; overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .btn { padding: 16px 30px; font-size: 1rem; width: 100%; justify-content: center; }
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn:hover::before { left: 100%; }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(29, 53, 87, 0.7);
+            background: linear-gradient(135deg, var(--color-ocean), var(--color-primary));
+            border-color: var(--color-primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 3px solid var(--color-sand);
+            color: var(--color-sand);
+            box-shadow: 0 4px 15px rgba(233, 196, 106, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(233, 196, 106, 0.15);
+            color: var(--color-light);
+            border-color: var(--color-primary);
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: clamp(60px, 7vw, 90px) 0; position: relative; }
+
+        .section-title {
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            text-align: center;
+            margin-bottom: clamp(30px, 5vw, 55px);
+            position: relative;
+            font-weight: 800;
+            color: var(--color-light);
+            padding: 0 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -18px; left: 50%;
+            transform: translateX(-50%);
+            width: 90px; height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-sand), var(--color-accent));
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(29, 53, 87, 0.5);
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto clamp(35px, 5vw, 55px);
+            color: #d4dce0;
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            line-height: 1.6;
+            padding: 0 20px;
+            font-weight: 300;
+        }
+
+        /* ===== INCONTOURNABLES — 4 COLONNES DESKTOP ===== */
+        .incontournables { background: transparent; }
+
+        .incontournables-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .incontournable-card {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 3px solid rgba(233, 196, 106, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .incontournable-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-sand), var(--color-primary), var(--color-sand));
+            z-index: 2;
+        }
+
+        .incontournable-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 36px rgba(233, 196, 106, 0.4);
+        }
+
+        .incontournable-badge {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: linear-gradient(135deg, var(--color-sand), var(--color-primary));
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 25px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 15px rgba(29, 53, 87, 0.5);
+        }
+
+        .incontournable-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .incontournable-card:hover .incontournable-image {
+            transform: scale(1.08);
+        }
+
+        .incontournable-content {
+            padding: 18px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .incontournable-card h3 {
+            font-size: 1.1rem;
+            color: var(--color-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .incontournable-card h3 i {
+            color: var(--color-sand);
+            font-size: 1.2rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .incontournable-subtitle {
+            font-size: 0.82rem;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+
+        .incontournable-card p {
+            color: #d4dce0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+            font-weight: 300;
+        }
+
+        .incontournable-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-sand);
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: all 0.3s ease;
+            padding: 9px 16px;
+            background: linear-gradient(135deg, rgba(233, 196, 106, 0.15), rgba(29, 53, 87, 0.15));
+            border-radius: 8px;
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            width: fit-content;
+            margin-top: auto;
+        }
+
+        .incontournable-link:hover {
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(233, 196, 106, 0.3), rgba(29, 53, 87, 0.3));
+            border-color: var(--color-sand);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(233, 196, 106, 0.4);
+        }
+
+        /* ===== EXCURSIONS — 4 COLONNES DESKTOP ===== */
+        .excursions { background: transparent; }
+
+        .excursions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .excursion-card {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(233, 196, 106, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Carte 11 (Vakona) : span 2 colonnes */
+        .excursions-grid .excursion-card:nth-child(11) {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .excursions-grid .excursion-card:nth-child(11) .excursion-image {
+            width: 40%;
+            height: auto;
+            min-height: 200px;
+            flex-shrink: 0;
+        }
+
+        .excursions-grid .excursion-card:nth-child(11) .excursion-content {
+            width: 60%;
+        }
+
+        .excursion-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-sand));
+            z-index: 2;
+        }
+
+        .excursion-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 35px rgba(29, 53, 87, 0.5);
+        }
+
+        .excursion-badge {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            color: var(--color-light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            box-shadow: 0 3px 10px rgba(29, 53, 87, 0.5);
+        }
+
+        .excursion-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .excursion-card:hover .excursion-image {
+            transform: scale(1.08);
+        }
+
+        .excursion-content {
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .excursion-card h3 {
+            font-size: 1rem;
+            color: var(--color-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .excursion-card h3 i {
+            color: var(--color-sand);
+            font-size: 1.05rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .excursion-card p {
+            color: #d4dce0;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            flex-grow: 1;
+            font-weight: 300;
+        }
+
+        .excursion-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--color-sand);
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            padding: 8px 14px;
+            background: rgba(233, 196, 106, 0.12);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            width: fit-content;
+            margin-top: auto;
+        }
+
+        .excursion-link:hover {
+            gap: 10px;
+            background: rgba(233, 196, 106, 0.25);
+            border-color: var(--color-sand);
+            transform: translateX(5px);
+        }
+
+        /* ===== CARROUSEL DOTS ===== */
+        .carousel-dots {
+            display: none;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+
+        .carousel-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--color-sand);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services { background: transparent; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 15px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(233, 196, 106, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 35px rgba(233, 196, 106, 0.35);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--color-sand);
+            margin-bottom: 22px;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            color: var(--color-light);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #d4dce0;
+            font-size: 0.98rem;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: linear-gradient(rgba(29, 53, 87, 0.55), rgba(10, 26, 42, 0.65)),
+                        url('plage.jpg') center/cover no-repeat fixed;
+        }
+
+        @media (max-width: 768px) {
+            .contact {
+                background: linear-gradient(rgba(29, 53, 87, 0.55), rgba(10, 26, 42, 0.65)),
+                            url('plage.jpg') center center/cover no-repeat scroll;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+            padding: 0 15px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(233, 196, 106, 0.2);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 35px rgba(29, 53, 87, 0.5);
+        }
+
+        .contact-icon {
+            font-size: 2.6rem;
+            color: var(--color-sand);
+            margin-bottom: 22px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.35rem;
+            color: var(--color-light);
+            margin-bottom: 22px;
+            font-weight: 700;
+        }
+
+        .contact-info a {
+            color: #d4dce0;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            padding: 10px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            color: var(--color-sand);
+            background: rgba(233, 196, 106, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .contact-buttons { text-align: center; margin-top: 45px; padding: 0 15px; }
+        .contact-buttons .btn { margin: 0 12px 12px; min-width: 240px; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(10, 26, 42, 0.88);
+            backdrop-filter: blur(10px);
+            padding: 50px 0 25px;
+            border-top: 5px solid var(--color-primary);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-sand), var(--color-accent));
+        }
+
+        .footer-content { max-width: 700px; margin: 0 auto; padding: 0 20px; }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-light);
+            margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 15px;
+        }
+
+        .footer-tagline {
+            color: #d4dce0;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .social-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 30px; }
+
+        .social-link {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.3), rgba(233, 196, 106, 0.2));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-sand);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(233, 196, 106, 0.3);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            color: white;
+            transform: translateY(-8px) scale(1.1);
+            border-color: var(--color-sand);
+        }
+
+        .footer-contact-info { margin-bottom: 25px; }
+        .footer-contact-info p { color: #d4dce0; margin-bottom: 10px; font-size: 1rem; }
+        .footer-contact-info i { color: var(--color-sand); margin-right: 10px; }
+
+        .copyright {
+            color: #a0a8b0;
+            font-size: 0.9rem;
+            margin-top: 35px;
+            padding-top: 22px;
+            border-top: 2px solid rgba(29, 53, 87, 0.4);
+            font-weight: 300;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+        .delay-4 { animation-delay: 0.6s; }
+        .delay-5 { animation-delay: 0.75s; }
+
+        .loading {
+            background: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== TABLETTE (≤992px) ===== */
+        @media (max-width: 992px) {
+            .incontournables-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .excursions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .excursions-grid .excursion-card:nth-child(11) {
+                grid-column: span 2;
+            }
+        }
+
+        /* ===== MOBILE (≤768px) ===== */
+        @media (max-width: 768px) {
+
+            section { padding: 35px 0; }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+                padding: 0 15px;
+            }
+
+            .section-title::after {
+                width: 50px;
+                height: 3px;
+                bottom: -10px;
+            }
+
+            .section-intro {
+                font-size: 0.82rem;
+                margin-bottom: 20px;
+                padding: 0 15px;
+                line-height: 1.5;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 30px 0 25px;
+            }
+
+            .hero-content { padding: 10px; }
+
+            .hero-title {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.78rem;
+                margin-bottom: 15px;
+                line-height: 1.4;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                padding: 0 5px;
+            }
+
+            .hero-features {
+                gap: 6px;
+                margin: 15px 0;
+                padding: 0 5px;
+            }
+
+            .hero-features .feature-card {
+                padding: 8px 5px;
+                border-radius: 10px;
+            }
+
+            .hero-features .feature-card:nth-child(2) {
+                transform: translateY(12px);
+            }
+
+            .feature-icon {
+                font-size: 1.1rem;
+                margin-bottom: 4px;
+            }
+
+            .feature-card h3 {
+                font-size: 0.58rem;
+                margin-bottom: 3px;
+                line-height: 1.1;
+            }
+
+            .feature-card p {
+                font-size: 0.5rem;
+                line-height: 1.2;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .hero .btn {
+                padding: 10px 18px;
+                font-size: 0.78rem;
+            }
+
+            /* INCONTOURNABLES — CARROUSEL HORIZONTAL */
+            .incontournables-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 15px;
+                padding: 5px 15px 20px;
+                margin: 0;
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .incontournables-grid::-webkit-scrollbar { display: none; }
+
+            .incontournables-grid .incontournable-card {
+                flex: 0 0 82%;
+                scroll-snap-align: center;
+                width: auto;
+            }
+
+            .incontournable-image {
+                height: 220px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .incontournable-content { padding: 14px; }
+
+            .incontournable-card h3 {
+                font-size: 1rem;
+                margin-bottom: 6px;
+                gap: 8px;
+            }
+
+            .incontournable-card h3 i { font-size: 1.1rem; }
+
+            .incontournable-subtitle {
+                font-size: 0.75rem;
+                margin-bottom: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .incontournable-card p {
+                font-size: 0.8rem;
+                line-height: 1.4;
+                margin-bottom: 12px;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .incontournable-link {
+                font-size: 0.78rem;
+                padding: 8px 14px;
+                gap: 6px;
+                letter-spacing: 0.4px;
+            }
+
+            .incontournable-badge {
+                font-size: 0.62rem;
+                padding: 5px 10px;
+                top: 10px;
+                right: 10px;
+            }
+
+            #incontournablesDots { display: flex; }
+
+            /* EXCURSIONS — CARROUSEL HORIZONTAL */
+            .excursions-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 15px;
+                padding: 5px 15px 20px;
+                margin: 0;
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .excursions-grid::-webkit-scrollbar { display: none; }
+
+            .excursions-grid .excursion-card {
+                flex: 0 0 82%;
+                scroll-snap-align: center;
+                width: auto;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .excursions-grid .excursion-card:nth-child(11) {
+                grid-column: auto;
+                flex-direction: column;
+            }
+
+            .excursions-grid .excursion-card:nth-child(11) .excursion-image {
+                width: 100%;
+                height: 220px;
+                min-height: 220px;
+            }
+
+            .excursions-grid .excursion-card:nth-child(11) .excursion-content {
+                width: 100%;
+            }
+
+            .excursion-image {
+                height: 220px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .excursion-content { padding: 14px; }
+
+            .excursion-card h3 {
+                font-size: 1rem;
+                margin-bottom: 6px;
+                gap: 8px;
+            }
+
+            .excursion-card h3 i { font-size: 1.1rem; }
+
+            .excursion-card p {
+                font-size: 0.8rem;
+                line-height: 1.4;
+                margin-bottom: 12px;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .excursion-link {
+                font-size: 0.78rem;
+                padding: 8px 14px;
+                gap: 6px;
+                letter-spacing: 0.4px;
+            }
+
+            .excursion-badge {
+                font-size: 0.62rem;
+                padding: 5px 10px;
+                top: 10px;
+                right: 10px;
+            }
+
+            #excursionsDots { display: flex; }
+
+            /* SERVICES — GRILLE 2×3 */
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 0 10px;
+                margin: 0;
+                overflow: visible;
+            }
+
+            .services-grid .service-card {
+                flex: none;
+                width: 100%;
+            }
+
+            .service-card { padding: 14px 10px; }
+
+            .service-icon {
+                font-size: 1.6rem;
+                margin-bottom: 8px;
+            }
+
+            .service-card h3 {
+                font-size: 0.85rem;
+                margin-bottom: 6px;
+                line-height: 1.2;
+            }
+
+            .service-card p {
+                font-size: 0.68rem;
+                line-height: 1.35;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            #servicesDots { display: none; }
+
+            /* CONTACT */
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0 10px;
+                margin-bottom: 20px;
+            }
+
+            .contact-card {
+                padding: 16px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                text-align: left;
+            }
+
+            .contact-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+
+            .contact-card h3 {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+
+            .contact-info { flex: 1; }
+
+            .contact-info a {
+                font-size: 0.85rem;
+                padding: 4px;
+                justify-content: flex-start;
+            }
+
+            .contact-info p {
+                font-size: 0.85rem;
+                text-align: left !important;
+            }
+
+            .contact-buttons {
+                margin-top: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .contact-buttons .btn {
+                margin: 0;
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+
+            /* FOOTER */
+            footer { padding: 25px 0 15px; }
+
+            .footer-logo {
+                font-size: 1.2rem;
+                margin-bottom: 12px;
+            }
+
+            .footer-tagline {
+                font-size: 0.8rem;
+                margin-bottom: 15px;
+                line-height: 1.4;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .social-links { gap: 10px; margin-bottom: 15px; }
+
+            .social-link {
+                width: 38px;
+                height: 38px;
+                font-size: 0.95rem;
+            }
+
+            .footer-contact-info { margin-bottom: 12px; }
+
+            .footer-contact-info p {
+                font-size: 0.8rem;
+                margin-bottom: 6px;
+            }
+
+            .copyright {
+                font-size: 0.72rem;
+                margin-top: 15px;
+                padding-top: 12px;
+            }
+        }
+
+        /* ===== TOUCH ===== */
+        @media (hover: none) {
+            .incontournable-card:hover,
+            .excursion-card:hover,
+            .service-card:hover,
+            .contact-card:hover,
+            .feature-card:hover { transform: none; }
+
+            .incontournable-card:hover .incontournable-image,
+            .excursion-card:hover .excursion-image { transform: none; }
+
+            .feature-card:nth-child(2):hover { transform: translateY(30px); }
+
+            .nav-link:hover,
+            .language-option:hover,
+            .mobile-nav a:hover,
+            .social-link:hover,
+            .contact-info a:hover,
+            .incontournable-link:hover,
+            .excursion-link:hover { background: none; transform: none; }
+
+            .btn:hover, .btn-outline:hover { transform: none; }
+        }
+
+        /* ===== ORIENTATION ===== */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .hero { min-height: 120vh; }
+            .header-spacer { height: 70px; }
+            .mobile-menu { max-height: 100vh; overflow-y: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <img src="logo.png" alt="Island Mada Travel Logo" class="logo-image">
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-title" data-translate="site-title">ISLAND MADA TRAVEL</div>
+                        <div class="logo-tagline" data-translate="site-tagline">Côte Est & Sainte-Marie</div>
+                    </div>
+                </a>
+
+                <div class="nav-desktop">
+                    <nav>
+                        <a href="#home" class="nav-link active" data-translate="nav-home">Accueil</a>
+                        <a href="#incontournables" class="nav-link" data-translate="nav-incontournables">Incontournables</a>
+                        <a href="#excursions" class="nav-link" data-translate="nav-excursions">Excursions</a>
+                        <a href="#services" class="nav-link" data-translate="nav-services">Services</a>
+                        <a href="#contact" class="nav-link" data-translate="nav-contact">Contact</a>
+                    </nav>
+
+                    <div class="language-selector">
+                        <button class="language-desktop-btn">
+                            <i class="fas fa-globe-americas"></i>
+                            <span class="current-lang">FR</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown">
+                            <a href="#" class="language-option active" data-lang="fr">
+                                <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
+                                <span data-translate="lang-fr">Français</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="en">
+                                <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
+                                <span data-translate="lang-en">English</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="de">
+                                <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
+                                <span data-translate="lang-de">Deutsch</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="es">
+                                <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
+                                <span data-translate="lang-es">Español</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="it">
+                                <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
+                                <span data-translate="lang-it">Italiano</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-controls">
+                    <button class="language-mobile-btn" id="mobileLangBtn">
+                        <i class="fas fa-globe-americas"></i>
+                        <span class="current-lang-mobile">FR</span>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MENU MOBILE ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav">
+            <li><a href="#home" class="active" data-translate="nav-home"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="#incontournables" data-translate="nav-incontournables"><i class="fas fa-star"></i> Incontournables</a></li>
+            <li><a href="#excursions" data-translate="nav-excursions"><i class="fas fa-map-marked-alt"></i> Excursions</a></li>
+            <li><a href="#services" data-translate="nav-services"><i class="fas fa-concierge-bell"></i> Services</a></li>
+            <li><a href="#contact" data-translate="nav-contact"><i class="fas fa-phone-alt"></i> Contact</a></li>
+        </ul>
+        <div class="mobile-language-section">
+            <div class="mobile-language-title">
+                <i class="fas fa-language"></i>
+                <span data-translate="select-language">Changer la langue</span>
+            </div>
+            <div class="mobile-language-grid">
+                <a href="#" class="mobile-language-option active" data-lang="fr">
+                    <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
+                    <span data-translate="lang-fr">Français</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="en">
+                    <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
+                    <span data-translate="lang-en">English</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="de">
+                    <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
+                    <span data-translate="lang-de">Deutsch</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="es">
+                    <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
+                    <span data-translate="lang-es">Español</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="it">
+                    <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
+                    <span data-translate="lang-it">Italiano</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title" data-translate="hero-title">Bienvenue sur la Côte Est</h1>
+                <p class="hero-subtitle" data-translate="hero-subtitle">
+                    Découvrez Sainte-Marie et la côte Est de Madagascar : observation des baleines, îles paradisiaques, parcs nationaux et patrimoine historique. Une aventure unique vous attend.
+                </p>
+
+                <div class="hero-features">
+                    <div class="feature-card fade-in delay-1">
+                        <div class="feature-icon"><i class="fas fa-umbrella-beach"></i></div>
+                        <h3 data-translate="feature1-title">Sainte-Marie</h3>
+                        <p data-translate="feature1-desc">L'île aux baleines, ses plages de sable blanc et son histoire de pirates.</p>
+                    </div>
+                    <div class="feature-card fade-in delay-2">
+                        <div class="feature-icon"><i class="fas fa-water"></i></div>
+                        <h3 data-translate="feature2-title">Baleines</h3>
+                        <p data-translate="feature2-desc">Observation des baleines à bosse lors de leur migration (juillet à septembre).</p>
+                    </div>
+                    <div class="feature-card fade-in delay-3">
+                        <div class="feature-icon"><i class="fas fa-tree"></i></div>
+                        <h3 data-translate="feature3-title">Andasibe</h3>
+                        <p data-translate="feature3-desc">Le parc national d'Andasibe-Mantadia et ses lémuriens indri.</p>
+                    </div>
+                </div>
+
+                <a href="#incontournables" class="btn fade-in delay-4">
+                    <i class="fas fa-star"></i>
+                    <span data-translate="hero-btn">Explorer les Incontournables</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INCONTOURNABLES ===== -->
+    <section id="incontournables" class="incontournables">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="incontournables-title">⭐ Les Incontournables ⭐</h2>
+            <p class="section-intro fade-in delay-1" data-translate="incontournables-intro">
+                Les 4 expériences à ne pas manquer sur la Côte Est. Des souvenirs inoubliables vous attendent.
+            </p>
+
+            <div class="incontournables-grid" id="incontournablesGrid">
+                <!-- 1. Île Sainte-Marie -->
+                <div class="incontournable-card fade-in">
+                    <span class="incontournable-badge">⭐ <span data-translate="badge-incontournable">Incontournable</span></span>
+                    <img src="sainte-marie.jpg" alt="Île Sainte-Marie" class="incontournable-image loading">
+                    <div class="incontournable-content">
+                        <h3><i class="fas fa-umbrella-beach"></i> <span data-translate="inc1-title">Île Sainte-Marie (tour de l'île)</span></h3>
+                        <div class="incontournable-subtitle" data-translate="inc1-subtitle">ÎLE PARADISIAQUE</div>
+                        <p data-translate="inc1-desc">Découvrez l'île Sainte-Marie, ses plages de sable blanc, son histoire de pirates et son ambiance unique.</p>
+                        <a href="galerie.html" class="incontournable-link">
+                            <span data-translate="explore">Découvrir</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Observation des baleines -->
+                <div class="incontournable-card fade-in delay-1">
+                    <span class="incontournable-badge">⭐ <span data-translate="badge-incontournable">Incontournable</span></span>
+                    <img src="baleines.jpg" alt="Observation des baleines à Sainte-Marie" class="incontournable-image loading">
+                    <div class="incontournable-content">
+                        <h3><i class="fas fa-water"></i> <span data-translate="inc2-title">Observation des baleines à Sainte-Marie (en saison)</span></h3>
+                        <div class="incontournable-subtitle" data-translate="inc2-subtitle">BALEINES À BOSSE</div>
+                        <p data-translate="inc2-desc">Sortie en mer pour observer les baleines à bosse lors de leur migration (juillet à septembre).</p>
+                        <a href="galerie.html" class="incontournable-link">
+                            <span data-translate="explore">Découvrir</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Parc national d'Andasibe-Mantadia -->
+                <div class="incontournable-card fade-in delay-2">
+                    <span class="incontournable-badge">⭐ <span data-translate="badge-incontournable">Incontournable</span></span>
+                    <img src="andasibe.jpg" alt="Parc national d'Andasibe-Mantadia" class="incontournable-image loading">
+                    <div class="incontournable-content">
+                        <h3><i class="fas fa-tree"></i> <span data-translate="inc3-title">Parc national d'Andasibe-Mantadia</span></h3>
+                        <div class="incontournable-subtitle" data-translate="inc3-subtitle">FORÊT TROPICALE</div>
+                        <p data-translate="inc3-desc">Le parc national d'Andasibe-Mantadia, célèbre pour ses lémuriens indri et sa forêt tropicale préservée.</p>
+                        <a href="galerie.html" class="incontournable-link">
+                            <span data-translate="explore">Découvrir</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Canal des Pangalanes -->
+                <div class="incontournable-card fade-in delay-3">
+                    <span class="incontournable-badge">⭐ <span data-translate="badge-incontournable">Incontournable</span></span>
+                    <img src="pangalanes.jpg" alt="Canal des Pangalanes" class="incontournable-image loading">
+                    <div class="incontournable-content">
+                        <h3><i class="fas fa-water"></i> <span data-translate="inc4-title">Canal des Pangalanes</span></h3>
+                        <div class="incontournable-subtitle" data-translate="inc4-subtitle">VOIE D'EAU HISTORIQUE</div>
+                        <p data-translate="inc4-desc">Naviguez sur le canal des Pangalanes, entre villages de pêcheurs, plantations et paysages luxuriants.</p>
+                        <a href="galerie.html" class="incontournable-link">
+                            <span data-translate="explore">Découvrir</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="incontournablesDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== EXCURSIONS (11) ===== -->
+    <section id="excursions" class="excursions">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="excursions-title">Autres Excursions & Activités</h2>
+            <p class="section-intro fade-in delay-1" data-translate="excursions-intro">
+                11 expériences pour compléter votre séjour sur la Côte Est. Chaque activité est une invitation à la découverte.
+            </p>
+
+            <div class="excursions-grid" id="excursionsGrid">
+                <!-- 1. Île aux Nattes -->
+                <div class="excursion-card fade-in">
+                    <span class="excursion-badge">PLAGE</span>
+                    <img src="ile-nattes.jpg" alt="Île aux Nattes" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-umbrella-beach"></i> <span data-translate="exc1-title">Île aux Nattes</span></h3>
+                        <p data-translate="exc1-desc">L'île aux Nattes, ses plages de sable blanc, ses cocotiers et ses eaux turquoise.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Cimetière des pirates -->
+                <div class="excursion-card fade-in delay-1">
+                    <span class="excursion-badge">HISTOIRE</span>
+                    <img src="cimetiere-pirates.jpg" alt="Cimetière des pirates" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-skull"></i> <span data-translate="exc2-title">Cimetière des pirates</span></h3>
+                        <p data-translate="exc2-desc">Le célèbre cimetière des pirates de Sainte-Marie, témoignage de l'histoire mouvementée de l'île.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 3. Foulpointe -->
+                <div class="excursion-card fade-in delay-2">
+                    <span class="excursion-badge">PLAGE</span>
+                    <img src="foulpointe.jpg" alt="Foulpointe" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-umbrella-beach"></i> <span data-translate="exc3-title">Foulpointe</span></h3>
+                        <p data-translate="exc3-desc">La station balnéaire de Foulpointe, ses plages et son fort historique.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 4. Mahambo et Fénérive-Est -->
+                <div class="excursion-card fade-in delay-3">
+                    <span class="excursion-badge">PLAGE</span>
+                    <img src="mahambo.jpg" alt="Mahambo et Fénérive-Est" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-umbrella-beach"></i> <span data-translate="exc4-title">Mahambo et Fénérive-Est</span></h3>
+                        <p data-translate="exc4-desc">Les plages de Mahambo et le village de Fénérive-Est, entre mer et culture locale.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 5. Toamasina -->
+                <div class="excursion-card fade-in">
+                    <span class="excursion-badge">VILLE</span>
+                    <img src="toamasina.jpg" alt="Toamasina" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-city"></i> <span data-translate="exc5-title">Toamasina (visite de ville)</span></h3>
+                        <p data-translate="exc5-desc">Visite de Toamasina, le principal port de Madagascar, son marché et son patrimoine colonial.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 6. Parc Ivoloina -->
+                <div class="excursion-card fade-in delay-1">
+                    <span class="excursion-badge">NATURE</span>
+                    <img src="ivoloina.jpg" alt="Parc Ivoloina" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-tree"></i> <span data-translate="exc6-title">Parc Ivoloina</span></h3>
+                        <p data-translate="exc6-desc">Le parc zoologique et botanique d'Ivoloina, ses lémuriens et ses jardins tropicaux.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 7. Mananara-Nord et Nosy Atafana -->
+                <div class="excursion-card fade-in delay-2">
+                    <span class="excursion-badge">NATURE</span>
+                    <img src="mananara.jpg" alt="Mananara-Nord et Nosy Atafana" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-water"></i> <span data-translate="exc7-title">Mananara-Nord et Nosy Atafana</span></h3>
+                        <p data-translate="exc7-desc">La réserve de biosphère de Mananara-Nord et l'île de Nosy Atafana, entre forêt et mer.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 8. Zahamena -->
+                <div class="excursion-card fade-in delay-3">
+                    <span class="excursion-badge">RÉSERVE</span>
+                    <img src="zahamena.jpg" alt="Zahamena" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-mountain"></i> <span data-translate="exc8-title">Zahamena</span></h3>
+                        <p data-translate="exc8-desc">Le parc national de Zahamena, l'une des plus vastes réserves de forêt tropicale de Madagascar.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 9. Réserve d'Analamazaotra -->
+                <div class="excursion-card fade-in">
+                    <span class="excursion-badge">NATURE</span>
+                    <img src="analamazaotra.jpg" alt="Réserve d'Analamazaotra" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-tree"></i> <span data-translate="exc9-title">Réserve d'Analamazaotra</span></h3>
+                        <p data-translate="exc9-desc">La réserve spéciale d'Analamazaotra, sanctuaire des lémuriens indri, dans la forêt d'Andasibe.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 10. Maromizaha -->
+                <div class="excursion-card fade-in delay-1">
+                    <span class="excursion-badge">NATURE</span>
+                    <img src="maromizaha.jpg" alt="Maromizaha" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-tree"></i> <span data-translate="exc10-title">Maromizaha</span></h3>
+                        <p data-translate="exc10-desc">La réserve de Maromizaha, forêt tropicale riche en lémuriens et en oiseaux rares.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 11. Vakona -->
+                <div class="excursion-card fade-in delay-2">
+                    <span class="excursion-badge">FAMILIAL</span>
+                    <img src="vakona.jpg" alt="Vakona (île aux lémuriens)" class="excursion-image loading">
+                    <div class="excursion-content">
+                        <h3><i class="fas fa-paw"></i> <span data-translate="exc11-title">Vakona (île aux lémuriens)</span></h3>
+                        <p data-translate="exc11-desc">L'île aux lémuriens de Vakona, un site familial pour découvrir les lémuriens de près.</p>
+                        <a href="galerie.html" class="excursion-link"><span data-translate="explore">Découvrir</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="excursionsDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="services-title">Nos Services Exclusifs</h2>
+            <p class="section-intro fade-in delay-1" data-translate="services-intro">
+                Nous vous accompagnons pour créer le voyage de vos rêves sur la Côte Est. Des services sur mesure pour une expérience inoubliable.
+            </p>
+
+            <div class="services-grid" id="servicesGrid">
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-ship"></i></div>
+                    <h3 data-translate="service1-title">Excursions en Bateau</h3>
+                    <p data-translate="service1-desc">Naviguez vers les îles paradisiaques avec nos bateaux privés et nos guides experts.</p>
+                </div>
+                <div class="service-card fade-in delay-1">
+                    <div class="service-icon"><i class="fas fa-mask"></i></div>
+                    <h3 data-translate="service2-title">Snorkeling & Plongée</h3>
+                    <p data-translate="service2-desc">Équipement complet et guides pour explorer les fonds marins exceptionnels de la région.</p>
+                </div>
+                <div class="service-card fade-in delay-2">
+                    <div class="service-icon"><i class="fas fa-hotel"></i></div>
+                    <h3 data-translate="service3-title">Hébergement Charme</h3>
+                    <p data-translate="service3-desc">Sélection des meilleurs hôtels et lodges pour un séjour authentique et confortable.</p>
+                </div>
+                <div class="service-card fade-in delay-3">
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <h3 data-translate="service4-title">Dégustations Locales</h3>
+                    <p data-translate="service4-desc">Découverte de la cuisine malgache et des fruits de mer frais de la région.</p>
+                </div>
+                <div class="service-card fade-in delay-4">
+                    <div class="service-icon"><i class="fas fa-car"></i></div>
+                    <h3 data-translate="service5-title">Transferts Privés</h3>
+                    <p data-translate="service5-desc">Transferts aéroport, location de véhicules avec chauffeur pour explorer la région en toute liberté.</p>
+                </div>
+                <div class="service-card fade-in delay-5">
+                    <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3 data-translate="service6-title">Voyages Sur Mesure</h3>
+                    <p data-translate="service6-desc">Organisation complète de votre séjour selon vos envies et votre budget.</p>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="servicesDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="contact-title">Contactez-Nous</h2>
+            <p class="section-intro fade-in delay-1" data-translate="contact-intro">
+                Prêt à vivre l'aventure Côte Est ? Notre équipe locale est à votre disposition pour organiser votre séjour de rêve.
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3 data-translate="contact-phone">Téléphone</h3>
+                    <div class="contact-info">
+                        <a href="tel:+261325539635">
+                            <i class="fas fa-phone"></i> +261 32 55 396 35
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in delay-1">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h3 data-translate="contact-email">Email</h3>
+                    <div class="contact-info">
+                        <a href="mailto:islandmadatravel@gmail.com">
+                            <i class="fas fa-at"></i> islandmadatravel@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in delay-2">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3 data-translate="contact-address">Adresse</h3>
+                    <div class="contact-info">
+                        <p style="text-align:center;color:#d4dce0;line-height:1.8;">
+                            <i class="fas fa-hotel"></i><br>
+                            Island Mada Travel<br>
+                            Toamasina, Côte Est<br>
+                            Madagascar
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-buttons fade-in delay-3">
+                <a href="https://wa.me/261325539635" target="_blank" class="btn" style="background:linear-gradient(135deg,#25D366,#128C7E);border-color:#25D366;">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-translate="whatsapp-btn">WhatsApp</span>
+                </a>
+                <a href="mailto:islandmadatravel@gmail.com" class="btn btn-outline">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-translate="email-btn">Envoyer un Email</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo fade-in">
+                    <i class="fas fa-map-marked-alt"></i> ISLAND MADA TRAVEL
+                </div>
+                <p class="footer-tagline fade-in delay-1" data-translate="footer-tagline">
+                    Votre guide expert pour découvrir les trésors cachés de la Côte Est et de Sainte-Marie. Des expériences authentiques, des souvenirs inoubliables.
+                </p>
+                <div class="social-links fade-in delay-2">
+                    <a href="https://wa.me/261325539635" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:islandmadatravel@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+                <div class="footer-contact-info fade-in delay-3">
+                    <p><i class="fas fa-phone"></i> +261 32 55 396 35</p>
+                    <p><i class="fas fa-envelope"></i> islandmadatravel@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Toamasina, Côte Est, Madagascar</p>
+                </div>
+                <div class="copyright fade-in delay-4">
+                    © <span id="currentYear"></span> Island Mada Travel. <span data-translate="copyright">Tous droits réservés.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        const translations = {
+            fr: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Côte Est & Sainte-Marie",
+                "nav-home": "Accueil",
+                "nav-incontournables": "Incontournables",
+                "nav-excursions": "Excursions",
+                "nav-services": "Services",
+                "nav-contact": "Contact",
+                "select-language": "Changer la langue",
+                "lang-fr": "Français",
+                "lang-en": "English",
+                "lang-de": "Deutsch",
+                "lang-es": "Español",
+                "lang-it": "Italiano",
+                "hero-title": "Bienvenue sur la Côte Est",
+                "hero-subtitle": "Découvrez Sainte-Marie et la côte Est de Madagascar : observation des baleines, îles paradisiaques, parcs nationaux et patrimoine historique. Une aventure unique vous attend.",
+                "feature1-title": "Sainte-Marie",
+                "feature1-desc": "L'île aux baleines, ses plages de sable blanc et son histoire de pirates.",
+                "feature2-title": "Baleines",
+                "feature2-desc": "Observation des baleines à bosse lors de leur migration (juillet à septembre).",
+                "feature3-title": "Andasibe",
+                "feature3-desc": "Le parc national d'Andasibe-Mantadia et ses lémuriens indri.",
+                "hero-btn": "Explorer les Incontournables",
+                "incontournables-title": "⭐ Les Incontournables ⭐",
+                "incontournables-intro": "Les 4 expériences à ne pas manquer sur la Côte Est. Des souvenirs inoubliables vous attendent.",
+                "badge-incontournable": "Incontournable",
+                "inc1-title": "Île Sainte-Marie (tour de l'île)",
+                "inc1-subtitle": "ÎLE PARADISIAQUE",
+                "inc1-desc": "Découvrez l'île Sainte-Marie, ses plages de sable blanc, son histoire de pirates et son ambiance unique.",
+                "inc2-title": "Observation des baleines à Sainte-Marie (en saison)",
+                "inc2-subtitle": "BALEINES À BOSSE",
+                "inc2-desc": "Sortie en mer pour observer les baleines à bosse lors de leur migration (juillet à septembre).",
+                "inc3-title": "Parc national d'Andasibe-Mantadia",
+                "inc3-subtitle": "FORÊT TROPICALE",
+                "inc3-desc": "Le parc national d'Andasibe-Mantadia, célèbre pour ses lémuriens indri et sa forêt tropicale préservée.",
+                "inc4-title": "Canal des Pangalanes",
+                "inc4-subtitle": "VOIE D'EAU HISTORIQUE",
+                "inc4-desc": "Naviguez sur le canal des Pangalanes, entre villages de pêcheurs, plantations et paysages luxuriants.",
+                "excursions-title": "Autres Excursions & Activités",
+                "excursions-intro": "11 expériences pour compléter votre séjour sur la Côte Est. Chaque activité est une invitation à la découverte.",
+                "explore": "Découvrir",
+                "exc1-title": "Île aux Nattes",
+                "exc1-desc": "L'île aux Nattes, ses plages de sable blanc, ses cocotiers et ses eaux turquoise.",
+                "exc2-title": "Cimetière des pirates",
+                "exc2-desc": "Le célèbre cimetière des pirates de Sainte-Marie, témoignage de l'histoire mouvementée de l'île.",
+                "exc3-title": "Foulpointe",
+                "exc3-desc": "La station balnéaire de Foulpointe, ses plages et son fort historique.",
+                "exc4-title": "Mahambo et Fénérive-Est",
+                "exc4-desc": "Les plages de Mahambo et le village de Fénérive-Est, entre mer et culture locale.",
+                "exc5-title": "Toamasina (visite de ville)",
+                "exc5-desc": "Visite de Toamasina, le principal port de Madagascar, son marché et son patrimoine colonial.",
+                "exc6-title": "Parc Ivoloina",
+                "exc6-desc": "Le parc zoologique et botanique d'Ivoloina, ses lémuriens et ses jardins tropicaux.",
+                "exc7-title": "Mananara-Nord et Nosy Atafana",
+                "exc7-desc": "La réserve de biosphère de Mananara-Nord et l'île de Nosy Atafana, entre forêt et mer.",
+                "exc8-title": "Zahamena",
+                "exc8-desc": "Le parc national de Zahamena, l'une des plus vastes réserves de forêt tropicale de Madagascar.",
+                "exc9-title": "Réserve d'Analamazaotra",
+                "exc9-desc": "La réserve spéciale d'Analamazaotra, sanctuaire des lémuriens indri, dans la forêt d'Andasibe.",
+                "exc10-title": "Maromizaha",
+                "exc10-desc": "La réserve de Maromizaha, forêt tropicale riche en lémuriens et en oiseaux rares.",
+                "exc11-title": "Vakona (île aux lémuriens)",
+                "exc11-desc": "L'île aux lémuriens de Vakona, un site familial pour découvrir les lémuriens de près.",
+                "services-title": "Nos Services Exclusifs",
+                "services-intro": "Nous vous accompagnons pour créer le voyage de vos rêves sur la Côte Est. Des services sur mesure pour une expérience inoubliable.",
+                "service1-title": "Excursions en Bateau",
+                "service1-desc": "Naviguez vers les îles paradisiaques avec nos bateaux privés et nos guides experts.",
+                "service2-title": "Snorkeling & Plongée",
+                "service2-desc": "Équipement complet et guides pour explorer les fonds marins exceptionnels de la région.",
+                "service3-title": "Hébergement Charme",
+                "service3-desc": "Sélection des meilleurs hôtels et lodges pour un séjour authentique et confortable.",
+                "service4-title": "Dégustations Locales",
+                "service4-desc": "Découverte de la cuisine malgache et des fruits de mer frais de la région.",
+                "service5-title": "Transferts Privés",
+                "service5-desc": "Transferts aéroport, location de véhicules avec chauffeur pour explorer la région en toute liberté.",
+                "service6-title": "Voyages Sur Mesure",
+                "service6-desc": "Organisation complète de votre séjour selon vos envies et votre budget.",
+                "contact-title": "Contactez-Nous",
+                "contact-intro": "Prêt à vivre l'aventure Côte Est ? Notre équipe locale est à votre disposition pour organiser votre séjour de rêve.",
+                "contact-phone": "Téléphone",
+                "contact-email": "Email",
+                "contact-address": "Adresse",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Envoyer un Email",
+                "footer-tagline": "Votre guide expert pour découvrir les trésors cachés de la Côte Est et de Sainte-Marie. Des expériences authentiques, des souvenirs inoubliables.",
+                "copyright": "Tous droits réservés."
+            },
+            en: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "East Coast & Sainte-Marie",
+                "nav-home": "Home",
+                "nav-incontournables": "Must-Sees",
+                "nav-excursions": "Excursions",
+                "nav-services": "Services",
+                "nav-contact": "Contact",
+                "select-language": "Change Language",
+                "lang-fr": "French",
+                "lang-en": "English",
+                "lang-de": "German",
+                "lang-es": "Spanish",
+                "lang-it": "Italian",
+                "hero-title": "Welcome to the East Coast",
+                "hero-subtitle": "Discover Sainte-Marie and the east coast of Madagascar: whale watching, paradise islands, national parks and historical heritage. A unique adventure awaits you.",
+                "feature1-title": "Sainte-Marie",
+                "feature1-desc": "The whale island, its white sand beaches and its pirate history.",
+                "feature2-title": "Whales",
+                "feature2-desc": "Humpback whale watching during their migration (July to September).",
+                "feature3-title": "Andasibe",
+                "feature3-desc": "Andasibe-Mantadia National Park and its indri lemurs.",
+                "hero-btn": "Explore Must-Sees",
+                "incontournables-title": "⭐ Must-Sees ⭐",
+                "incontournables-intro": "The 4 experiences not to be missed on the East Coast. Unforgettable memories await you.",
+                "badge-incontournable": "Must-See",
+                "inc1-title": "Sainte-Marie Island (island tour)",
+                "inc1-subtitle": "PARADISE ISLAND",
+                "inc1-desc": "Discover Sainte-Marie island, its white sand beaches, pirate history and unique atmosphere.",
+                "inc2-title": "Whale Watching in Sainte-Marie (in season)",
+                "inc2-subtitle": "HUMPBACK WHALES",
+                "inc2-desc": "Sea trip to observe humpback whales during their migration (July to September).",
+                "inc3-title": "Andasibe-Mantadia National Park",
+                "inc3-subtitle": "TROPICAL FOREST",
+                "inc3-desc": "Andasibe-Mantadia National Park, famous for its indri lemurs and preserved tropical forest.",
+                "inc4-title": "Pangalanes Canal",
+                "inc4-subtitle": "HISTORIC WATERWAY",
+                "inc4-desc": "Navigate the Pangalanes canal, between fishing villages, plantations and lush landscapes.",
+                "excursions-title": "Other Excursions & Activities",
+                "excursions-intro": "11 experiences to complete your stay on the East Coast. Each activity is an invitation to discovery.",
+                "explore": "Discover",
+                "exc1-title": "Île aux Nattes",
+                "exc1-desc": "Île aux Nattes, its white sand beaches, coconut trees and turquoise waters.",
+                "exc2-title": "Pirates Cemetery",
+                "exc2-desc": "The famous pirates cemetery of Sainte-Marie, testimony to the island's turbulent history.",
+                "exc3-title": "Foulpointe",
+                "exc3-desc": "The seaside resort of Foulpointe, its beaches and historic fort.",
+                "exc4-title": "Mahambo and Fénérive-Est",
+                "exc4-desc": "The beaches of Mahambo and the village of Fénérive-Est, between sea and local culture.",
+                "exc5-title": "Toamasina (city tour)",
+                "exc5-desc": "Visit Toamasina, Madagascar's main port, its market and colonial heritage.",
+                "exc6-title": "Ivoloina Park",
+                "exc6-desc": "Ivoloina zoological and botanical park, its lemurs and tropical gardens.",
+                "exc7-title": "Mananara-Nord and Nosy Atafana",
+                "exc7-desc": "The Mananara-Nord biosphere reserve and Nosy Atafana island, between forest and sea.",
+                "exc8-title": "Zahamena",
+                "exc8-desc": "Zahamena National Park, one of the largest rainforest reserves in Madagascar.",
+                "exc9-title": "Analamazaotra Reserve",
+                "exc9-desc": "Analamazaotra Special Reserve, sanctuary of indri lemurs, in the Andasibe forest.",
+                "exc10-title": "Maromizaha",
+                "exc10-desc": "Maromizaha reserve, tropical forest rich in lemurs and rare birds.",
+                "exc11-title": "Vakona (lemur island)",
+                "exc11-desc": "Vakona lemur island, a family site to discover lemurs up close.",
+                "services-title": "Our Exclusive Services",
+                "services-intro": "We accompany you to create your dream trip to the East Coast. Tailor-made services for an unforgettable experience.",
+                "service1-title": "Boat Excursions",
+                "service1-desc": "Sail to paradise islands with our private boats and expert guides.",
+                "service2-title": "Snorkeling & Diving",
+                "service2-desc": "Complete equipment and guides to explore the region's exceptional seabeds.",
+                "service3-title": "Charming Accommodation",
+                "service3-desc": "Selection of the best hotels and lodges for an authentic and comfortable stay.",
+                "service4-title": "Local Tastings",
+                "service4-desc": "Discovery of Malagasy cuisine and fresh seafood of the region.",
+                "service5-title": "Private Transfers",
+                "service5-desc": "Airport transfers, vehicle rental with driver to explore the region in complete freedom.",
+                "service6-title": "Custom Trips",
+                "service6-desc": "Complete organization of your stay according to your wishes and budget.",
+                "contact-title": "Contact Us",
+                "contact-intro": "Ready to live the East Coast adventure? Our local team is at your disposal to organize your dream stay.",
+                "contact-phone": "Phone",
+                "contact-email": "Email",
+                "contact-address": "Address",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Send Email",
+                "footer-tagline": "Your expert guide to discover the hidden treasures of the East Coast and Sainte-Marie. Authentic experiences, unforgettable memories.",
+                "copyright": "All rights reserved."
+            },
+            de: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Ostküste & Sainte-Marie",
+                "nav-home": "Startseite",
+                "nav-incontournables": "Highlights",
+                "nav-excursions": "Ausflüge",
+                "nav-services": "Dienstleistungen",
+                "nav-contact": "Kontakt",
+                "select-language": "Sprache ändern",
+                "lang-fr": "Französisch",
+                "lang-en": "Englisch",
+                "lang-de": "Deutsch",
+                "lang-es": "Spanisch",
+                "lang-it": "Italienisch",
+                "hero-title": "Willkommen an der Ostküste",
+                "hero-subtitle": "Entdecken Sie Sainte-Marie und die Ostküste Madagaskars: Walbeobachtung, Paradiesinseln, Nationalparks und historisches Erbe. Ein einzigartiges Abenteuer erwartet Sie.",
+                "feature1-title": "Sainte-Marie",
+                "feature1-desc": "Die Walinsel, ihre weißen Sandstrände und ihre Piratengeschichte.",
+                "feature2-title": "Wale",
+                "feature2-desc": "Buckelwalbeobachtung während ihrer Migration (Juli bis September).",
+                "feature3-title": "Andasibe",
+                "feature3-desc": "Der Andasibe-Mantadia-Nationalpark und seine Indri-Lemuren.",
+                "hero-btn": "Highlights erkunden",
+                "incontournables-title": "⭐ Die Highlights ⭐",
+                "incontournables-intro": "Die 4 Erlebnisse, die Sie an der Ostküste nicht verpassen dürfen. Unvergessliche Erinnerungen erwarten Sie.",
+                "badge-incontournable": "Highlight",
+                "inc1-title": "Insel Sainte-Marie (Inselrundfahrt)",
+                "inc1-subtitle": "PARADIESINSEL",
+                "inc1-desc": "Entdecken Sie die Insel Sainte-Marie, ihre weißen Sandstrände, ihre Piratengeschichte und ihre einzigartige Atmosphäre.",
+                "inc2-title": "Walbeobachtung in Sainte-Marie (in der Saison)",
+                "inc2-subtitle": "BUCKELWALE",
+                "inc2-desc": "Seefahrt zur Beobachtung von Buckelwalen während ihrer Migration (Juli bis September).",
+                "inc3-title": "Andasibe-Mantadia-Nationalpark",
+                "inc3-subtitle": "TROPISCHER WALD",
+                "inc3-desc": "Der Andasibe-Mantadia-Nationalpark, berühmt für seine Indri-Lemuren und seinen erhaltenen Regenwald.",
+                "inc4-title": "Pangalanes-Kanal",
+                "inc4-subtitle": "HISTORISCHER WASSERWEG",
+                "inc4-desc": "Befahren Sie den Pangalanes-Kanal zwischen Fischerdörfern, Plantagen und üppigen Landschaften.",
+                "excursions-title": "Weitere Ausflüge & Aktivitäten",
+                "excursions-intro": "11 Erlebnisse, um Ihren Aufenthalt an der Ostküste zu vervollständigen. Jede Aktivität ist eine Einladung zur Entdeckung.",
+                "explore": "Entdecken",
+                "exc1-title": "Île aux Nattes",
+                "exc1-desc": "Île aux Nattes, ihre weißen Sandstrände, Kokospalmen und türkisfarbenen Gewässer.",
+                "exc2-title": "Piratenfriedhof",
+                "exc2-desc": "Der berühmte Piratenfriedhof von Sainte-Marie, Zeugnis der bewegten Geschichte der Insel.",
+                "exc3-title": "Foulpointe",
+                "exc3-desc": "Der Badeort Foulpointe, seine Strände und sein historisches Fort.",
+                "exc4-title": "Mahambo und Fénérive-Est",
+                "exc4-desc": "Die Strände von Mahambo und das Dorf Fénérive-Est, zwischen Meer und lokaler Kultur.",
+                "exc5-title": "Toamasina (Stadtrundfahrt)",
+                "exc5-desc": "Besuch von Toamasina, dem Hauptport Madagaskars, seinem Markt und seinem kolonialen Erbe.",
+                "exc6-title": "Ivoloina-Park",
+                "exc6-desc": "Der zoologische und botanische Park Ivoloina, seine Lemuren und tropischen Gärten.",
+                "exc7-title": "Mananara-Nord und Nosy Atafana",
+                "exc7-desc": "Das Biosphärenreservat Mananara-Nord und die Insel Nosy Atafana, zwischen Wald und Meer.",
+                "exc8-title": "Zahamena",
+                "exc8-desc": "Der Zahamena-Nationalpark, eines der größten Regenwaldreservate Madagaskars.",
+                "exc9-title": "Analamazaotra-Reservat",
+                "exc9-desc": "Das Sonderschutzgebiet Analamazaotra, Heiligtum der Indri-Lemuren, im Andasibe-Wald.",
+                "exc10-title": "Maromizaha",
+                "exc10-desc": "Das Maromizaha-Reservat, tropischer Wald reich an Lemuren und seltenen Vögeln.",
+                "exc11-title": "Vakona (Lemureninsel)",
+                "exc11-desc": "Die Lemureninsel Vakona, ein Familiensite zur Entdeckung der Lemuren aus der Nähe.",
+                "services-title": "Unsere exklusiven Dienstleistungen",
+                "services-intro": "Wir begleiten Sie bei der Planung Ihrer Traumreise an die Ostküste. Maßgeschneiderte Dienstleistungen für ein unvergessliches Erlebnis.",
+                "service1-title": "Bootsausflüge",
+                "service1-desc": "Segeln Sie mit unseren privaten Booten und erfahrenen Guides zu Paradiesinseln.",
+                "service2-title": "Schnorcheln & Tauchen",
+                "service2-desc": "Komplette Ausrüstung und Guides zur Erkundung der außergewöhnlichen Meeresböden der Region.",
+                "service3-title": "Charmante Unterkünfte",
+                "service3-desc": "Auswahl der besten Hotels und Lodges für einen authentischen und komfortablen Aufenthalt.",
+                "service4-title": "Lokale Verkostungen",
+                "service4-desc": "Entdeckung der madagassischen Küche und frischer Meeresfrüchte der Region.",
+                "service5-title": "Private Transfers",
+                "service5-desc": "Flughafentransfers, Fahrzeugmiete mit Fahrer zur freien Erkundung der Region.",
+                "service6-title": "Maßgeschneiderte Reisen",
+                "service6-desc": "Vollständige Organisation Ihres Aufenthalts nach Ihren Wünschen und Budget.",
+                "contact-title": "Kontaktieren Sie uns",
+                "contact-intro": "Bereit für das Ostküste Abenteuer? Unser lokales Team steht Ihnen zur Verfügung, um Ihren Traumaufenthalt zu organisieren.",
+                "contact-phone": "Telefon",
+                "contact-email": "E-Mail",
+                "contact-address": "Adresse",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "E-Mail senden",
+                "footer-tagline": "Ihr Expertenführer zur Entdeckung der versteckten Schätze der Ostküste und Sainte-Maries. Authentische Erfahrungen, unvergessliche Erinnerungen.",
+                "copyright": "Alle Rechte vorbehalten."
+            },
+            es: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Costa Este y Sainte-Marie",
+                "nav-home": "Inicio",
+                "nav-incontournables": "Imperdibles",
+                "nav-excursions": "Excursiones",
+                "nav-services": "Servicios",
+                "nav-contact": "Contacto",
+                "select-language": "Cambiar Idioma",
+                "lang-fr": "Francés",
+                "lang-en": "Inglés",
+                "lang-de": "Alemán",
+                "lang-es": "Español",
+                "lang-it": "Italiano",
+                "hero-title": "Bienvenido a la Costa Este",
+                "hero-subtitle": "Descubre Sainte-Marie y la costa este de Madagascar: observación de ballenas, islas paradisíacas, parques nacionales y patrimonio histórico. Una aventura única te espera.",
+                "feature1-title": "Sainte-Marie",
+                "feature1-desc": "La isla de las ballenas, sus playas de arena blanca y su historia pirata.",
+                "feature2-title": "Ballenas",
+                "feature2-desc": "Observación de ballenas jorobadas durante su migración (julio a septiembre).",
+                "feature3-title": "Andasibe",
+                "feature3-desc": "El Parque Nacional de Andasibe-Mantadia y sus lémures indri.",
+                "hero-btn": "Explorar Imperdibles",
+                "incontournables-title": "⭐ Los Imperdibles ⭐",
+                "incontournables-intro": "Las 4 experiencias que no te puedes perder en la Costa Este. Te esperan recuerdos inolvidables.",
+                "badge-incontournable": "Imperdible",
+                "inc1-title": "Isla Sainte-Marie (tour de la isla)",
+                "inc1-subtitle": "ISLA PARADISÍACA",
+                "inc1-desc": "Descubre la isla Sainte-Marie, sus playas de arena blanca, su historia pirata y su ambiente único.",
+                "inc2-title": "Observación de ballenas en Sainte-Marie (en temporada)",
+                "inc2-subtitle": "BALLENAS JOROBADAS",
+                "inc2-desc": "Salida al mar para observar ballenas jorobadas durante su migración (julio a septiembre).",
+                "inc3-title": "Parque Nacional de Andasibe-Mantadia",
+                "inc3-subtitle": "SELVA TROPICAL",
+                "inc3-desc": "El Parque Nacional de Andasibe-Mantadia, famoso por sus lémures indri y su selva tropical preservada.",
+                "inc4-title": "Canal de Pangalanes",
+                "inc4-subtitle": "VÍA DE AGUA HISTÓRICA",
+                "inc4-desc": "Navega por el canal de Pangalanes, entre pueblos de pescadores, plantaciones y paisajes exuberantes.",
+                "excursions-title": "Otras Excursiones y Actividades",
+                "excursions-intro": "11 experiencias para completar tu estancia en la Costa Este. Cada actividad es una invitación al descubrimiento.",
+                "explore": "Descubrir",
+                "exc1-title": "Île aux Nattes",
+                "exc1-desc": "Île aux Nattes, sus playas de arena blanca, cocoteros y aguas turquesa.",
+                "exc2-title": "Cementerio de los piratas",
+                "exc2-desc": "El famoso cementerio de los piratas de Sainte-Marie, testimonio de la agitada historia de la isla.",
+                "exc3-title": "Foulpointe",
+                "exc3-desc": "La estación balnearia de Foulpointe, sus playas y su fuerte histórico.",
+                "exc4-title": "Mahambo y Fénérive-Est",
+                "exc4-desc": "Las playas de Mahambo y el pueblo de Fénérive-Est, entre mar y cultura local.",
+                "exc5-title": "Toamasina (visita de la ciudad)",
+                "exc5-desc": "Visita de Toamasina, el principal puerto de Madagascar, su mercado y su patrimonio colonial.",
+                "exc6-title": "Parque Ivoloina",
+                "exc6-desc": "El parque zoológico y botánico de Ivoloina, sus lémures y sus jardines tropicales.",
+                "exc7-title": "Mananara-Nord y Nosy Atafana",
+                "exc7-desc": "La reserva de biosfera de Mananara-Nord y la isla de Nosy Atafana, entre bosque y mar.",
+                "exc8-title": "Zahamena",
+                "exc8-desc": "El Parque Nacional de Zahamena, una de las mayores reservas de selva tropical de Madagascar.",
+                "exc9-title": "Reserva de Analamazaotra",
+                "exc9-desc": "La Reserva Especial de Analamazaotra, santuario de los lémures indri, en el bosque de Andasibe.",
+                "exc10-title": "Maromizaha",
+                "exc10-desc": "La reserva de Maromizaha, selva tropical rica en lémures y aves raras.",
+                "exc11-title": "Vakona (isla de los lémures)",
+                "exc11-desc": "La isla de los lémures de Vakona, un sitio familiar para descubrir los lémures de cerca.",
+                "services-title": "Nuestros Servicios Exclusivos",
+                "services-intro": "Te acompañamos para crear el viaje de tus sueños a la Costa Este. Servicios a medida para una experiencia inolvidable.",
+                "service1-title": "Excursiones en Barco",
+                "service1-desc": "Navega hacia las islas paradisíacas con nuestros botes privados y guías expertos.",
+                "service2-title": "Snorkel & Buceo",
+                "service2-desc": "Equipo completo y guías para explorar los fondos marinos excepcionales de la región.",
+                "service3-title": "Alojamiento con Encanto",
+                "service3-desc": "Selección de los mejores hoteles y lodges para una estancia auténtica y confortable.",
+                "service4-title": "Degustaciones Locales",
+                "service4-desc": "Descubrimiento de la cocina malgache y mariscos frescos de la región.",
+                "service5-title": "Traslados Privados",
+                "service5-desc": "Traslados aeropuerto, alquiler de vehículos con conductor para explorar la región con total libertad.",
+                "service6-title": "Viajes a Medida",
+                "service6-desc": "Organización completa de tu estancia según tus deseos y presupuesto.",
+                "contact-title": "Contáctenos",
+                "contact-intro": "¿Listo para vivir la aventura Costa Este? Nuestro equipo local está a su disposición para organizar su estancia de ensueño.",
+                "contact-phone": "Teléfono",
+                "contact-email": "Correo Electrónico",
+                "contact-address": "Dirección",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Enviar Correo",
+                "footer-tagline": "Tu guía experto para descubrir los tesoros ocultos de la Costa Este y Sainte-Marie. Experiencias auténticas, recuerdos inolvidables.",
+                "copyright": "Todos los derechos reservados."
+            },
+            it: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Costa Est e Sainte-Marie",
+                "nav-home": "Home",
+                "nav-incontournables": "Imperdibili",
+                "nav-excursions": "Escursioni",
+                "nav-services": "Servizi",
+                "nav-contact": "Contatto",
+                "select-language": "Cambia Lingua",
+                "lang-fr": "Francese",
+                "lang-en": "Inglese",
+                "lang-de": "Tedesco",
+                "lang-es": "Spagnolo",
+                "lang-it": "Italiano",
+                "hero-title": "Benvenuto sulla Costa Est",
+                "hero-subtitle": "Scopri Sainte-Marie e la costa est del Madagascar: osservazione delle balene, isole paradisiache, parchi nazionali e patrimonio storico. Un'avventura unica ti attende.",
+                "feature1-title": "Sainte-Marie",
+                "feature1-desc": "L'isola delle balene, le sue spiagge di sabbia bianca e la sua storia piratesca.",
+                "feature2-title": "Balene",
+                "feature2-desc": "Osservazione delle balene megattere durante la loro migrazione (luglio a settembre).",
+                "feature3-title": "Andasibe",
+                "feature3-desc": "Il Parco Nazionale di Andasibe-Mantadia e i suoi lemuri indri.",
+                "hero-btn": "Esplora gli Imperdibili",
+                "incontournables-title": "⭐ Gli Imperdibili ⭐",
+                "incontournables-intro": "Le 4 esperienze da non perdere sulla Costa Est. Ricordi indimenticabili ti attendono.",
+                "badge-incontournable": "Imperdibile",
+                "inc1-title": "Isola Sainte-Marie (tour dell'isola)",
+                "inc1-subtitle": "ISOLA PARADISIACA",
+                "inc1-desc": "Scopri l'isola Sainte-Marie, le sue spiagge di sabbia bianca, la sua storia piratesca e la sua atmosfera unica.",
+                "inc2-title": "Osservazione delle balene a Sainte-Marie (in stagione)",
+                "inc2-subtitle": "BALENE MEGATTERE",
+                "inc2-desc": "Uscita in mare per osservare le balene megattere durante la loro migrazione (luglio a settembre).",
+                "inc3-title": "Parco Nazionale di Andasibe-Mantadia",
+                "inc3-subtitle": "FORESTA TROPICALE",
+                "inc3-desc": "Il Parco Nazionale di Andasibe-Mantadia, famoso per i suoi lemuri indri e la sua foresta tropicale preservata.",
+                "inc4-title": "Canale delle Pangalanes",
+                "inc4-subtitle": "VIA D'ACQUA STORICA",
+                "inc4-desc": "Naviga sul canale delle Pangalanes, tra villaggi di pescatori, piantagioni e paesaggi lussureggianti.",
+                "excursions-title": "Altre Escursioni & Attività",
+                "excursions-intro": "11 esperienze per completare il tuo soggiorno sulla Costa Est. Ogni attività è un invito alla scoperta.",
+                "explore": "Scopri",
+                "exc1-title": "Île aux Nattes",
+                "exc1-desc": "Île aux Nattes, le sue spiagge di sabbia bianca, palme da cocco e acque turchesi.",
+                "exc2-title": "Cimitero dei pirati",
+                "exc2-desc": "Il famoso cimitero dei pirati di Sainte-Marie, testimonianza della turbolenta storia dell'isola.",
+                "exc3-title": "Foulpointe",
+                "exc3-desc": "La località balneare di Foulpointe, le sue spiagge e il suo forte storico.",
+                "exc4-title": "Mahambo e Fénérive-Est",
+                "exc4-desc": "Le spiagge di Mahambo e il villaggio di Fénérive-Est, tra mare e cultura locale.",
+                "exc5-title": "Toamasina (visita della città)",
+                "exc5-desc": "Visita di Toamasina, il principale porto del Madagascar, il suo mercato e il suo patrimonio coloniale.",
+                "exc6-title": "Parco Ivoloina",
+                "exc6-desc": "Il parco zoologico e botanico di Ivoloina, i suoi lemuri e i suoi giardini tropicali.",
+                "exc7-title": "Mananara-Nord e Nosy Atafana",
+                "exc7-desc": "La riserva della biosfera di Mananara-Nord e l'isola di Nosy Atafana, tra foresta e mare.",
+                "exc8-title": "Zahamena",
+                "exc8-desc": "Il Parco Nazionale di Zahamena, una delle più vaste riserve di foresta tropicale del Madagascar.",
+                "exc9-title": "Riserva di Analamazaotra",
+                "exc9-desc": "La Riserva Speciale di Analamazaotra, santuario dei lemuri indri, nella foresta di Andasibe.",
+                "exc10-title": "Maromizaha",
+                "exc10-desc": "La riserva di Maromizaha, foresta tropicale ricca di lemuri e uccelli rari.",
+                "exc11-title": "Vakona (isola dei lemuri)",
+                "exc11-desc": "L'isola dei lemuri di Vakona, un sito familiare per scoprire i lemuri da vicino.",
+                "services-title": "I nostri Servizi Esclusivi",
+                "services-intro": "Ti accompagniamo per creare il viaggio dei tuoi sogni sulla Costa Est. Servizi su misura per un'esperienza indimenticabile.",
+                "service1-title": "Escursioni in Barca",
+                "service1-desc": "Naviga verso le isole paradisiache con le nostre barche private e guide esperte.",
+                "service2-title": "Snorkeling & Subacquea",
+                "service2-desc": "Attrezzatura completa e guide per esplorare i fondali marini eccezionali della regione.",
+                "service3-title": "Alloggio Charm",
+                "service3-desc": "Selezione dei migliori hotel e lodge per un soggiorno autentico e confortevole.",
+                "service4-title": "Degustazioni Locali",
+                "service4-desc": "Scoperta della cucina malgascia e dei frutti di mare freschi della regione.",
+                "service5-title": "Trasferimenti Privati",
+                "service5-desc": "Trasferimenti aeroporto, noleggio veicoli con autista per esplorare la regione in totale libertà.",
+                "service6-title": "Viaggi Su Misura",
+                "service6-desc": "Organizzazione completa del tuo soggiorno secondo i tuoi desideri e budget.",
+                "contact-title": "Contattaci",
+                "contact-intro": "Pronto per vivere l'avventura Costa Est? Il nostro team locale è a tua disposizione per organizzare il tuo soggiorno da sogno.",
+                "contact-phone": "Telefono",
+                "contact-email": "Email",
+                "contact-address": "Indirizzo",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Invia Email",
+                "footer-tagline": "La tua guida esperta per scoprire i tesori nascosti della Costa Est e di Sainte-Marie. Esperienze autentiche, ricordi indimenticabili.",
+                "copyright": "Tutti i diritti riservati."
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            if (!t) return;
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key] !== undefined) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t[key];
+                    else el.innerHTML = t[key];
+                }
+            });
+            document.querySelectorAll('.current-lang, .current-lang-mobile').forEach(el => {
+                el.textContent = lang.toUpperCase();
+            });
+            document.querySelectorAll('.language-option, .mobile-language-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.getAttribute('data-lang') === lang) opt.classList.add('active');
+            });
+            localStorage.setItem('islandMadaLang', lang);
+            if (document.getElementById('mobileMenu').classList.contains('active')) {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.body.style.overflow = '';
+                document.getElementById('menuToggle').innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileLangBtn = document.getElementById('mobileLangBtn');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+
+        mobileLangBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+            setTimeout(() => {
+                const sec = document.querySelector('.mobile-language-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('active') &&
+                !mobileMenu.contains(e.target) &&
+                !menuToggle.contains(e.target) &&
+                !mobileLangBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        document.querySelectorAll('.language-option, .mobile-language-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                e.preventDefault();
+                changeLanguage(opt.getAttribute('data-lang'));
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('fade-in');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '8px 5%';
+                header.style.boxShadow = '0 5px 15px rgba(29, 53, 87, 0.5)';
+            } else {
+                header.style.padding = '12px 5%';
+                header.style.boxShadow = '0 5px 20px rgba(29, 53, 87, 0.35)';
+            }
+        });
+
+        document.querySelectorAll('.loading').forEach(img => {
+            setTimeout(() => img.classList.remove('loading'), 500);
+        });
+
+        const handleResize = () => {
+            if (window.innerWidth > 992 && mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        };
+
+        function buildDots(grid, dotsContainer) {
+            if (!grid || !dotsContainer) return;
+            const cards = grid.children;
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < cards.length; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dotsContainer.appendChild(dot);
+            }
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+            function updateDots() {
+                const scrollLeft = grid.scrollLeft;
+                const cardWidth = cards[0].offsetWidth + 15;
+                const index = Math.round(scrollLeft / cardWidth);
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            }
+            grid.addEventListener('scroll', () => {
+                clearTimeout(grid._scrollTimer);
+                grid._scrollTimer = setTimeout(updateDots, 80);
+            }, { passive: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('islandMadaLang') || 'fr';
+            changeLanguage(savedLang);
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            window.addEventListener('resize', handleResize);
+            buildDots(document.getElementById('incontournablesGrid'), document.getElementById('incontournablesDots'));
+            buildDots(document.getElementById('excursionsGrid'), document.getElementById('excursionsDots'));
+            buildDots(document.getElementById('servicesGrid'), document.getElementById('servicesDots'));
+        });
+
+        document.addEventListener('submit', (e) => {
+            if (e.target.tagName === 'FORM') e.preventDefault();
+        });
+    </script>
+</body>
+</html>
