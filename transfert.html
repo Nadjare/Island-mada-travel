@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island Mada Travel - Transferts & Transport Privé</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* ===== FOND GLOBAL ===== */
+        body {
+            background:
+                linear-gradient(rgba(15, 15, 15, 0.45), rgba(15, 15, 15, 0.55)),
+                url('back0.jpg') center/cover no-repeat fixed;
+            background-color: #1a1a1a;
+            color: #f5f5f5;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background:
+                    linear-gradient(rgba(15, 15, 15, 0.35), rgba(15, 15, 15, 0.45)),
+                    url('back0.jpg') center/contain no-repeat scroll,
+                    url('back0.jpg') center/cover no-repeat scroll;
+            }
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PALETTE TRANSFERTS ===== */
+        :root {
+            --color-primary: #1e3a5f;
+            --color-secondary: #e9c46a;
+            --color-accent: #2a9d8f;
+            --color-dark: #0a1420;
+            --color-light: #f1faee;
+            --color-gold: #f4a261;
+            --color-turquoise: #1e3a5f;
+            --color-ocean: #2c5282;
+            --color-sand: #e9c46a;
+        }
+
+        /* ===== HEADER ===== */
+        #header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            background:
+                linear-gradient(rgba(10, 20, 32, 0.75), rgba(10, 20, 32, 0.85)),
+                url('header-bg.jpg') center/cover no-repeat;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 12px 5%;
+            border-bottom: 3px solid var(--color-primary);
+            box-shadow: 0 5px 20px rgba(30, 58, 95, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 65px;
+            gap: 15px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .logo:hover { transform: scale(1.03); }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            min-width: 45px; min-height: 45px;
+            max-width: 45px; max-height: 45px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            border: 2px solid var(--color-sand);
+            box-shadow: 0 0 12px rgba(30, 58, 95, 0.6);
+        }
+
+        .logo-image {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+
+        .logo-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+            white-space: nowrap;
+        }
+
+        .logo-tagline {
+            font-size: 0.68rem;
+            color: var(--color-sand);
+            margin-top: 2px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        /* ===== NAV DESKTOP ===== */
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 992px) { .nav-desktop { display: none; } }
+
+        .nav-link {
+            color: #ffffff;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.82rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--color-sand);
+            background: rgba(233, 196, 106, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active { color: var(--color-sand); font-weight: 700; }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px; left: 50%;
+            transform: translateX(-50%);
+            width: 28px; height: 3px;
+            background: linear-gradient(90deg, var(--color-sand), var(--color-accent));
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(233, 196, 106, 0.5);
+        }
+
+        /* ===== LANGUE DESKTOP ===== */
+        .language-desktop-btn {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.35), rgba(44, 82, 130, 0.35));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            min-width: 78px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.4);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .language-desktop-btn:hover {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.55), rgba(44, 82, 130, 0.55));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(30, 58, 95, 0.6);
+            border-color: var(--color-primary);
+        }
+
+        .language-selector { position: relative; }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%; right: 0;
+            width: 220px;
+            background: rgba(10, 20, 32, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+            opacity: 0; visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--color-primary);
+            z-index: 1001;
+        }
+
+        .language-selector:hover .language-dropdown {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+
+        .language-option {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 15px;
+            color: #ffffff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .language-option:hover {
+            background: linear-gradient(90deg, rgba(30, 58, 95, 0.3), rgba(233, 196, 106, 0.2));
+            transform: translateX(8px);
+            border-left: 3px solid var(--color-sand);
+        }
+
+        .language-option.active {
+            background: linear-gradient(90deg, rgba(30, 58, 95, 0.4), rgba(233, 196, 106, 0.3));
+            color: var(--color-sand);
+            font-weight: 700;
+            border-left: 3px solid var(--color-sand);
+        }
+
+        .flag-icon {
+            width: 25px; height: 25px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--color-sand);
+        }
+
+        /* ===== CONTROLES MOBILE ===== */
+        .mobile-controls { display: none; align-items: center; gap: 15px; }
+        @media (max-width: 992px) { .mobile-controls { display: flex; } }
+
+        .language-mobile-btn {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.35), rgba(44, 82, 130, 0.35));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            padding: 9px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex; align-items: center; gap: 7px;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            min-width: 62px; justify-content: center;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .language-mobile-btn:hover {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.55), rgba(44, 82, 130, 0.55));
+            transform: scale(1.05);
+            border-color: var(--color-primary);
+        }
+
+        .menu-toggle {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            width: 45px; height: 45px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.5);
+        }
+
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.7);
+            background: linear-gradient(135deg, var(--color-ocean), var(--color-primary));
+        }
+
+        /* ===== MENU MOBILE ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 100%; max-width: 380px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 20, 32, 0.98), rgba(44, 82, 130, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 100px 35px 35px;
+            box-shadow: -5px 0 30px rgba(30, 58, 95, 0.4);
+            transition: right 0.4s ease;
+            z-index: 999;
+            overflow-y: auto;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .close-menu {
+            position: absolute;
+            top: 30px; right: 30px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            border: 2px solid var(--color-sand);
+            color: #ffffff;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.5);
+        }
+
+        .close-menu:hover {
+            transform: rotate(180deg);
+            background: linear-gradient(135deg, var(--color-ocean), var(--color-primary));
+        }
+
+        .mobile-nav { list-style: none; margin-bottom: 50px; }
+        .mobile-nav li { margin-bottom: 15px; }
+
+        .mobile-nav a {
+            display: flex; align-items: center; gap: 18px;
+            padding: 18px 22px;
+            background: linear-gradient(90deg, rgba(30, 58, 95, 0.15), rgba(233, 196, 106, 0.05));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border: 2px solid rgba(30, 58, 95, 0.3);
+            color: #ffffff;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav a.active {
+            background: linear-gradient(90deg, rgba(30, 58, 95, 0.3), rgba(233, 196, 106, 0.15));
+            border-left-color: var(--color-sand);
+            transform: translateX(10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.4);
+        }
+
+        .mobile-nav i {
+            width: 28px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--color-sand);
+        }
+
+        /* ===== LANGUE MOBILE ===== */
+        .mobile-language-section {
+            padding: 30px 0;
+            border-top: 2px solid rgba(30, 58, 95, 0.4);
+            border-bottom: 2px solid rgba(233, 196, 106, 0.4);
+            margin-bottom: 35px;
+        }
+
+        .mobile-language-title {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex; align-items: center; gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mobile-language-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .mobile-language-option {
+            display: flex; align-items: center; gap: 15px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.15), rgba(44, 82, 130, 0.15));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid rgba(30, 58, 95, 0.3);
+        }
+
+        .mobile-language-option:hover {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.3), rgba(233, 196, 106, 0.2));
+            transform: translateX(8px);
+            border-color: var(--color-sand);
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.4);
+        }
+
+        .mobile-language-option.active {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.4), rgba(233, 196, 106, 0.3));
+            color: var(--color-sand);
+            font-weight: 700;
+            border-left: 5px solid var(--color-sand);
+            border-color: var(--color-sand);
+        }
+
+        .header-spacer { height: 80px; width: 100%; }
+
+        /* ===== RESPONSIVE HEADER ===== */
+        @media (max-width: 992px) {
+            #header { padding: 10px 4%; }
+            .header-content { min-height: 58px; gap: 10px; }
+            .logo-title { font-size: 1rem; }
+            .logo-tagline { font-size: 0.62rem; }
+        }
+
+        @media (max-width: 768px) {
+            #header { padding: 9px 4%; }
+            .logo-icon {
+                width: 42px; height: 42px;
+                min-width: 42px; min-height: 42px;
+                max-width: 42px; max-height: 42px;
+            }
+            .logo-title { font-size: 0.95rem; }
+            .logo-tagline { font-size: 0.58rem; }
+            .header-spacer { height: 68px; }
+        }
+
+        @media (max-width: 480px) {
+            #header { padding: 8px 4%; }
+            .logo-icon {
+                width: 38px; height: 38px;
+                min-width: 38px; min-height: 38px;
+                max-width: 38px; max-height: 38px;
+            }
+            .logo-title { font-size: 0.85rem; letter-spacing: 0.3px; }
+            .logo-tagline { font-size: 0.55rem; }
+            .header-spacer { height: 62px; }
+            .mobile-controls { gap: 8px; }
+            .language-mobile-btn { padding: 7px 10px; font-size: 0.75rem; min-width: 55px; }
+            .menu-toggle { width: 40px; height: 40px; font-size: 1.05rem; }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: auto;
+            display: flex; align-items: center;
+            background: linear-gradient(rgba(10, 20, 32, 0.55), rgba(10, 20, 32, 0.65)),
+                        url('plage.jpg') center/cover no-repeat fixed;
+            padding: 50px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(30, 58, 95, 0.15), rgba(233, 196, 106, 0.1));
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background: linear-gradient(rgba(10, 20, 32, 0.55), rgba(10, 20, 32, 0.65)),
+                            url('plage.jpg') center center/cover no-repeat scroll;
+                padding: 30px 0 25px;
+            }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--color-primary), var(--color-sand), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--color-light);
+            margin-bottom: 35px;
+            line-height: 1.6;
+            opacity: 0.95;
+            padding: 0 20px;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FEATURES — TRIANGLE ===== */
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .hero-features .feature-card {
+            flex: 0 1 300px;
+            max-width: 300px;
+        }
+
+        .hero-features .feature-card:nth-child(2) {
+            transform: translateY(30px);
+        }
+
+        .hero-features .feature-card:nth-child(2):hover {
+            transform: translateY(25px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-features {
+                flex-wrap: nowrap;
+                gap: 8px;
+                margin: 20px 0;
+                padding: 0 5px;
+            }
+            .hero-features .feature-card {
+                flex: 1 1 0;
+                max-width: none;
+                padding: 12px 8px;
+                border-radius: 12px;
+            }
+            .hero-features .feature-card:nth-child(2) {
+                transform: translateY(18px);
+            }
+            .feature-icon { font-size: 1.4rem; margin-bottom: 8px; }
+            .feature-card h3 { font-size: 0.72rem; margin-bottom: 6px; line-height: 1.2; }
+            .feature-card p { font-size: 0.62rem; line-height: 1.35; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { min-height: auto; padding: 30px 0 25px; }
+            .hero-title { font-size: 1.6rem; margin-bottom: 12px; }
+            .hero-subtitle { font-size: 0.85rem; margin-bottom: 20px; line-height: 1.4; }
+            .hero-features { gap: 6px; margin: 15px 0; }
+            .hero-features .feature-card { padding: 9px 5px; border-radius: 10px; }
+            .hero-features .feature-card:nth-child(2) { transform: translateY(14px); }
+            .feature-icon { font-size: 1.2rem; margin-bottom: 5px; }
+            .feature-card h3 { font-size: 0.62rem; margin-bottom: 4px; }
+            .feature-card p { font-size: 0.55rem; line-height: 1.25; }
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(233, 196, 106, 0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 5px; height: 100%;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-sand));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 15px 35px rgba(30, 58, 95, 0.4);
+        }
+
+        .feature-icon { font-size: 2.8rem; color: var(--color-sand); margin-bottom: 25px; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 18px; color: var(--color-light); font-weight: 700; }
+        .feature-card p { color: #e0e0e0; font-size: 1rem; line-height: 1.7; font-weight: 300; }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            color: var(--color-light);
+            padding: 18px 35px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-sand);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(30, 58, 95, 0.5);
+            position: relative; overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .btn { padding: 16px 30px; font-size: 1rem; width: 100%; justify-content: center; }
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn:hover::before { left: 100%; }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(30, 58, 95, 0.7);
+            background: linear-gradient(135deg, var(--color-ocean), var(--color-primary));
+            border-color: var(--color-primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 3px solid var(--color-sand);
+            color: var(--color-sand);
+            box-shadow: 0 4px 15px rgba(233, 196, 106, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(233, 196, 106, 0.15);
+            color: var(--color-light);
+            border-color: var(--color-primary);
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: clamp(60px, 7vw, 90px) 0; position: relative; }
+
+        .section-title {
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            text-align: center;
+            margin-bottom: clamp(30px, 5vw, 55px);
+            position: relative;
+            font-weight: 800;
+            color: var(--color-light);
+            padding: 0 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -18px; left: 50%;
+            transform: translateX(-50%);
+            width: 90px; height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-sand), var(--color-accent));
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.5);
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto clamp(35px, 5vw, 55px);
+            color: #d4dce0;
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            line-height: 1.6;
+            padding: 0 20px;
+            font-weight: 300;
+        }
+
+        /* ===== TRANSFERTS — 4 COLONNES DESKTOP ===== */
+        .transferts { background: transparent; }
+
+        .transferts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .transfert-card {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(233, 196, 106, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .transfert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-sand));
+            z-index: 2;
+        }
+
+        .transfert-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 35px rgba(30, 58, 95, 0.5);
+        }
+
+        .transfert-badge {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            color: var(--color-light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            box-shadow: 0 3px 10px rgba(30, 58, 95, 0.5);
+        }
+
+        .transfert-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .transfert-card:hover .transfert-image {
+            transform: scale(1.08);
+        }
+
+        .transfert-content {
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .transfert-card h3 {
+            font-size: 1rem;
+            color: var(--color-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .transfert-card h3 i {
+            color: var(--color-sand);
+            font-size: 1.05rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .transfert-card p {
+            color: #d4dce0;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            flex-grow: 1;
+            font-weight: 300;
+        }
+
+        .transfert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--color-sand);
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            padding: 8px 14px;
+            background: rgba(233, 196, 106, 0.12);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            width: fit-content;
+            margin-top: auto;
+        }
+
+        .transfert-link:hover {
+            gap: 10px;
+            background: rgba(233, 196, 106, 0.25);
+            border-color: var(--color-sand);
+            transform: translateX(5px);
+        }
+
+        /* ===== CARROUSEL DOTS ===== */
+        .carousel-dots {
+            display: none;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+
+        .carousel-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--color-sand);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services { background: transparent; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 15px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(233, 196, 106, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 35px rgba(233, 196, 106, 0.35);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--color-sand);
+            margin-bottom: 22px;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            color: var(--color-light);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #d4dce0;
+            font-size: 0.98rem;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: linear-gradient(rgba(10, 20, 32, 0.55), rgba(10, 20, 32, 0.65)),
+                        url('plage.jpg') center/cover no-repeat fixed;
+        }
+
+        @media (max-width: 768px) {
+            .contact {
+                background: linear-gradient(rgba(10, 20, 32, 0.55), rgba(10, 20, 32, 0.65)),
+                            url('plage.jpg') center center/cover no-repeat scroll;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+            padding: 0 15px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.15), rgba(233, 196, 106, 0.1));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(233, 196, 106, 0.2);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-sand);
+            box-shadow: 0 18px 35px rgba(30, 58, 95, 0.5);
+        }
+
+        .contact-icon {
+            font-size: 2.6rem;
+            color: var(--color-sand);
+            margin-bottom: 22px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.35rem;
+            color: var(--color-light);
+            margin-bottom: 22px;
+            font-weight: 700;
+        }
+
+        .contact-info a {
+            color: #d4dce0;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            padding: 10px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            color: var(--color-sand);
+            background: rgba(233, 196, 106, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .contact-buttons { text-align: center; margin-top: 45px; padding: 0 15px; }
+        .contact-buttons .btn { margin: 0 12px 12px; min-width: 240px; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(10, 20, 32, 0.88);
+            backdrop-filter: blur(10px);
+            padding: 50px 0 25px;
+            border-top: 5px solid var(--color-primary);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-sand), var(--color-accent));
+        }
+
+        .footer-content { max-width: 700px; margin: 0 auto; padding: 0 20px; }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-light);
+            margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 15px;
+        }
+
+        .footer-tagline {
+            color: #d4dce0;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .social-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 30px; }
+
+        .social-link {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.3), rgba(233, 196, 106, 0.2));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-sand);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(233, 196, 106, 0.3);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-ocean));
+            color: white;
+            transform: translateY(-8px) scale(1.1);
+            border-color: var(--color-sand);
+        }
+
+        .footer-contact-info { margin-bottom: 25px; }
+        .footer-contact-info p { color: #d4dce0; margin-bottom: 10px; font-size: 1rem; }
+        .footer-contact-info i { color: var(--color-sand); margin-right: 10px; }
+
+        .copyright {
+            color: #a0a8b0;
+            font-size: 0.9rem;
+            margin-top: 35px;
+            padding-top: 22px;
+            border-top: 2px solid rgba(30, 58, 95, 0.4);
+            font-weight: 300;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+        .delay-4 { animation-delay: 0.6s; }
+        .delay-5 { animation-delay: 0.75s; }
+
+        .loading {
+            background: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== TABLETTE (≤992px) ===== */
+        @media (max-width: 992px) {
+            .transferts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ===== MOBILE (≤768px) ===== */
+        @media (max-width: 768px) {
+
+            section { padding: 35px 0; }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+                padding: 0 15px;
+            }
+
+            .section-title::after {
+                width: 50px;
+                height: 3px;
+                bottom: -10px;
+            }
+
+            .section-intro {
+                font-size: 0.82rem;
+                margin-bottom: 20px;
+                padding: 0 15px;
+                line-height: 1.5;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 30px 0 25px;
+            }
+
+            .hero-content { padding: 10px; }
+
+            .hero-title {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.78rem;
+                margin-bottom: 15px;
+                line-height: 1.4;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                padding: 0 5px;
+            }
+
+            .hero-features {
+                gap: 6px;
+                margin: 15px 0;
+                padding: 0 5px;
+            }
+
+            .hero-features .feature-card {
+                padding: 8px 5px;
+                border-radius: 10px;
+            }
+
+            .hero-features .feature-card:nth-child(2) {
+                transform: translateY(12px);
+            }
+
+            .feature-icon {
+                font-size: 1.1rem;
+                margin-bottom: 4px;
+            }
+
+            .feature-card h3 {
+                font-size: 0.58rem;
+                margin-bottom: 3px;
+                line-height: 1.1;
+            }
+
+            .feature-card p {
+                font-size: 0.5rem;
+                line-height: 1.2;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .hero .btn {
+                padding: 10px 18px;
+                font-size: 0.78rem;
+            }
+
+            /* TRANSFERTS — CARROUSEL HORIZONTAL */
+            .transferts-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 15px;
+                padding: 5px 15px 20px;
+                margin: 0;
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .transferts-grid::-webkit-scrollbar { display: none; }
+
+            .transferts-grid .transfert-card {
+                flex: 0 0 82%;
+                scroll-snap-align: center;
+                width: auto;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .transfert-image {
+                height: 220px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .transfert-content { padding: 14px; }
+
+            .transfert-card h3 {
+                font-size: 1rem;
+                margin-bottom: 6px;
+                gap: 8px;
+            }
+
+            .transfert-card h3 i { font-size: 1.1rem; }
+
+            .transfert-card p {
+                font-size: 0.8rem;
+                line-height: 1.4;
+                margin-bottom: 12px;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .transfert-link {
+                font-size: 0.78rem;
+                padding: 8px 14px;
+                gap: 6px;
+                letter-spacing: 0.4px;
+            }
+
+            .transfert-badge {
+                font-size: 0.62rem;
+                padding: 5px 10px;
+                top: 10px;
+                right: 10px;
+            }
+
+            #transfertsDots { display: flex; }
+
+            /* SERVICES — GRILLE 2×3 */
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 0 10px;
+                margin: 0;
+                overflow: visible;
+            }
+
+            .services-grid .service-card {
+                flex: none;
+                width: 100%;
+            }
+
+            .service-card { padding: 14px 10px; }
+
+            .service-icon {
+                font-size: 1.6rem;
+                margin-bottom: 8px;
+            }
+
+            .service-card h3 {
+                font-size: 0.85rem;
+                margin-bottom: 6px;
+                line-height: 1.2;
+            }
+
+            .service-card p {
+                font-size: 0.68rem;
+                line-height: 1.35;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            #servicesDots { display: none; }
+
+            /* CONTACT */
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0 10px;
+                margin-bottom: 20px;
+            }
+
+            .contact-card {
+                padding: 16px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                text-align: left;
+            }
+
+            .contact-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+
+            .contact-card h3 {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+
+            .contact-info { flex: 1; }
+
+            .contact-info a {
+                font-size: 0.85rem;
+                padding: 4px;
+                justify-content: flex-start;
+            }
+
+            .contact-info p {
+                font-size: 0.85rem;
+                text-align: left !important;
+            }
+
+            .contact-buttons {
+                margin-top: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .contact-buttons .btn {
+                margin: 0;
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+
+            /* FOOTER */
+            footer { padding: 25px 0 15px; }
+
+            .footer-logo {
+                font-size: 1.2rem;
+                margin-bottom: 12px;
+            }
+
+            .footer-tagline {
+                font-size: 0.8rem;
+                margin-bottom: 15px;
+                line-height: 1.4;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .social-links { gap: 10px; margin-bottom: 15px; }
+
+            .social-link {
+                width: 38px;
+                height: 38px;
+                font-size: 0.95rem;
+            }
+
+            .footer-contact-info { margin-bottom: 12px; }
+
+            .footer-contact-info p {
+                font-size: 0.8rem;
+                margin-bottom: 6px;
+            }
+
+            .copyright {
+                font-size: 0.72rem;
+                margin-top: 15px;
+                padding-top: 12px;
+            }
+        }
+
+        /* ===== TOUCH ===== */
+        @media (hover: none) {
+            .transfert-card:hover,
+            .service-card:hover,
+            .contact-card:hover,
+            .feature-card:hover { transform: none; }
+
+            .transfert-card:hover .transfert-image { transform: none; }
+
+            .feature-card:nth-child(2):hover { transform: translateY(30px); }
+
+            .nav-link:hover,
+            .language-option:hover,
+            .mobile-nav a:hover,
+            .social-link:hover,
+            .contact-info a:hover,
+            .transfert-link:hover { background: none; transform: none; }
+
+            .btn:hover, .btn-outline:hover { transform: none; }
+        }
+
+        /* ===== ORIENTATION ===== */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .hero { min-height: 120vh; }
+            .header-spacer { height: 70px; }
+            .mobile-menu { max-height: 100vh; overflow-y: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <img src="logo.png" alt="Island Mada Travel Logo" class="logo-image">
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-title" data-translate="site-title">ISLAND MADA TRAVEL</div>
+                        <div class="logo-tagline" data-translate="site-tagline">Transferts & Transport Privé</div>
+                    </div>
+                </a>
+
+                <div class="nav-desktop">
+                    <nav>
+                        <a href="#home" class="nav-link active" data-translate="nav-home">Accueil</a>
+                        <a href="#transferts" class="nav-link" data-translate="nav-transferts">Transferts</a>
+                        <a href="#services" class="nav-link" data-translate="nav-services">Services</a>
+                        <a href="#contact" class="nav-link" data-translate="nav-contact">Contact</a>
+                    </nav>
+
+                    <div class="language-selector">
+                        <button class="language-desktop-btn">
+                            <i class="fas fa-globe-americas"></i>
+                            <span class="current-lang">FR</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown">
+                            <a href="#" class="language-option active" data-lang="fr">
+                                <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
+                                <span data-translate="lang-fr">Français</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="en">
+                                <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
+                                <span data-translate="lang-en">English</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="de">
+                                <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
+                                <span data-translate="lang-de">Deutsch</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="es">
+                                <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
+                                <span data-translate="lang-es">Español</span>
+                            </a>
+                            <a href="#" class="language-option" data-lang="it">
+                                <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
+                                <span data-translate="lang-it">Italiano</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-controls">
+                    <button class="language-mobile-btn" id="mobileLangBtn">
+                        <i class="fas fa-globe-americas"></i>
+                        <span class="current-lang-mobile">FR</span>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MENU MOBILE ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav">
+            <li><a href="#home" class="active" data-translate="nav-home"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="#transferts" data-translate="nav-transferts"><i class="fas fa-car"></i> Transferts</a></li>
+            <li><a href="#services" data-translate="nav-services"><i class="fas fa-concierge-bell"></i> Services</a></li>
+            <li><a href="#contact" data-translate="nav-contact"><i class="fas fa-phone-alt"></i> Contact</a></li>
+        </ul>
+        <div class="mobile-language-section">
+            <div class="mobile-language-title">
+                <i class="fas fa-language"></i>
+                <span data-translate="select-language">Changer la langue</span>
+            </div>
+            <div class="mobile-language-grid">
+                <a href="#" class="mobile-language-option active" data-lang="fr">
+                    <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
+                    <span data-translate="lang-fr">Français</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="en">
+                    <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
+                    <span data-translate="lang-en">English</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="de">
+                    <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
+                    <span data-translate="lang-de">Deutsch</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="es">
+                    <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
+                    <span data-translate="lang-es">Español</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="it">
+                    <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
+                    <span data-translate="lang-it">Italiano</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title" data-translate="hero-title">Transferts & Transport Privé</h1>
+                <p class="hero-subtitle" data-translate="hero-subtitle">
+                    Déplacez-vous en toute sécurité à Madagascar : transferts aéroport, trajets inter-villes, 4x4 climatisés, Starex et circuits multi-jours. Réservez directement sur WhatsApp.
+                </p>
+
+                <div class="hero-features">
+                    <div class="feature-card fade-in delay-1">
+                        <div class="feature-icon"><i class="fas fa-plane-arrival"></i></div>
+                        <h3 data-translate="feature1-title">Aéroport</h3>
+                        <p data-translate="feature1-desc">Accueil personnalisé à votre arrivée à Nosy Be et dans tous les aéroports.</p>
+                    </div>
+                    <div class="feature-card fade-in delay-2">
+                        <div class="feature-icon"><i class="fas fa-car"></i></div>
+                        <h3 data-translate="feature2-title">4x4 climatisé</h3>
+                        <p data-translate="feature2-desc">Véhicules confortables et climatisés pour tous vos trajets.</p>
+                    </div>
+                    <div class="feature-card fade-in delay-3">
+                        <div class="feature-icon"><i class="fas fa-van-shuttle"></i></div>
+                        <h3 data-translate="feature3-title">Starex 12 places</h3>
+                        <p data-translate="feature3-desc">Transport de groupe avec chauffeur pour les longs trajets.</p>
+                    </div>
+                </div>
+
+                <a href="#transferts" class="btn fade-in delay-4">
+                    <i class="fas fa-car"></i>
+                    <span data-translate="hero-btn">Voir les Transferts</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRANSFERTS (8) ===== -->
+    <section id="transferts" class="transferts">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="transferts-title">Nos Transferts</h2>
+            <p class="section-intro fade-in delay-1" data-translate="transferts-intro">
+                8 formules de transfert pour tous vos déplacements à Madagascar. Réservez directement sur WhatsApp.
+            </p>
+
+            <div class="transferts-grid" id="transfertsGrid">
+                <!-- 1. Transfert aéroport Nosy Be -->
+                <div class="transfert-card fade-in">
+                    <span class="transfert-badge">AÉROPORT</span>
+                    <img src="transfert-aeroport.jpg" alt="Transfert aéroport Nosy Be" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-plane-arrival"></i> <span data-translate="tr1-title">Transfert aéroport Nosy Be</span></h3>
+                        <p data-translate="tr1-desc">Accueil personnalisé à votre arrivée à l'aéroport de Nosy Be et transfert vers votre hôtel.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Ankify → Diego, 4x4 climatisé -->
+                <div class="transfert-card fade-in delay-1">
+                    <span class="transfert-badge">4x4</span>
+                    <img src="ankify-diego-4x4.jpg" alt="Ankify → Diego, 4x4 climatisé" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-car"></i> <span data-translate="tr2-title">Ankify → Diego, 4x4 climatisé</span></h3>
+                        <p data-translate="tr2-desc">Trajet confortable en 4x4 climatisé entre Ankify et Diego Suarez, avec chauffeur.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 3. Diego → Ankify / Nosy Be -->
+                <div class="transfert-card fade-in delay-2">
+                    <span class="transfert-badge">TRANSFERT</span>
+                    <img src="diego-ankify.jpg" alt="Diego → Ankify / Nosy Be" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-car"></i> <span data-translate="tr3-title">Diego → Ankify / Nosy Be</span></h3>
+                        <p data-translate="tr3-desc">Transfert de Diego Suarez vers Ankify et liaison maritime vers Nosy Be.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 4. Ankify → Diego, taxi-brousse -->
+                <div class="transfert-card fade-in delay-3">
+                    <span class="transfert-badge">ÉCONOMIQUE</span>
+                    <img src="ankify-diego-taxi.jpg" alt="Ankify → Diego, taxi-brousse" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-bus"></i> <span data-translate="tr4-title">Ankify → Diego, taxi-brousse</span></h3>
+                        <p data-translate="tr4-desc">Trajet économique en taxi-brousse entre Ankify et Diego Suarez.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 5. Ankify → Ankarana → Diego -->
+                <div class="transfert-card fade-in">
+                    <span class="transfert-badge">CIRCUIT</span>
+                    <img src="ankify-ankarana-diego.jpg" alt="Ankify → Ankarana → Diego" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-route"></i> <span data-translate="tr5-title">Ankify → Ankarana → Diego</span></h3>
+                        <p data-translate="tr5-desc">Trajet avec arrêt découverte à la réserve de l'Ankarana avant d'arriver à Diego.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 6. Tana → Diego, Starex 12 places -->
+                <div class="transfert-card fade-in delay-1">
+                    <span class="transfert-badge">STAREX</span>
+                    <img src="tana-diego-starex.jpg" alt="Tana → Diego, Starex 12 places" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-van-shuttle"></i> <span data-translate="tr6-title">Tana → Diego, Starex 12 places</span></h3>
+                        <p data-translate="tr6-desc">Transport de groupe en Starex 12 places entre Antananarivo et Diego Suarez.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 7. Diego → Ankarana → Tsingy Rouge → Ramena -->
+                <div class="transfert-card fade-in delay-2">
+                    <span class="transfert-badge">CIRCUIT</span>
+                    <img src="diego-ankarana-tsingy.jpg" alt="Diego → Ankarana → Tsingy Rouge → Ramena" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-route"></i> <span data-translate="tr7-title">Diego → Ankarana → Tsingy Rouge → Ramena</span></h3>
+                        <p data-translate="tr7-desc">Circuit découverte depuis Diego : Ankarana, Tsingy Rouge et plage de Ramena.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 8. Morondava – Tsingy – Belo sur Mer, 7 jours -->
+                <div class="transfert-card fade-in delay-3">
+                    <span class="transfert-badge">7 JOURS</span>
+                    <img src="morondava-tsingy-belo.jpg" alt="Morondava – Tsingy – Belo sur Mer" class="transfert-image loading">
+                    <div class="transfert-content">
+                        <h3><i class="fas fa-route"></i> <span data-translate="tr8-title">Morondava – Tsingy – Belo sur Mer, 7 jours</span></h3>
+                        <p data-translate="tr8-desc">Circuit de 7 jours entre Morondava, les Tsingy de Bemaraha et Belo sur Mer.</p>
+                        <a href="https://wa.me/261325539635" target="_blank" class="transfert-link"><span data-translate="book">Réserver</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="transfertsDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="services-title">Nos Services</h2>
+            <p class="section-intro fade-in delay-1" data-translate="services-intro">
+                Nous vous accompagnons pour tous vos déplacements à Madagascar. Des services sur mesure pour un voyage sans souci.
+            </p>
+
+            <div class="services-grid" id="servicesGrid">
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-plane-arrival"></i></div>
+                    <h3 data-translate="service1-title">Transferts Aéroport</h3>
+                    <p data-translate="service1-desc">Accueil personnalisé à l'arrivée dans tous les aéroports malgaches avec véhicule confortable.</p>
+                </div>
+                <div class="service-card fade-in delay-1">
+                    <div class="service-icon"><i class="fas fa-car"></i></div>
+                    <h3 data-translate="service2-title">Véhicules Privés</h3>
+                    <p data-translate="service2-desc">4x4 climatisés, Starex 12 places et véhicules avec chauffeur pour tous vos trajets.</p>
+                </div>
+                <div class="service-card fade-in delay-2">
+                    <div class="service-icon"><i class="fas fa-route"></i></div>
+                    <h3 data-translate="service3-title">Circuits Multi-Jours</h3>
+                    <p data-translate="service3-desc">Circuits de plusieurs jours avec arrêts découverte et hébergement inclus.</p>
+                </div>
+                <div class="service-card fade-in delay-3">
+                    <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3 data-translate="service4-title">Chauffeurs Experts</h3>
+                    <p data-translate="service4-desc">Chauffeurs professionnels connaissant parfaitement les routes de Madagascar.</p>
+                </div>
+                <div class="service-card fade-in delay-4">
+                    <div class="service-icon"><i class="fas fa-headset"></i></div>
+                    <h3 data-translate="service5-title">Assistance 24/7</h3>
+                    <p data-translate="service5-desc">Support permanent pendant tout votre séjour pour répondre à vos besoins.</p>
+                </div>
+                <div class="service-card fade-in delay-5">
+                    <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3 data-translate="service6-title">Réservation Facile</h3>
+                    <p data-translate="service6-desc">Réservez directement sur WhatsApp, réponse rapide garantie.</p>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="servicesDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title fade-in" data-translate="contact-title">Contactez-Nous</h2>
+            <p class="section-intro fade-in delay-1" data-translate="contact-intro">
+                Prêt à réserver votre transfert ? Notre équipe est à votre disposition pour organiser vos déplacements.
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3 data-translate="contact-phone">Téléphone</h3>
+                    <div class="contact-info">
+                        <a href="tel:+261325539635">
+                            <i class="fas fa-phone"></i> +261 32 55 396 35
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in delay-1">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h3 data-translate="contact-email">Email</h3>
+                    <div class="contact-info">
+                        <a href="mailto:islandmadatravel@gmail.com">
+                            <i class="fas fa-at"></i> islandmadatravel@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in delay-2">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3 data-translate="contact-address">Adresse</h3>
+                    <div class="contact-info">
+                        <p style="text-align:center;color:#d4dce0;line-height:1.8;">
+                            <i class="fas fa-hotel"></i><br>
+                            Island Mada Travel<br>
+                            Antsiranana (Diego Suarez)<br>
+                            Madagascar
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-buttons fade-in delay-3">
+                <a href="https://wa.me/261325539635" target="_blank" class="btn" style="background:linear-gradient(135deg,#25D366,#128C7E);border-color:#25D366;">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-translate="whatsapp-btn">WhatsApp</span>
+                </a>
+                <a href="mailto:islandmadatravel@gmail.com" class="btn btn-outline">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-translate="email-btn">Envoyer un Email</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo fade-in">
+                    <i class="fas fa-map-marked-alt"></i> ISLAND MADA TRAVEL
+                </div>
+                <p class="footer-tagline fade-in delay-1" data-translate="footer-tagline">
+                    Votre partenaire de confiance pour tous vos déplacements à Madagascar. Transferts sécurisés, chauffeurs experts et service personnalisé.
+                </p>
+                <div class="social-links fade-in delay-2">
+                    <a href="https://wa.me/261325539635" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:islandmadatravel@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+                <div class="footer-contact-info fade-in delay-3">
+                    <p><i class="fas fa-phone"></i> +261 32 55 396 35</p>
+                    <p><i class="fas fa-envelope"></i> islandmadatravel@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Antsiranana, Diego Suarez, Madagascar</p>
+                </div>
+                <div class="copyright fade-in delay-4">
+                    © <span id="currentYear"></span> Island Mada Travel. <span data-translate="copyright">Tous droits réservés.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        const translations = {
+            fr: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Transferts & Transport Privé",
+                "nav-home": "Accueil",
+                "nav-transferts": "Transferts",
+                "nav-services": "Services",
+                "nav-contact": "Contact",
+                "select-language": "Changer la langue",
+                "lang-fr": "Français",
+                "lang-en": "English",
+                "lang-de": "Deutsch",
+                "lang-es": "Español",
+                "lang-it": "Italiano",
+                "hero-title": "Transferts & Transport Privé",
+                "hero-subtitle": "Déplacez-vous en toute sécurité à Madagascar : transferts aéroport, trajets inter-villes, 4x4 climatisés, Starex et circuits multi-jours. Réservez directement sur WhatsApp.",
+                "feature1-title": "Aéroport",
+                "feature1-desc": "Accueil personnalisé à votre arrivée à Nosy Be et dans tous les aéroports.",
+                "feature2-title": "4x4 climatisé",
+                "feature2-desc": "Véhicules confortables et climatisés pour tous vos trajets.",
+                "feature3-title": "Starex 12 places",
+                "feature3-desc": "Transport de groupe avec chauffeur pour les longs trajets.",
+                "hero-btn": "Voir les Transferts",
+                "transferts-title": "Nos Transferts",
+                "transferts-intro": "8 formules de transfert pour tous vos déplacements à Madagascar. Réservez directement sur WhatsApp.",
+                "book": "Réserver",
+                "tr1-title": "Transfert aéroport Nosy Be",
+                "tr1-desc": "Accueil personnalisé à votre arrivée à l'aéroport de Nosy Be et transfert vers votre hôtel.",
+                "tr2-title": "Ankify → Diego, 4x4 climatisé",
+                "tr2-desc": "Trajet confortable en 4x4 climatisé entre Ankify et Diego Suarez, avec chauffeur.",
+                "tr3-title": "Diego → Ankify / Nosy Be",
+                "tr3-desc": "Transfert de Diego Suarez vers Ankify et liaison maritime vers Nosy Be.",
+                "tr4-title": "Ankify → Diego, taxi-brousse",
+                "tr4-desc": "Trajet économique en taxi-brousse entre Ankify et Diego Suarez.",
+                "tr5-title": "Ankify → Ankarana → Diego",
+                "tr5-desc": "Trajet avec arrêt découverte à la réserve de l'Ankarana avant d'arriver à Diego.",
+                "tr6-title": "Tana → Diego, Starex 12 places",
+                "tr6-desc": "Transport de groupe en Starex 12 places entre Antananarivo et Diego Suarez.",
+                "tr7-title": "Diego → Ankarana → Tsingy Rouge → Ramena",
+                "tr7-desc": "Circuit découverte depuis Diego : Ankarana, Tsingy Rouge et plage de Ramena.",
+                "tr8-title": "Morondava – Tsingy – Belo sur Mer, 7 jours",
+                "tr8-desc": "Circuit de 7 jours entre Morondava, les Tsingy de Bemaraha et Belo sur Mer.",
+                "services-title": "Nos Services",
+                "services-intro": "Nous vous accompagnons pour tous vos déplacements à Madagascar. Des services sur mesure pour un voyage sans souci.",
+                "service1-title": "Transferts Aéroport",
+                "service1-desc": "Accueil personnalisé à l'arrivée dans tous les aéroports malgaches avec véhicule confortable.",
+                "service2-title": "Véhicules Privés",
+                "service2-desc": "4x4 climatisés, Starex 12 places et véhicules avec chauffeur pour tous vos trajets.",
+                "service3-title": "Circuits Multi-Jours",
+                "service3-desc": "Circuits de plusieurs jours avec arrêts découverte et hébergement inclus.",
+                "service4-title": "Chauffeurs Experts",
+                "service4-desc": "Chauffeurs professionnels connaissant parfaitement les routes de Madagascar.",
+                "service5-title": "Assistance 24/7",
+                "service5-desc": "Support permanent pendant tout votre séjour pour répondre à vos besoins.",
+                "service6-title": "Réservation Facile",
+                "service6-desc": "Réservez directement sur WhatsApp, réponse rapide garantie.",
+                "contact-title": "Contactez-Nous",
+                "contact-intro": "Prêt à réserver votre transfert ? Notre équipe est à votre disposition pour organiser vos déplacements.",
+                "contact-phone": "Téléphone",
+                "contact-email": "Email",
+                "contact-address": "Adresse",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Envoyer un Email",
+                "footer-tagline": "Votre partenaire de confiance pour tous vos déplacements à Madagascar. Transferts sécurisés, chauffeurs experts et service personnalisé.",
+                "copyright": "Tous droits réservés."
+            },
+            en: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Transfers & Private Transport",
+                "nav-home": "Home",
+                "nav-transferts": "Transfers",
+                "nav-services": "Services",
+                "nav-contact": "Contact",
+                "select-language": "Change Language",
+                "lang-fr": "French",
+                "lang-en": "English",
+                "lang-de": "German",
+                "lang-es": "Spanish",
+                "lang-it": "Italian",
+                "hero-title": "Transfers & Private Transport",
+                "hero-subtitle": "Travel safely in Madagascar: airport transfers, inter-city trips, air-conditioned 4x4s, Starex and multi-day circuits. Book directly on WhatsApp.",
+                "feature1-title": "Airport",
+                "feature1-desc": "Personalized welcome on arrival in Nosy Be and all airports.",
+                "feature2-title": "Air-conditioned 4x4",
+                "feature2-desc": "Comfortable and air-conditioned vehicles for all your trips.",
+                "feature3-title": "Starex 12 seats",
+                "feature3-desc": "Group transport with driver for long journeys.",
+                "hero-btn": "View Transfers",
+                "transferts-title": "Our Transfers",
+                "transferts-intro": "8 transfer options for all your travel in Madagascar. Book directly on WhatsApp.",
+                "book": "Book",
+                "tr1-title": "Nosy Be airport transfer",
+                "tr1-desc": "Personalized welcome on arrival at Nosy Be airport and transfer to your hotel.",
+                "tr2-title": "Ankify → Diego, air-conditioned 4x4",
+                "tr2-desc": "Comfortable air-conditioned 4x4 trip between Ankify and Diego Suarez, with driver.",
+                "tr3-title": "Diego → Ankify / Nosy Be",
+                "tr3-desc": "Transfer from Diego Suarez to Ankify and sea connection to Nosy Be.",
+                "tr4-title": "Ankify → Diego, taxi-brousse",
+                "tr4-desc": "Economical taxi-brousse trip between Ankify and Diego Suarez.",
+                "tr5-title": "Ankify → Ankarana → Diego",
+                "tr5-desc": "Trip with a discovery stop at Ankarana Reserve before arriving in Diego.",
+                "tr6-title": "Tana → Diego, Starex 12 seats",
+                "tr6-desc": "Group transport by Starex 12 seats between Antananarivo and Diego Suarez.",
+                "tr7-title": "Diego → Ankarana → Red Tsingy → Ramena",
+                "tr7-desc": "Discovery circuit from Diego: Ankarana, Red Tsingy and Ramena beach.",
+                "tr8-title": "Morondava – Tsingy – Belo sur Mer, 7 days",
+                "tr8-desc": "7-day circuit between Morondava, the Tsingy de Bemaraha and Belo sur Mer.",
+                "services-title": "Our Services",
+                "services-intro": "We accompany you for all your travel in Madagascar. Tailor-made services for a worry-free trip.",
+                "service1-title": "Airport Transfers",
+                "service1-desc": "Personalized welcome at all Malagasy airports with comfortable vehicles.",
+                "service2-title": "Private Vehicles",
+                "service2-desc": "Air-conditioned 4x4s, Starex 12 seats and vehicles with driver for all your trips.",
+                "service3-title": "Multi-Day Circuits",
+                "service3-desc": "Multi-day circuits with discovery stops and accommodation included.",
+                "service4-title": "Expert Drivers",
+                "service4-desc": "Professional drivers who know Madagascar's roads perfectly.",
+                "service5-title": "24/7 Assistance",
+                "service5-desc": "Permanent support throughout your stay to meet your needs.",
+                "service6-title": "Easy Booking",
+                "service6-desc": "Book directly on WhatsApp, fast response guaranteed.",
+                "contact-title": "Contact Us",
+                "contact-intro": "Ready to book your transfer? Our team is at your disposal to organize your travel.",
+                "contact-phone": "Phone",
+                "contact-email": "Email",
+                "contact-address": "Address",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Send Email",
+                "footer-tagline": "Your trusted partner for all your travel in Madagascar. Secure transfers, expert drivers and personalized service.",
+                "copyright": "All rights reserved."
+            },
+            de: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Transfers & Privattransport",
+                "nav-home": "Startseite",
+                "nav-transferts": "Transfers",
+                "nav-services": "Dienstleistungen",
+                "nav-contact": "Kontakt",
+                "select-language": "Sprache ändern",
+                "lang-fr": "Französisch",
+                "lang-en": "Englisch",
+                "lang-de": "Deutsch",
+                "lang-es": "Spanisch",
+                "lang-it": "Italienisch",
+                "hero-title": "Transfers & Privattransport",
+                "hero-subtitle": "Reisen Sie sicher in Madagaskar: Flughafentransfers, Fahrten zwischen Städten, klimatisierte 4x4, Starex und Mehrtagestouren. Buchen Sie direkt auf WhatsApp.",
+                "feature1-title": "Flughafen",
+                "feature1-desc": "Persönlicher Empfang bei Ihrer Ankunft in Nosy Be und allen Flughäfen.",
+                "feature2-title": "Klimatisierter 4x4",
+                "feature2-desc": "Komfortable und klimatisierte Fahrzeuge für alle Ihre Fahrten.",
+                "feature3-title": "Starex 12 Sitze",
+                "feature3-desc": "Gruppentransport mit Fahrer für lange Strecken.",
+                "hero-btn": "Transfers anzeigen",
+                "transferts-title": "Unsere Transfers",
+                "transferts-intro": "8 Transferoptionen für alle Ihre Reisen in Madagaskar. Buchen Sie direkt auf WhatsApp.",
+                "book": "Buchen",
+                "tr1-title": "Flughafentransfer Nosy Be",
+                "tr1-desc": "Persönlicher Empfang bei Ihrer Ankunft am Flughafen Nosy Be und Transfer zu Ihrem Hotel.",
+                "tr2-title": "Ankify → Diego, klimatisierter 4x4",
+                "tr2-desc": "Komfortable Fahrt im klimatisierten 4x4 zwischen Ankify und Diego Suarez, mit Fahrer.",
+                "tr3-title": "Diego → Ankify / Nosy Be",
+                "tr3-desc": "Transfer von Diego Suarez nach Ankify und Schiffsverbindung nach Nosy Be.",
+                "tr4-title": "Ankify → Diego, Taxi-Brousse",
+                "tr4-desc": "Wirtschaftliche Taxi-Brousse-Fahrt zwischen Ankify und Diego Suarez.",
+                "tr5-title": "Ankify → Ankarana → Diego",
+                "tr5-desc": "Fahrt mit Entdeckungsstopp im Ankarana-Reservat vor der Ankunft in Diego.",
+                "tr6-title": "Tana → Diego, Starex 12 Sitze",
+                "tr6-desc": "Gruppentransport mit Starex 12 Sitzen zwischen Antananarivo und Diego Suarez.",
+                "tr7-title": "Diego → Ankarana → Rote Tsingy → Ramena",
+                "tr7-desc": "Entdeckungstour ab Diego: Ankarana, Rote Tsingy und Strand von Ramena.",
+                "tr8-title": "Morondava – Tsingy – Belo sur Mer, 7 Tage",
+                "tr8-desc": "7-tägige Tour zwischen Morondava, den Tsingy de Bemaraha und Belo sur Mer.",
+                "services-title": "Unsere Dienstleistungen",
+                "services-intro": "Wir begleiten Sie bei allen Ihren Reisen in Madagaskar. Maßgeschneiderte Dienstleistungen für eine sorgenfreie Reise.",
+                "service1-title": "Flughafentransfers",
+                "service1-desc": "Persönlicher Empfang an allen madagassischen Flughäfen mit komfortablen Fahrzeugen.",
+                "service2-title": "Privatfahrzeuge",
+                "service2-desc": "Klimatisierte 4x4, Starex 12 Sitze und Fahrzeuge mit Fahrer für alle Ihre Fahrten.",
+                "service3-title": "Mehrtagestouren",
+                "service3-desc": "Mehrtägige Touren mit Entdeckungsstopps und Unterkunft inklusive.",
+                "service4-title": "Erfahrene Fahrer",
+                "service4-desc": "Professionelle Fahrer, die die Straßen Madagaskars perfekt kennen.",
+                "service5-title": "24/7 Unterstützung",
+                "service5-desc": "Permanente Unterstützung während Ihres gesamten Aufenthalts zur Erfüllung Ihrer Bedürfnisse.",
+                "service6-title": "Einfache Buchung",
+                "service6-desc": "Buchen Sie direkt auf WhatsApp, schnelle Antwort garantiert.",
+                "contact-title": "Kontaktieren Sie uns",
+                "contact-intro": "Bereit, Ihren Transfer zu buchen? Unser Team steht Ihnen zur Verfügung, um Ihre Reisen zu organisieren.",
+                "contact-phone": "Telefon",
+                "contact-email": "E-Mail",
+                "contact-address": "Adresse",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "E-Mail senden",
+                "footer-tagline": "Ihr vertrauenswürdiger Partner für alle Ihre Reisen in Madagaskar. Sichere Transfers, erfahrene Fahrer und persönlicher Service.",
+                "copyright": "Alle Rechte vorbehalten."
+            },
+            es: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Traslados y Transporte Privado",
+                "nav-home": "Inicio",
+                "nav-transferts": "Traslados",
+                "nav-services": "Servicios",
+                "nav-contact": "Contacto",
+                "select-language": "Cambiar Idioma",
+                "lang-fr": "Francés",
+                "lang-en": "Inglés",
+                "lang-de": "Alemán",
+                "lang-es": "Español",
+                "lang-it": "Italiano",
+                "hero-title": "Traslados y Transporte Privado",
+                "hero-subtitle": "Viaja con seguridad en Madagascar: traslados aeropuerto, viajes interurbanos, 4x4 climatizados, Starex y circuitos de varios días. Reserva directamente por WhatsApp.",
+                "feature1-title": "Aeropuerto",
+                "feature1-desc": "Bienvenida personalizada a su llegada a Nosy Be y todos los aeropuertos.",
+                "feature2-title": "4x4 climatizado",
+                "feature2-desc": "Vehículos cómodos y climatizados para todos sus viajes.",
+                "feature3-title": "Starex 12 plazas",
+                "feature3-desc": "Transporte de grupo con conductor para largos trayectos.",
+                "hero-btn": "Ver Traslados",
+                "transferts-title": "Nuestros Traslados",
+                "transferts-intro": "8 opciones de traslado para todos sus viajes en Madagascar. Reserve directamente por WhatsApp.",
+                "book": "Reservar",
+                "tr1-title": "Traslado aeropuerto Nosy Be",
+                "tr1-desc": "Bienvenida personalizada a su llegada al aeropuerto de Nosy Be y traslado a su hotel.",
+                "tr2-title": "Ankify → Diego, 4x4 climatizado",
+                "tr2-desc": "Viaje cómodo en 4x4 climatizado entre Ankify y Diego Suarez, con conductor.",
+                "tr3-title": "Diego → Ankify / Nosy Be",
+                "tr3-desc": "Traslado de Diego Suarez a Ankify y conexión marítima a Nosy Be.",
+                "tr4-title": "Ankify → Diego, taxi-brousse",
+                "tr4-desc": "Viaje económico en taxi-brousse entre Ankify y Diego Suarez.",
+                "tr5-title": "Ankify → Ankarana → Diego",
+                "tr5-desc": "Viaje con parada de descubrimiento en la Reserva de Ankarana antes de llegar a Diego.",
+                "tr6-title": "Tana → Diego, Starex 12 plazas",
+                "tr6-desc": "Transporte de grupo en Starex 12 plazas entre Antananarivo y Diego Suarez.",
+                "tr7-title": "Diego → Ankarana → Tsingy Rojo → Ramena",
+                "tr7-desc": "Circuito de descubrimiento desde Diego: Ankarana, Tsingy Rojo y playa de Ramena.",
+                "tr8-title": "Morondava – Tsingy – Belo sur Mer, 7 días",
+                "tr8-desc": "Circuito de 7 días entre Morondava, los Tsingy de Bemaraha y Belo sur Mer.",
+                "services-title": "Nuestros Servicios",
+                "services-intro": "Te acompañamos para todos tus viajes en Madagascar. Servicios a medida para un viaje sin preocupaciones.",
+                "service1-title": "Traslados Aeropuerto",
+                "service1-desc": "Bienvenida personalizada en todos los aeropuertos de Madagascar con vehículos cómodos.",
+                "service2-title": "Vehículos Privados",
+                "service2-desc": "4x4 climatizados, Starex 12 plazas y vehículos con conductor para todos tus viajes.",
+                "service3-title": "Circuitos Multi-Día",
+                "service3-desc": "Circuitos de varios días con paradas de descubrimiento y alojamiento incluido.",
+                "service4-title": "Conductores Expertos",
+                "service4-desc": "Conductores profesionales que conocen perfectamente las carreteras de Madagascar.",
+                "service5-title": "Asistencia 24/7",
+                "service5-desc": "Soporte permanente durante toda su estancia para satisfacer sus necesidades.",
+                "service6-title": "Reserva Fácil",
+                "service6-desc": "Reserve directamente por WhatsApp, respuesta rápida garantizada.",
+                "contact-title": "Contáctenos",
+                "contact-intro": "¿Listo para reservar su traslado? Nuestro equipo está a su disposición para organizar sus viajes.",
+                "contact-phone": "Teléfono",
+                "contact-email": "Correo Electrónico",
+                "contact-address": "Dirección",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Enviar Correo",
+                "footer-tagline": "Su socio de confianza para todos sus viajes en Madagascar. Traslados seguros, conductores expertos y servicio personalizado.",
+                "copyright": "Todos los derechos reservados."
+            },
+            it: {
+                "site-title": "ISLAND MADA TRAVEL",
+                "site-tagline": "Trasferimenti & Trasporto Privato",
+                "nav-home": "Home",
+                "nav-transferts": "Trasferimenti",
+                "nav-services": "Servizi",
+                "nav-contact": "Contatto",
+                "select-language": "Cambia Lingua",
+                "lang-fr": "Francese",
+                "lang-en": "Inglese",
+                "lang-de": "Tedesco",
+                "lang-es": "Spagnolo",
+                "lang-it": "Italiano",
+                "hero-title": "Trasferimenti & Trasporto Privato",
+                "hero-subtitle": "Viaggia in sicurezza in Madagascar: trasferimenti aeroporto, viaggi interurbani, 4x4 climatizzati, Starex e circuiti di più giorni. Prenota direttamente su WhatsApp.",
+                "feature1-title": "Aeroporto",
+                "feature1-desc": "Benvenuto personalizzato al tuo arrivo a Nosy Be e in tutti gli aeroporti.",
+                "feature2-title": "4x4 climatizzato",
+                "feature2-desc": "Veicoli confortevoli e climatizzati per tutti i tuoi viaggi.",
+                "feature3-title": "Starex 12 posti",
+                "feature3-desc": "Trasporto di gruppo con autista per lunghi tragitti.",
+                "hero-btn": "Vedi Trasferimenti",
+                "transferts-title": "I Nostri Trasferimenti",
+                "transferts-intro": "8 opzioni di trasferimento per tutti i tuoi viaggi in Madagascar. Prenota direttamente su WhatsApp.",
+                "book": "Prenota",
+                "tr1-title": "Trasferimento aeroporto Nosy Be",
+                "tr1-desc": "Benvenuto personalizzato al tuo arrivo all'aeroporto di Nosy Be e trasferimento al tuo hotel.",
+                "tr2-title": "Ankify → Diego, 4x4 climatizzato",
+                "tr2-desc": "Viaggio confortevole in 4x4 climatizzato tra Ankify e Diego Suarez, con autista.",
+                "tr3-title": "Diego → Ankify / Nosy Be",
+                "tr3-desc": "Trasferimento da Diego Suarez ad Ankify e collegamento marittimo per Nosy Be.",
+                "tr4-title": "Ankify → Diego, taxi-brousse",
+                "tr4-desc": "Viaggio economico in taxi-brousse tra Ankify e Diego Suarez.",
+                "tr5-title": "Ankify → Ankarana → Diego",
+                "tr5-desc": "Viaggio con sosta di scoperta alla Riserva di Ankarana prima di arrivare a Diego.",
+                "tr6-title": "Tana → Diego, Starex 12 posti",
+                "tr6-desc": "Trasporto di gruppo in Starex 12 posti tra Antananarivo e Diego Suarez.",
+                "tr7-title": "Diego → Ankarana → Tsingy Rosso → Ramena",
+                "tr7-desc": "Circuito di scoperta da Diego: Ankarana, Tsingy Rosso e spiaggia di Ramena.",
+                "tr8-title": "Morondava – Tsingy – Belo sur Mer, 7 giorni",
+                "tr8-desc": "Circuito di 7 giorni tra Morondava, gli Tsingy di Bemaraha e Belo sur Mer.",
+                "services-title": "I nostri Servizi",
+                "services-intro": "Ti accompagniamo per tutti i tuoi viaggi in Madagascar. Servizi su misura per un viaggio senza preoccupazioni.",
+                "service1-title": "Trasferimenti Aeroporto",
+                "service1-desc": "Benvenuto personalizzato in tutti gli aeroporti malgasci con veicoli confortevoli.",
+                "service2-title": "Veicoli Privati",
+                "service2-desc": "4x4 climatizzati, Starex 12 posti e veicoli con autista per tutti i tuoi viaggi.",
+                "service3-title": "Circuiti Multi-Giorno",
+                "service3-desc": "Circuiti di più giorni con soste di scoperta e alloggio incluso.",
+                "service4-title": "Autisti Esperti",
+                "service4-desc": "Autisti professionisti che conoscono perfettamente le strade del Madagascar.",
+                "service5-title": "Assistenza 24/7",
+                "service5-desc": "Supporto permanente durante tutto il tuo soggiorno per rispondere alle tue esigenze.",
+                "service6-title": "Prenotazione Facile",
+                "service6-desc": "Prenota direttamente su WhatsApp, risposta rapida garantita.",
+                "contact-title": "Contattaci",
+                "contact-intro": "Pronto a prenotare il tuo trasferimento? Il nostro team è a tua disposizione per organizzare i tuoi viaggi.",
+                "contact-phone": "Telefono",
+                "contact-email": "Email",
+                "contact-address": "Indirizzo",
+                "whatsapp-btn": "WhatsApp",
+                "email-btn": "Invia Email",
+                "footer-tagline": "Il tuo partner di fiducia per tutti i tuoi viaggi in Madagascar. Trasferimenti sicuri, autisti esperti e servizio personalizzato.",
+                "copyright": "Tutti i diritti riservati."
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            if (!t) return;
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key] !== undefined) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t[key];
+                    else el.innerHTML = t[key];
+                }
+            });
+            document.querySelectorAll('.current-lang, .current-lang-mobile').forEach(el => {
+                el.textContent = lang.toUpperCase();
+            });
+            document.querySelectorAll('.language-option, .mobile-language-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.getAttribute('data-lang') === lang) opt.classList.add('active');
+            });
+            localStorage.setItem('islandMadaLang', lang);
+            if (document.getElementById('mobileMenu').classList.contains('active')) {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.body.style.overflow = '';
+                document.getElementById('menuToggle').innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileLangBtn = document.getElementById('mobileLangBtn');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+
+        mobileLangBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+            setTimeout(() => {
+                const sec = document.querySelector('.mobile-language-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('active') &&
+                !mobileMenu.contains(e.target) &&
+                !menuToggle.contains(e.target) &&
+                !mobileLangBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        document.querySelectorAll('.language-option, .mobile-language-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                e.preventDefault();
+                changeLanguage(opt.getAttribute('data-lang'));
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('fade-in');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '8px 5%';
+                header.style.boxShadow = '0 5px 15px rgba(30, 58, 95, 0.5)';
+            } else {
+                header.style.padding = '12px 5%';
+                header.style.boxShadow = '0 5px 20px rgba(30, 58, 95, 0.35)';
+            }
+        });
+
+        document.querySelectorAll('.loading').forEach(img => {
+            setTimeout(() => img.classList.remove('loading'), 500);
+        });
+
+        const handleResize = () => {
+            if (window.innerWidth > 992 && mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        };
+
+        function buildDots(grid, dotsContainer) {
+            if (!grid || !dotsContainer) return;
+            const cards = grid.children;
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < cards.length; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dotsContainer.appendChild(dot);
+            }
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+            function updateDots() {
+                const scrollLeft = grid.scrollLeft;
+                const cardWidth = cards[0].offsetWidth + 15;
+                const index = Math.round(scrollLeft / cardWidth);
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            }
+            grid.addEventListener('scroll', () => {
+                clearTimeout(grid._scrollTimer);
+                grid._scrollTimer = setTimeout(updateDots, 80);
+            }, { passive: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('islandMadaLang') || 'fr';
+            changeLanguage(savedLang);
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            window.addEventListener('resize', handleResize);
+            buildDots(document.getElementById('transfertsGrid'), document.getElementById('transfertsDots'));
+            buildDots(document.getElementById('servicesGrid'), document.getElementById('servicesDots'));
+        });
+
+        document.addEventListener('submit', (e) => {
+            if (e.target.tagName === 'FORM') e.preventDefault();
+        });
+    </script>
+</body>
+</html>
