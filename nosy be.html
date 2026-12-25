@@ -458,13 +458,13 @@
         .menu-toggle { width: 40px; height: 40px; font-size: 1.05rem; }
     }
 
-    /* ===== HERO ===== */
+    /* ===== HERO — 1 ÉCRAN DESKTOP ===== */
     .hero {
-        min-height: 100vh;
+        min-height: auto;
         display: flex; align-items: center;
         background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
                     url('plage.jpg') center/cover no-repeat fixed;
-        padding: 100px 0;
+        padding: 50px 0 40px;
         position: relative;
         overflow: hidden;
     }
@@ -481,7 +481,7 @@
         .hero {
             background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.55)),
                         url('plage.jpg') center center/cover no-repeat scroll;
-            padding: 80px 0;
+            padding: 30px 0 25px;
         }
     }
 
@@ -489,7 +489,7 @@
         max-width: 1000px;
         text-align: center;
         margin: 0 auto;
-        padding: 30px;
+        padding: 20px;
         position: relative;
         z-index: 2;
     }
@@ -497,7 +497,7 @@
     .hero-title {
         font-size: clamp(2.5rem, 6vw, 4rem);
         font-weight: 900;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
         background: linear-gradient(45deg, var(--color-primary), var(--color-gold), var(--color-secondary));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -507,10 +507,10 @@
     }
 
     .hero-subtitle {
-        font-size: clamp(1.1rem, 3vw, 1.5rem);
+        font-size: clamp(1.1rem, 3vw, 1.4rem);
         color: var(--color-light);
-        margin-bottom: 50px;
-        line-height: 1.7;
+        margin-bottom: 35px;
+        line-height: 1.6;
         opacity: 0.95;
         padding: 0 20px;
         font-weight: 300;
@@ -524,7 +524,7 @@
         justify-content: center;
         align-items: stretch;
         gap: 30px;
-        margin: 60px 0;
+        margin: 40px 0;
     }
 
     .hero-features .feature-card {
@@ -544,7 +544,7 @@
         .hero-features {
             flex-wrap: nowrap;
             gap: 8px;
-            margin: 25px 0;
+            margin: 20px 0;
             padding: 0 5px;
         }
         .hero-features .feature-card {
@@ -562,7 +562,7 @@
     }
 
     @media (max-width: 480px) {
-        .hero { min-height: auto; padding: 50px 0 30px; }
+        .hero { min-height: auto; padding: 30px 0 25px; }
         .hero-title { font-size: 1.6rem; margin-bottom: 12px; }
         .hero-subtitle { font-size: 0.85rem; margin-bottom: 20px; line-height: 1.4; }
         .hero-features { gap: 6px; margin: 15px 0; }
@@ -658,12 +658,12 @@
     }
 
     /* ===== SECTIONS ===== */
-    section { padding: clamp(80px, 10vw, 120px) 0; position: relative; }
+    section { padding: clamp(60px, 7vw, 90px) 0; position: relative; }
 
     .section-title {
-        font-size: clamp(2.2rem, 5vw, 3.2rem);
+        font-size: clamp(2rem, 4.5vw, 2.8rem);
         text-align: center;
-        margin-bottom: clamp(40px, 6vw, 70px);
+        margin-bottom: clamp(30px, 5vw, 55px);
         position: relative;
         font-weight: 800;
         color: var(--color-light);
@@ -673,9 +673,9 @@
     .section-title::after {
         content: '';
         position: absolute;
-        bottom: -20px; left: 50%;
+        bottom: -18px; left: 50%;
         transform: translateX(-50%);
-        width: 100px; height: 5px;
+        width: 90px; height: 5px;
         background: linear-gradient(90deg, var(--color-primary), var(--color-gold), var(--color-secondary));
         border-radius: 3px;
         box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
@@ -684,30 +684,30 @@
     .section-intro {
         text-align: center;
         max-width: 900px;
-        margin: 0 auto clamp(50px, 7vw, 80px);
+        margin: 0 auto clamp(35px, 5vw, 55px);
         color: #d4dce0;
-        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-        line-height: 1.7;
+        font-size: clamp(1rem, 2.2vw, 1.2rem);
+        line-height: 1.6;
         padding: 0 20px;
         font-weight: 300;
     }
 
-    /* ===== INCONTOURNABLES — GRILLE 2×2 ===== */
+    /* ===== INCONTOURNABLES — 4 COLONNES DESKTOP ===== */
     .incontournables { background: transparent; }
 
     .incontournables-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
         padding: 0 10px;
-        max-width: 1100px;
+        max-width: 1200px;
         margin: 0 auto;
     }
 
     .incontournable-card {
         background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(244, 162, 97, 0.1));
         backdrop-filter: blur(10px);
-        border-radius: 20px;
+        border-radius: 18px;
         overflow: hidden;
         transition: all 0.4s ease;
         border: 3px solid rgba(233, 196, 106, 0.4);
@@ -728,29 +728,29 @@
     }
 
     .incontournable-card:hover {
-        transform: translateY(-12px);
+        transform: translateY(-10px);
         border-color: var(--color-gold);
-        box-shadow: 0 20px 40px rgba(233, 196, 106, 0.4);
+        box-shadow: 0 18px 36px rgba(233, 196, 106, 0.4);
     }
 
     .incontournable-badge {
         position: absolute;
-        top: 15px; right: 15px;
+        top: 12px; right: 12px;
         background: linear-gradient(135deg, var(--color-gold), var(--color-secondary));
         color: var(--color-dark);
-        padding: 8px 15px;
+        padding: 6px 12px;
         border-radius: 25px;
-        font-size: 0.8rem;
+        font-size: 0.7rem;
         font-weight: 800;
         z-index: 3;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
         box-shadow: 0 4px 15px rgba(233, 196, 106, 0.5);
     }
 
     .incontournable-image {
         width: 100%;
-        height: 280px;
+        height: 180px;
         object-fit: cover;
         transition: transform 0.6s ease;
     }
@@ -760,7 +760,7 @@
     }
 
     .incontournable-content {
-        padding: 25px;
+        padding: 18px;
         position: relative;
         z-index: 1;
         display: flex;
@@ -769,36 +769,36 @@
     }
 
     .incontournable-card h3 {
-        font-size: 1.5rem;
+        font-size: 1.1rem;
         color: var(--color-light);
-        margin-bottom: 12px;
+        margin-bottom: 8px;
         display: flex;
         align-items: flex-start;
-        gap: 12px;
+        gap: 8px;
         font-weight: 800;
         line-height: 1.3;
     }
 
     .incontournable-card h3 i {
         color: var(--color-gold);
-        font-size: 1.6rem;
+        font-size: 1.2rem;
         margin-top: 2px;
         flex-shrink: 0;
     }
 
     .incontournable-subtitle {
-        font-size: 1.05rem;
+        font-size: 0.82rem;
         color: var(--color-secondary);
-        margin-bottom: 15px;
+        margin-bottom: 10px;
         font-weight: 600;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
     }
 
     .incontournable-card p {
         color: #d4dce0;
-        font-size: 1rem;
-        line-height: 1.7;
-        margin-bottom: 25px;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin-bottom: 16px;
         flex-grow: 1;
         font-weight: 300;
     }
@@ -806,43 +806,45 @@
     .incontournable-link {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         color: var(--color-gold);
         font-weight: 700;
-        font-size: 1.05rem;
+        font-size: 0.88rem;
         transition: all 0.3s ease;
-        padding: 12px 25px;
+        padding: 9px 16px;
         background: linear-gradient(135deg, rgba(233, 196, 106, 0.15), rgba(244, 162, 97, 0.15));
-        border-radius: 10px;
+        border-radius: 8px;
         border: 2px solid transparent;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 0.6px;
         width: fit-content;
         margin-top: auto;
     }
 
     .incontournable-link:hover {
-        gap: 15px;
+        gap: 12px;
         background: linear-gradient(135deg, rgba(233, 196, 106, 0.3), rgba(244, 162, 97, 0.3));
         border-color: var(--color-gold);
         transform: translateX(5px);
         box-shadow: 0 5px 15px rgba(233, 196, 106, 0.4);
     }
 
-    /* ===== EXCURSIONS ===== */
+    /* ===== EXCURSIONS — 4 COLONNES DESKTOP (17 & 18 EN SPAN 2) ===== */
     .excursions { background: transparent; }
 
     .excursions-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 25px;
-        padding: 0 15px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 0 10px;
+        max-width: 1200px;
+        margin: 0 auto;
     }
 
     .excursion-card {
         background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(244, 162, 97, 0.1));
         backdrop-filter: blur(10px);
-        border-radius: 18px;
+        border-radius: 16px;
         overflow: hidden;
         transition: all 0.4s ease;
         border: 2px solid rgba(233, 196, 106, 0.2);
@@ -851,6 +853,27 @@
         position: relative;
         display: flex;
         flex-direction: column;
+    }
+
+    /* Cartes 17 et 18 : span 2 colonnes chacune */
+    .excursions-grid .excursion-card:nth-child(17),
+    .excursions-grid .excursion-card:nth-child(18) {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .excursions-grid .excursion-card:nth-child(17) .excursion-image,
+    .excursions-grid .excursion-card:nth-child(18) .excursion-image {
+        width: 40%;
+        height: auto;
+        min-height: 200px;
+        flex-shrink: 0;
+    }
+
+    .excursions-grid .excursion-card:nth-child(17) .excursion-content,
+    .excursions-grid .excursion-card:nth-child(18) .excursion-content {
+        width: 60%;
     }
 
     .excursion-card::before {
@@ -883,16 +906,16 @@
 
     .excursion-badge {
         position: absolute;
-        top: 12px; right: 12px;
+        top: 10px; right: 10px;
         background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
         color: var(--color-light);
-        padding: 6px 12px;
+        padding: 5px 10px;
         border-radius: 20px;
-        font-size: 0.72rem;
+        font-size: 0.65rem;
         font-weight: 700;
         z-index: 3;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
         box-shadow: 0 3px 10px rgba(230, 57, 70, 0.4);
     }
 
@@ -903,7 +926,7 @@
 
     .excursion-image {
         width: 100%;
-        height: 200px;
+        height: 160px;
         object-fit: cover;
         transition: transform 0.6s ease;
     }
@@ -913,7 +936,7 @@
     }
 
     .excursion-content {
-        padding: 22px;
+        padding: 16px;
         position: relative;
         z-index: 1;
         display: flex;
@@ -922,28 +945,28 @@
     }
 
     .excursion-card h3 {
-        font-size: 1.25rem;
+        font-size: 1rem;
         color: var(--color-light);
-        margin-bottom: 12px;
+        margin-bottom: 8px;
         display: flex;
         align-items: flex-start;
-        gap: 10px;
+        gap: 8px;
         font-weight: 700;
         line-height: 1.3;
     }
 
     .excursion-card h3 i {
         color: var(--color-gold);
-        font-size: 1.3rem;
+        font-size: 1.05rem;
         margin-top: 2px;
         flex-shrink: 0;
     }
 
     .excursion-card p {
         color: #d4dce0;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 20px;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 14px;
         flex-grow: 1;
         font-weight: 300;
     }
@@ -951,23 +974,23 @@
     .excursion-link {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         color: var(--color-primary);
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: 0.8rem;
         transition: all 0.3s ease;
-        padding: 10px 18px;
+        padding: 8px 14px;
         background: rgba(230, 57, 70, 0.12);
         border-radius: 8px;
         border: 2px solid transparent;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
         width: fit-content;
         margin-top: auto;
     }
 
     .excursion-link:hover {
-        gap: 12px;
+        gap: 10px;
         background: rgba(230, 57, 70, 0.22);
         border-color: var(--color-primary);
         transform: translateX(5px);
@@ -1318,53 +1341,58 @@
             font-size: 0.78rem;
         }
 
-        /* ===== INCONTOURNABLES — GRILLE 2×2 CARRÉE ===== */
+        /* ===== INCONTOURNABLES — CARROUSEL HORIZONTAL ===== */
         .incontournables-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            padding: 0 10px;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 15px;
+            padding: 5px 15px 20px;
             margin: 0;
             max-width: 100%;
-            overflow: visible;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
 
+        .incontournables-grid::-webkit-scrollbar { display: none; }
+
         .incontournables-grid .incontournable-card {
-            flex: none;
-            width: 100%;
+            flex: 0 0 82%;
+            scroll-snap-align: center;
+            width: auto;
         }
 
         .incontournable-image {
-            height: auto;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
+            height: 220px;
             width: 100%;
+            object-fit: cover;
         }
 
         .incontournable-content {
-            padding: 12px;
+            padding: 14px;
         }
 
         .incontournable-card h3 {
-            font-size: 0.85rem;
+            font-size: 1rem;
             margin-bottom: 6px;
-            gap: 6px;
+            gap: 8px;
         }
 
         .incontournable-card h3 i {
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
 
         .incontournable-subtitle {
-            font-size: 0.65rem;
-            margin-bottom: 6px;
-            letter-spacing: 0.3px;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
         }
 
         .incontournable-card p {
-            font-size: 0.7rem;
-            line-height: 1.35;
-            margin-bottom: 10px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
@@ -1372,70 +1400,88 @@
         }
 
         .incontournable-link {
-            font-size: 0.7rem;
-            padding: 7px 12px;
-            gap: 5px;
-            letter-spacing: 0.3px;
+            font-size: 0.78rem;
+            padding: 8px 14px;
+            gap: 6px;
+            letter-spacing: 0.4px;
         }
 
         .incontournable-badge {
-            font-size: 0.55rem;
-            padding: 4px 8px;
-            top: 8px;
-            right: 8px;
+            font-size: 0.62rem;
+            padding: 5px 10px;
+            top: 10px;
+            right: 10px;
         }
 
-        #incontournablesDots { display: none; }
+        #incontournablesDots { display: flex; }
 
-        /* ===== EXCURSIONS — GRILLE 2×2 SCROLLABLE INTERNE ===== */
+        /* ===== EXCURSIONS — CARROUSEL HORIZONTAL ===== */
         .excursions-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            padding: 0 10px;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 15px;
+            padding: 5px 15px 20px;
             margin: 0;
-            overflow: visible;
-            max-height: 70vh;
-            overflow-y: auto;
+            max-width: 100%;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
 
-        .excursions-grid::-webkit-scrollbar { width: 4px; }
-        .excursions-grid::-webkit-scrollbar-thumb {
-            background: rgba(230, 57, 70, 0.5);
-            border-radius: 4px;
-        }
+        .excursions-grid::-webkit-scrollbar { display: none; }
 
         .excursions-grid .excursion-card {
-            flex: none;
+            flex: 0 0 82%;
+            scroll-snap-align: center;
+            width: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Annuler le span 2 sur mobile */
+        .excursions-grid .excursion-card:nth-child(17),
+        .excursions-grid .excursion-card:nth-child(18) {
+            grid-column: auto;
+            flex-direction: column;
+        }
+
+        .excursions-grid .excursion-card:nth-child(17) .excursion-image,
+        .excursions-grid .excursion-card:nth-child(18) .excursion-image {
+            width: 100%;
+            height: 220px;
+            min-height: 220px;
+        }
+
+        .excursions-grid .excursion-card:nth-child(17) .excursion-content,
+        .excursions-grid .excursion-card:nth-child(18) .excursion-content {
             width: 100%;
         }
 
         .excursion-image {
-            height: auto;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
+            height: 220px;
             width: 100%;
+            object-fit: cover;
         }
 
         .excursion-content {
-            padding: 12px;
+            padding: 14px;
         }
 
         .excursion-card h3 {
-            font-size: 0.85rem;
+            font-size: 1rem;
             margin-bottom: 6px;
-            gap: 6px;
+            gap: 8px;
         }
 
         .excursion-card h3 i {
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
 
         .excursion-card p {
-            font-size: 0.68rem;
-            line-height: 1.35;
-            margin-bottom: 10px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
@@ -1443,20 +1489,20 @@
         }
 
         .excursion-link {
-            font-size: 0.7rem;
-            padding: 7px 12px;
-            gap: 5px;
-            letter-spacing: 0.3px;
+            font-size: 0.78rem;
+            padding: 8px 14px;
+            gap: 6px;
+            letter-spacing: 0.4px;
         }
 
         .excursion-badge {
-            font-size: 0.55rem;
-            padding: 4px 8px;
-            top: 8px;
-            right: 8px;
+            font-size: 0.62rem;
+            padding: 5px 10px;
+            top: 10px;
+            right: 10px;
         }
 
-        #excursionsDots { display: none; }
+        #excursionsDots { display: flex; }
 
         /* ===== SERVICES — GRILLE 2×3 ===== */
         .services-grid {
