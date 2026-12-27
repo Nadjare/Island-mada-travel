@@ -36,11 +36,11 @@
             padding: 0 20px;
         }
 
-        /* ===== HEADER ===== */
+        /* ===== HEADER IDENTIQUE AUX AUTRES PAGES ===== */
         .header {
             background: rgba(26, 10, 26, 0.95);
             backdrop-filter: blur(10px);
-            padding: 30px 0;
+            padding: 20px 0;
             border-bottom: 3px solid var(--color-primary);
             box-shadow: 0 5px 20px rgba(155, 89, 182, 0.3);
             position: sticky;
@@ -52,36 +52,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
         }
-        
-        .logo-img{
-            width: 50px;     /* ajuste la taille */
+
+        .logo-icon {
+            width: 50px;
             height: 50px;
-            object-fit: cover;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-secondary);
+            box-shadow: 0 0 12px rgba(155, 89, 182, 0.5);
         }
 
-       .logo-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    overflow: hidden; /* très important */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logo-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* évite que l'image soit écrasée */
-    border-radius: 50%;
-}
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
 
         .logo-text {
             display: flex;
@@ -89,14 +88,50 @@
         }
 
         .logo-title {
-            font-size: 1.8rem;
-            font-weight: 900;
+            font-size: 1.5rem;
+            font-weight: 800;
             color: white;
+            line-height: 1.1;
         }
 
-        .logo-subtitle {
-            font-size: 0.9rem;
+        .logo-tagline {
+            font-size: 0.75rem;
             color: var(--color-secondary);
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        /* ===== NAV DESKTOP ===== */
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .nav-desktop { display: none; }
+        }
+
+        .nav-link {
+            color: white;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+            background: rgba(241, 196, 15, 0.15);
+        }
+
+        .nav-link.active {
+            color: var(--color-secondary);
+            font-weight: 700;
         }
 
         /* ===== SELECTEUR DE LANGUE ===== */
@@ -105,21 +140,22 @@
         }
 
         .language-btn {
-            background: rgba(155, 89, 182, 0.2);
-            border: 2px solid var(--color-primary);
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.25), rgba(241, 196, 15, 0.25));
+            border: 2px solid var(--color-secondary);
             color: white;
-            padding: 12px 25px;
+            padding: 8px 14px;
             border-radius: 10px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.85rem;
             transition: all 0.3s ease;
         }
 
         .language-btn:hover {
-            background: rgba(155, 89, 182, 0.3);
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.4), rgba(241, 196, 15, 0.4));
             transform: translateY(-2px);
         }
 
@@ -131,11 +167,12 @@
             background: rgba(26, 10, 26, 0.98);
             backdrop-filter: blur(15px);
             border-radius: 10px;
-            padding: 15px;
+            padding: 12px;
             margin-top: 10px;
             display: none;
             border: 2px solid var(--color-primary);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
         }
 
         .language-selector:hover .language-dropdown {
@@ -146,39 +183,205 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px;
+            padding: 10px;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s ease;
             color: white;
+            font-size: 0.9rem;
         }
 
         .language-option:hover {
             background: rgba(155, 89, 182, 0.2);
+            transform: translateX(5px);
         }
 
         .language-option.active {
             background: linear-gradient(90deg, rgba(155, 89, 182, 0.3), rgba(241, 196, 15, 0.3));
             color: var(--color-secondary);
+            font-weight: 700;
         }
 
         .flag-icon {
-            width: 25px;
-            height: 25px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--color-secondary);
         }
 
+        /* ===== MOBILE CONTROLS ===== */
+        .mobile-controls {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-controls { display: flex; }
+        }
+
+        .language-mobile-btn {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.25), rgba(241, 196, 15, 0.25));
+            border: 2px solid var(--color-secondary);
+            color: white;
+            padding: 9px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            background: linear-gradient(135deg, var(--color-primary), #7d3c98);
+            border: 2px solid var(--color-secondary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ===== MENU MOBILE ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 10, 26, 0.98), rgba(155, 89, 182, 0.15));
+            backdrop-filter: blur(20px);
+            padding: 100px 35px 35px;
+            box-shadow: -5px 0 30px rgba(155, 89, 182, 0.4);
+            transition: right 0.4s ease;
+            z-index: 999;
+            overflow-y: auto;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--color-primary), #7d3c98);
+            border: 2px solid var(--color-secondary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1000;
+        }
+
+        .mobile-nav {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .mobile-nav li { margin-bottom: 12px; }
+
+        .mobile-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            background: linear-gradient(90deg, rgba(155, 89, 182, 0.15), rgba(241, 196, 15, 0.05));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            border: 2px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav a.active {
+            background: linear-gradient(90deg, rgba(155, 89, 182, 0.3), rgba(241, 196, 15, 0.15));
+            border-left-color: var(--color-secondary);
+            transform: translateX(10px);
+            border-color: var(--color-secondary);
+        }
+
+        .mobile-nav i {
+            width: 24px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--color-secondary);
+        }
+
+        .mobile-language-section {
+            padding: 25px 0;
+            border-top: 2px solid rgba(155, 89, 182, 0.3);
+            border-bottom: 2px solid rgba(241, 196, 15, 0.3);
+        }
+
+        .mobile-language-title {
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mobile-language-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .mobile-language-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.15), rgba(241, 196, 15, 0.1));
+            border-radius: 10px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .mobile-language-option.active {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.4), rgba(241, 196, 15, 0.3));
+            color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+
         /* ===== GALERIE PAR RÉGIONS ===== */
         .gallery-section {
-            padding: 80px 0;
+            padding: 60px 0;
         }
 
         .section-title {
             text-align: center;
-            font-size: 2.8rem;
-            margin-bottom: 60px;
+            font-size: 2.4rem;
+            margin-bottom: 50px;
             color: white;
             position: relative;
         }
@@ -200,22 +403,24 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 50px;
+            gap: 12px;
+            margin-bottom: 40px;
         }
 
         .region-tab {
             background: rgba(155, 89, 182, 0.1);
             border: 2px solid rgba(155, 89, 182, 0.3);
             color: white;
-            padding: 12px 25px;
+            padding: 10px 20px;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.9rem;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            white-space: nowrap;
         }
 
         .region-tab:hover {
@@ -226,6 +431,7 @@
         .region-tab.active {
             background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
             border-color: var(--color-secondary);
+            color: white;
         }
 
         /* Galeries par région */
@@ -240,15 +446,15 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
         }
 
         .gallery-item {
             border-radius: 15px;
             overflow: hidden;
-            height: 250px;
+            height: 220px;
             position: relative;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             transition: all 0.4s ease;
@@ -271,6 +477,20 @@
             transform: scale(1.1);
         }
 
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            color: white;
+            padding: 15px 12px 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: left;
+            pointer-events: none;
+        }
+
         /* Lightbox */
         .lightbox {
             display: none;
@@ -279,22 +499,36 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.95);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             animation: fadeIn 0.3s ease;
+            padding: 20px;
         }
 
-        .lightbox.active {
-            display: flex;
-        }
+        .lightbox.active { display: flex; }
 
         .lightbox-content {
             max-width: 90%;
-            max-height: 90%;
+            max-height: 80vh;
             border-radius: 10px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(155, 89, 182, 0.5);
+            padding: 10px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
         }
 
         .lightbox-close {
@@ -313,6 +547,7 @@
             align-items: center;
             justify-content: center;
             transition: all 0.3s ease;
+            z-index: 2001;
         }
 
         .lightbox-close:hover {
@@ -320,14 +555,37 @@
             transform: rotate(90deg);
         }
 
-        /* ===== FORMULAIRE SIMPLIFIÉ ===== */
+        /* Carousel dots */
+        .carousel-dots {
+            display: none;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+
+        .carousel-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--color-secondary);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* ===== CONTACT + RÉSERVATION ===== */
         .contact-section {
-            padding: 80px 0;
+            padding: 60px 0;
             background: linear-gradient(135deg, #251025 0%, #3a1a3a 100%);
         }
 
         .contact-container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
         }
 
@@ -335,31 +593,42 @@
             background: rgba(155, 89, 182, 0.1);
             backdrop-filter: blur(10px);
             border-radius: 20px;
-            padding: 40px;
+            padding: 35px;
             border: 2px solid rgba(241, 196, 15, 0.3);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            font-size: 1.4rem;
+            color: var(--color-secondary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
         }
 
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .form-label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: 600;
             color: white;
+            font-size: 0.95rem;
         }
 
         .form-input, .form-select, .form-textarea {
             width: 100%;
-            padding: 15px;
+            padding: 13px;
             border: 2px solid rgba(155, 89, 182, 0.3);
             border-radius: 10px;
             background: rgba(255, 255, 255, 0.1);
             color: white;
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: all 0.3s ease;
+            font-family: inherit;
         }
 
         .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -369,31 +638,30 @@
         }
 
         .form-textarea {
-            min-height: 120px;
+            min-height: 100px;
             resize: vertical;
         }
 
         .form-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
         }
 
-        /* ===== BOUTONS ===== */
         .submit-btn {
             background: linear-gradient(135deg, var(--color-whatsapp), #128C7E);
             color: white;
             border: none;
-            padding: 18px 40px;
+            padding: 16px 30px;
             border-radius: 12px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
             gap: 10px;
-            margin: 30px auto 0;
+            margin: 25px auto 0;
             border: 2px solid #128C7E;
             box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
             width: 100%;
@@ -403,24 +671,18 @@
         .submit-btn:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
-            background: linear-gradient(135deg, #128C7E, var(--color-whatsapp));
         }
 
-        .submit-btn i {
-            font-size: 1.3rem;
-        }
-
-        /* ===== CONTACT INFO SIMPLIFIÉ ===== */
+        /* 3 cartes contact */
         .contact-info {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
         }
 
         .info-card {
             background: rgba(155, 89, 182, 0.1);
-            padding: 30px;
+            padding: 22px;
             border-radius: 15px;
             text-align: center;
             border: 2px solid rgba(241, 196, 15, 0.3);
@@ -434,43 +696,52 @@
         }
 
         .info-icon {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: var(--color-secondary);
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
-        .info-content a {
+        .info-card h3 {
+            font-size: 1rem;
             color: white;
-            text-decoration: none;
-            transition: color 0.3s ease;
+            margin-bottom: 8px;
+            font-weight: 700;
         }
 
-        .info-content a:hover {
+        .info-card p,
+        .info-card a {
+            color: #ccc;
+            font-size: 0.9rem;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .info-card a:hover {
             color: var(--color-secondary);
         }
 
         /* ===== FOOTER ===== */
         .footer {
             background: rgba(10, 5, 10, 0.95);
-            padding: 40px 0;
+            padding: 35px 0;
             text-align: center;
             border-top: 3px solid var(--color-primary);
         }
 
         .footer-logo {
-            font-size: 2rem;
+            font-size: 1.5rem;
             font-weight: 900;
             color: white;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
         }
 
         .copyright {
             color: #aaa;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         /* ===== ANIMATIONS ===== */
@@ -492,125 +763,199 @@
             }
         }
 
-        .delay-1 { animation-delay: 0.2s; }
-        .delay-2 { animation-delay: 0.4s; }
-        .delay-3 { animation-delay: 0.6s; }
-
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            .section-title {
-                font-size: 2.2rem;
-            }
-            
-            .region-tabs {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .region-tab {
-                width: 100%;
-                max-width: 300px;
-                justify-content: center;
-            }
-            
+        @media (max-width: 992px) {
             .gallery-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                grid-template-columns: repeat(3, 1fr);
             }
-            
-            .form-container {
-                padding: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 35px;
             }
-            
+
+            .logo-title { font-size: 1.15rem; }
+            .logo-tagline { font-size: 0.65rem; }
+
+            /* ONGLETS RÉGIONS — CARROUSEL HORIZONTAL */
+            .region-tabs {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 10px;
+                padding: 5px 15px 15px;
+                margin: 0 -20px 25px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+
+            .region-tabs::-webkit-scrollbar { display: none; }
+
+            .region-tab {
+                flex: 0 0 auto;
+                scroll-snap-align: center;
+                padding: 9px 16px;
+                font-size: 0.82rem;
+            }
+
+            /* GRILLE PHOTOS — CARROUSEL HORIZONTAL */
+            .gallery-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 15px;
+                padding: 5px 15px 15px;
+                margin: 0 -20px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .gallery-grid::-webkit-scrollbar { display: none; }
+
+            .gallery-item {
+                flex: 0 0 82%;
+                scroll-snap-align: center;
+                height: 220px;
+            }
+
+            .carousel-dots { display: flex; }
+
+            .form-container { padding: 25px; }
+
             .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
                 grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 480px) {
-            .logo-title {
-                font-size: 1.5rem;
-            }
-            
-            .section-title {
-                font-size: 1.8rem;
-            }
-            
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
+            .section-title { font-size: 1.5rem; }
+            .gallery-item { height: 200px; }
+            .gallery-caption { font-size: 0.78rem; padding: 12px 10px 8px; }
+            .logo-icon { width: 40px; height: 40px; }
         }
     </style>
 </head>
 <body>
-    <!-- ===== HEADER ===== -->
+    <!-- ===== HEADER IDENTIQUE ===== -->
     <header class="header">
         <div class="container">
             <div class="header-content">
-                <div class="logo">
+                <a href="index.html" class="logo">
                     <div class="logo-icon">
-                        <div class="logo-icon">
-                          <img src="logo.png" alt="Island Mada Travel Logo" class="logo-img">
-                        </div>
+                        <img src="logo.png" alt="Island Mada Travel" class="logo-image">
                     </div>
                     <div class="logo-text">
-                        <div class="logo-title" data-translate="agency-name">ISLAND MADA TRAVEL</div>
-                        <div class="logo-subtitle" data-translate="agency-tagline">Votre expert en voyages à Madagascar</div>
+                        <div class="logo-title" data-translate="site-title">ISLAND MADA TRAVEL</div>
+                        <div class="logo-tagline" data-translate="site-tagline">Galerie & Contact</div>
+                    </div>
+                </a>
+
+                <div class="nav-desktop">
+                    <nav style="display:flex;gap:15px;">
+                        <a href="index.html" class="nav-link" data-translate="nav-home">Accueil</a>
+                        <a href="galerie.html" class="nav-link active" data-translate="nav-gallery">Galerie</a>
+                        <a href="#contact" class="nav-link" data-translate="nav-contact">Contact</a>
+                    </nav>
+                    <div class="language-selector">
+                        <button class="language-btn">
+                            <i class="fas fa-globe"></i>
+                            <span class="current-lang">FR</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown">
+                            <div class="language-option active" data-lang="fr">
+                                <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
+                                <span data-translate="lang-fr">Français</span>
+                            </div>
+                            <div class="language-option" data-lang="en">
+                                <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
+                                <span data-translate="lang-en">English</span>
+                            </div>
+                            <div class="language-option" data-lang="de">
+                                <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
+                                <span data-translate="lang-de">Deutsch</span>
+                            </div>
+                            <div class="language-option" data-lang="es">
+                                <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
+                                <span data-translate="lang-es">Español</span>
+                            </div>
+                            <div class="language-option" data-lang="it">
+                                <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
+                                <span data-translate="lang-it">Italiano</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="language-selector">
-                    <div class="language-btn">
+
+                <div class="mobile-controls">
+                    <button class="language-mobile-btn" id="mobileLangBtn">
                         <i class="fas fa-globe"></i>
-                        <span class="current-lang">FR</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="language-dropdown">
-                        <div class="language-option active" data-lang="fr">
-                            <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
-                            <span data-translate="lang-fr">Français</span>
-                        </div>
-                        <div class="language-option" data-lang="en">
-                            <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
-                            <span data-translate="lang-en">English</span>
-                        </div>
-                        <div class="language-option" data-lang="de">
-                            <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
-                            <span data-translate="lang-de">Deutsch</span>
-                        </div>
-                        <div class="language-option" data-lang="es">
-                            <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
-                            <span data-translate="lang-es">Español</span>
-                        </div>
-                        <div class="language-option" data-lang="it">
-                            <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
-                            <span data-translate="lang-it">Italiano</span>
-                        </div>
-                        <div class="language-option" data-lang="ar">
-                            <img src="https://flagcdn.com/w20/sa.png" class="flag-icon" alt="العربية">
-                            <span data-translate="lang-ar">العربية</span>
-                        </div>
-                        <div class="language-option" data-lang="zh">
-                            <img src="https://flagcdn.com/w20/cn.png" class="flag-icon" alt="中文">
-                            <span data-translate="lang-zh">中文</span>
-                        </div>
-                    </div>
+                        <span class="current-lang-mobile">FR</span>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- ===== GALERIE PAR RÉGIONS ===== -->
+    <!-- ===== MENU MOBILE ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav">
+            <li><a href="index.html" data-translate="nav-home"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="galerie.html" class="active" data-translate="nav-gallery"><i class="fas fa-images"></i> Galerie</a></li>
+            <li><a href="#contact" data-translate="nav-contact"><i class="fas fa-phone-alt"></i> Contact</a></li>
+        </ul>
+        <div class="mobile-language-section">
+            <div class="mobile-language-title">
+                <i class="fas fa-language"></i>
+                <span data-translate="select-language">Changer la langue</span>
+            </div>
+            <div class="mobile-language-grid">
+                <a href="#" class="mobile-language-option active" data-lang="fr">
+                    <img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="Français">
+                    <span data-translate="lang-fr">Français</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="en">
+                    <img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English">
+                    <span data-translate="lang-en">English</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="de">
+                    <img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="Deutsch">
+                    <span data-translate="lang-de">Deutsch</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="es">
+                    <img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Español">
+                    <span data-translate="lang-es">Español</span>
+                </a>
+                <a href="#" class="mobile-language-option" data-lang="it">
+                    <img src="https://flagcdn.com/w20/it.png" class="flag-icon" alt="Italiano">
+                    <span data-translate="lang-it">Italiano</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== GALERIE ===== -->
     <section class="gallery-section">
         <div class="container">
             <h2 class="section-title fade-in" data-translate="gallery-title">Galerie Photos</h2>
-            
-            <!-- Onglets des régions -->
-            <div class="region-tabs fade-in">
+
+            <!-- Onglets régions -->
+            <div class="region-tabs fade-in" id="regionTabs">
                 <div class="region-tab active" data-region="nosybe">
                     <i class="fas fa-umbrella-beach"></i>
                     <span>Nosy Be</span>
@@ -623,9 +968,21 @@
                     <i class="fas fa-leaf"></i>
                     <span>Ambanja</span>
                 </div>
+                <div class="region-tab" data-region="sava">
+                    <i class="fas fa-tree"></i>
+                    <span>SAVA & Masoala</span>
+                </div>
+                <div class="region-tab" data-region="coteest">
+                    <i class="fas fa-fish"></i>
+                    <span>Côte Est & Sainte-Marie</span>
+                </div>
                 <div class="region-tab" data-region="tananarive">
                     <i class="fas fa-city"></i>
                     <span>Antananarivo</span>
+                </div>
+                <div class="region-tab" data-region="mahajanga">
+                    <i class="fas fa-water"></i>
+                    <span>Mahajanga</span>
                 </div>
                 <div class="region-tab" data-region="morondava">
                     <i class="fas fa-tree"></i>
@@ -633,267 +990,695 @@
                 </div>
                 <div class="region-tab" data-region="sud">
                     <i class="fas fa-sun"></i>
-                    <span>Sud</span>
+                    <span>Sud & Grand Sud</span>
+                </div>
+                <div class="region-tab" data-region="transferts">
+                    <i class="fas fa-car"></i>
+                    <span>Transferts</span>
                 </div>
             </div>
 
-            <!-- Galerie Nosy Be -->
+            <!-- ===== NOSY BE (24 photos) ===== -->
             <div class="region-gallery active" id="nosybe-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('30.jpg')">
-                        <img src="30.jpg" alt="Nosy Be">
+                <div class="gallery-grid" id="nosybeGrid">
+                    <div class="gallery-item" onclick="openLightbox('iranja.jpg', 'Nosy Iranja')">
+                        <img src="iranja.jpg" alt="Nosy Iranja" title="Nosy Iranja">
+                        <div class="gallery-caption">Nosy Iranja</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3a.webp')">
-                        <img src="3a.webp" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('nosy-komba.jpg', 'Nosy Komba')">
+                        <img src="nosy-komba.jpg" alt="Nosy Komba" title="Nosy Komba">
+                        <div class="gallery-caption">Nosy Komba</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3b.jpg')">
-                        <img src="3b.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('nosy-tanikely.jpg', 'Nosy Tanikely')">
+                        <img src="nosy-tanikely.jpg" alt="Nosy Tanikely" title="Nosy Tanikely">
+                        <div class="gallery-caption">Nosy Tanikely</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3c.png')">
-                        <img src="3c.png" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('sakatia.jpg', 'Nosy Sakatia')">
+                        <img src="sakatia.jpg" alt="Nosy Sakatia" title="Nosy Sakatia">
+                        <div class="gallery-caption">Nosy Sakatia</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3d.jpg')">
-                        <img src="3d.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('lokobe.jpg', 'Lokobe')">
+                        <img src="lokobe.jpg" alt="Lokobe" title="Lokobe">
+                        <div class="gallery-caption">Lokobe</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3e.jpg')">
-                        <img src="3e.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('lemurs-land.jpg', 'Lemurs Land')">
+                        <img src="lemurs-land.jpg" alt="Lemurs Land" title="Lemurs Land">
+                        <div class="gallery-caption">Lemurs Land</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3f.avif')">
-                        <img src="3f.avif" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('mont-passot.jpg', 'Mont Passot')">
+                        <img src="mont-passot.jpg" alt="Mont Passot" title="Mont Passot">
+                        <div class="gallery-caption">Mont Passot</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3g.jpg')">
-                        <img src="3g.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('cascade.jpg', 'Cascade')">
+                        <img src="cascade.jpg" alt="Cascade" title="Cascade">
+                        <div class="gallery-caption">Cascade</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3h.webp')">
-                        <img src="3h.webp" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('mitsio.jpg', 'Nosy Mitsio')">
+                        <img src="mitsio.jpg" alt="Nosy Mitsio" title="Nosy Mitsio">
+                        <div class="gallery-caption">Nosy Mitsio</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3i.web')">
-                        <img src="3i.webp" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('peche.jpg', 'Pêche et sortie en mer')">
+                        <img src="peche.jpg" alt="Pêche et sortie en mer" title="Pêche et sortie en mer">
+                        <div class="gallery-caption">Pêche et sortie en mer (par groupe)</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3j.webp')">
-                        <img src="3j.webp" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('marodoka.jpg', 'Marodoka Ghost House')">
+                        <img src="marodoka.jpg" alt="Marodoka Ghost House" title="Marodoka Ghost House">
+                        <div class="gallery-caption">Marodoka Ghost House</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3k.jpg')">
-                        <img src="3k.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('madirokely.jpg', 'Madirokely et Ambatoloaka')">
+                        <img src="madirokely.jpg" alt="Madirokely et Ambatoloaka" title="Madirokely et Ambatoloaka">
+                        <div class="gallery-caption">Madirokely et Ambatoloaka</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3l.jpg')">
-                        <img src="3l.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('ambatozavavy.jpg', 'Marché d\'Ambatozavavy')">
+                        <img src="ambatozavavy.jpg" alt="Marché d'Ambatozavavy" title="Marché d'Ambatozavavy">
+                        <div class="gallery-caption">Marché d'Ambatozavavy</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('3m.jpg')">
-                        <img src="3m.jpg" alt="Nosy Be">
+                    <div class="gallery-item" onclick="openLightbox('snorkeling.jpg', 'Snorkeling')">
+                        <img src="snorkeling.jpg" alt="Snorkeling" title="Snorkeling">
+                        <div class="gallery-caption">Snorkeling</div>
                     </div>
-                    
+                    <div class="gallery-item" onclick="openLightbox('plongee.jpg', 'Plongée sous-marine')">
+                        <img src="plongee.jpg" alt="Plongée sous-marine" title="Plongée sous-marine">
+                        <div class="gallery-caption">Plongée sous-marine</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('quad.jpg', 'Tour de l\'île en quad')">
+                        <img src="quad.jpg" alt="Tour de l'île en quad" title="Tour de l'île en quad">
+                        <div class="gallery-caption">Tour de l'île en quad</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('hell-ville.jpg', 'Hell-Ville et marché')">
+                        <img src="hell-ville.jpg" alt="Hell-Ville et marché" title="Hell-Ville et marché">
+                        <div class="gallery-caption">Hell-Ville et marché</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('arbre-sacre.jpg', 'Arbre sacré de Mahatsinjo')">
+                        <img src="arbre-sacre.jpg" alt="Arbre sacré de Mahatsinjo" title="Arbre sacré de Mahatsinjo">
+                        <div class="gallery-caption">Arbre sacré de Mahatsinjo</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ylang-ylang.jpg', 'Distillerie d\'ylang-ylang')">
+                        <img src="ylang-ylang.jpg" alt="Distillerie d'ylang-ylang" title="Distillerie d'ylang-ylang">
+                        <div class="gallery-caption">Distillerie d'ylang-ylang</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('andilana.jpg', 'Plage d\'Andilana')">
+                        <img src="andilana.jpg" alt="Plage d'Andilana" title="Plage d'Andilana">
+                        <div class="gallery-caption">Plage d'Andilana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('fanihy.jpg', 'Nosy Fanihy')">
+                        <img src="fanihy.jpg" alt="Nosy Fanihy" title="Nosy Fanihy">
+                        <div class="gallery-caption">Nosy Fanihy</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('baleines.jpg', 'Observation des baleines')">
+                        <img src="baleines.jpg" alt="Observation des baleines" title="Observation des baleines">
+                        <div class="gallery-caption">Observation des baleines (en saison)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('requins-baleines.jpg', 'Observation des requins-baleines')">
+                        <img src="requins-baleines.jpg" alt="Observation des requins-baleines" title="Observation des requins-baleines">
+                        <div class="gallery-caption">Observation des requins-baleines</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('nosy-be-1.jpg', 'Nosy Be')">
+                        <img src="nosy-be-1.jpg" alt="Nosy Be" title="Nosy Be">
+                        <div class="gallery-caption">Nosy Be (vue générale)</div>
+                    </div>
                 </div>
+                <div class="carousel-dots" id="nosybeDots"></div>
             </div>
 
-            <!-- Galerie Diego Suarez -->
+            <!-- ===== DIEGO SUAREZ (20 photos) ===== -->
             <div class="region-gallery" id="diego-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('1a.jpg')">
-                        <img src="1a.jpg" alt="Diego Suarez">
+                <div class="gallery-grid" id="diegoGrid">
+                    <div class="gallery-item" onclick="openLightbox('montagne-ambre.jpg', 'Montagne d\'Ambre')">
+                        <img src="montagne-ambre.jpg" alt="Montagne d'Ambre" title="Montagne d'Ambre">
+                        <div class="gallery-caption">Montagne d'Ambre</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1b.jpg')">
-                        <img src="1b.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('mer-emeraude.jpg', 'Mer d\'Émeraude')">
+                        <img src="mer-emeraude.jpg" alt="Mer d'Émeraude" title="Mer d'Émeraude">
+                        <div class="gallery-caption">Mer d'Émeraude</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1c.jpg')">
-                        <img src="1c.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('tsingy-rouge.jpg', 'Tsingy Rouge')">
+                        <img src="tsingy-rouge.jpg" alt="Tsingy Rouge" title="Tsingy Rouge">
+                        <div class="gallery-caption">Tsingy Rouge</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1d.jpg')">
-                        <img src="1d.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('ankarana.jpg', 'Ankarana Grand Circuit')">
+                        <img src="ankarana.jpg" alt="Ankarana Grand Circuit" title="Ankarana Grand Circuit">
+                        <div class="gallery-caption">Ankarana Grand Circuit</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1e.jpg')">
-                        <img src="1e.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('montagne-francais.jpg', 'Montagne des Français')">
+                        <img src="montagne-francais.jpg" alt="Montagne des Français" title="Montagne des Français">
+                        <div class="gallery-caption">Montagne des Français</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1f.jpg')">
-                        <img src="1f.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('circuit-prive.jpg', 'Circuit privé Diego')">
+                        <img src="circuit-prive.jpg" alt="Circuit privé Diego" title="Circuit privé Diego">
+                        <div class="gallery-caption">Circuit privé Diego</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1g.jpg')">
-                        <img src="1g.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('ramena.jpg', 'Ramena')">
+                        <img src="ramena.jpg" alt="Ramena" title="Ramena">
+                        <div class="gallery-caption">Ramena</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1h.jpeg')">
-                        <img src="1h.jpeg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('pain-sucre.jpg', 'Pain de Sucre')">
+                        <img src="pain-sucre.jpg" alt="Pain de Sucre" title="Pain de Sucre">
+                        <div class="gallery-caption">Pain de Sucre</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1i.jpeg')">
-                        <img src="1i.jpeg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('baie-dunes.jpg', 'Baie des Dunes')">
+                        <img src="baie-dunes.jpg" alt="Baie des Dunes" title="Baie des Dunes">
+                        <div class="gallery-caption">Baie des Dunes</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1j.png')">
-                        <img src="1j.png" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('baie-pigeons.jpg', 'Baie des Pigeons')">
+                        <img src="baie-pigeons.jpg" alt="Baie des Pigeons" title="Baie des Pigeons">
+                        <div class="gallery-caption">Baie des Pigeons</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1k.jpg')">
-                        <img src="1k.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('baie-sakalava.jpg', 'Baie de Sakalava')">
+                        <img src="baie-sakalava.jpg" alt="Baie de Sakalava" title="Baie de Sakalava">
+                        <div class="gallery-caption">Baie de Sakalava</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1l.jpeg')">
-                        <img src="1l.jpeg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('antagnavo.jpg', 'Antagnavo')">
+                        <img src="antagnavo.jpg" alt="Antagnavo" title="Antagnavo">
+                        <div class="gallery-caption">Antagnavo</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1m.jpg')">
-                        <img src="1m.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('cap-mine.jpg', 'Cap Miné')">
+                        <img src="cap-mine.jpg" alt="Cap Miné" title="Cap Miné">
+                        <div class="gallery-caption">Cap Miné</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('1n.jpg')">
-                        <img src="1n.jpg" alt="Diego Suarez">
+                    <div class="gallery-item" onclick="openLightbox('cap-ambre.jpg', 'Cap d\'Ambre')">
+                        <img src="cap-ambre.jpg" alt="Cap d'Ambre" title="Cap d'Ambre">
+                        <div class="gallery-caption">Cap d'Ambre</div>
                     </div>
-
+                    <div class="gallery-item" onclick="openLightbox('windsor.jpg', 'Windsor Castle')">
+                        <img src="windsor.jpg" alt="Windsor Castle" title="Windsor Castle">
+                        <div class="gallery-caption">Windsor Castle</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('antsiranana.jpg', 'Visite de la ville d\'Antsiranana')">
+                        <img src="antsiranana.jpg" alt="Antsiranana" title="Visite de la ville d'Antsiranana">
+                        <div class="gallery-caption">Visite de la ville d'Antsiranana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('foret-ambre.jpg', 'Forêt d\'Ambre')">
+                        <img src="foret-ambre.jpg" alt="Forêt d'Ambre" title="Forêt d'Ambre">
+                        <div class="gallery-caption">Forêt d'Ambre (réserve spéciale)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('grottes-andrafiabe.jpg', 'Grottes d\'Andrafiabe')">
+                        <img src="grottes-andrafiabe.jpg" alt="Grottes d'Andrafiabe" title="Grottes d'Andrafiabe">
+                        <div class="gallery-caption">Grottes d'Andrafiabe (Ankarana)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('analamerana.jpg', 'Analamerana')">
+                        <img src="analamerana.jpg" alt="Analamerana" title="Analamerana">
+                        <div class="gallery-caption">Analamerana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('nosy-hara.jpg', 'Nosy Hara')">
+                        <img src="nosy-hara.jpg" alt="Nosy Hara" title="Nosy Hara">
+                        <div class="gallery-caption">Nosy Hara</div>
+                    </div>
                 </div>
+                <div class="carousel-dots" id="diegoDots"></div>
             </div>
 
-            <!-- Galerie Ambanja -->
+            <!-- ===== AMBANJA (11 photos) ===== -->
             <div class="region-gallery" id="ambanja-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('2a.jpg')">
-                        <img src="2a.jpg" alt="Ambanja">
+                <div class="gallery-grid" id="ambanjaGrid">
+                    <div class="gallery-item" onclick="openLightbox('baobab-sacre.jpg', 'Grand Baobab Sacré')">
+                        <img src="baobab-sacre.jpg" alt="Grand Baobab Sacré" title="Grand Baobab Sacré">
+                        <div class="gallery-caption">Grand Baobab Sacré</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('2b.webp')">
-                        <img src="2b.webp" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('marche-parfums.jpg', 'Marché aux Mille Parfums')">
+                        <img src="marche-parfums.jpg" alt="Marché aux Mille Parfums" title="Marché aux Mille Parfums">
+                        <div class="gallery-caption">Marché aux Mille Parfums</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('2c.webp')">
-                        <img src="2c.webp" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('pont-sambirano.jpg', 'Pont sur le Sambirano')">
+                        <img src="pont-sambirano.jpg" alt="Pont sur le Sambirano" title="Pont sur le Sambirano">
+                        <div class="gallery-caption">Pont sur le Sambirano</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('2d.webp')">
-                        <img src="2d.webp" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('cacao-criollo.jpg', 'Plantation de cacao Criollo')">
+                        <img src="cacao-criollo.jpg" alt="Plantation de cacao Criollo" title="Plantation de cacao Criollo">
+                        <div class="gallery-caption">Plantation de cacao Criollo</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('2e.jpg')">
-                        <img src="2e.jpg" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('vallee-sambirano.jpg', 'Vallée du Sambirano')">
+                        <img src="vallee-sambirano.jpg" alt="Vallée du Sambirano" title="Vallée du Sambirano">
+                        <div class="gallery-caption">Vallée du Sambirano</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('2f.web')">
-                        <img src="2f.webp" alt="Ambanja">
-                    
-                    </div> <div class="gallery-item" onclick="openLightbox('2g.webp')">
-                        <img src="2g.webp" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('plantations-historiques.jpg', 'Plantations historiques')">
+                        <img src="plantations-historiques.jpg" alt="Plantations historiques" title="Plantations historiques">
+                        <div class="gallery-caption">Plantations historiques</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('2h.webp')">
-                        <img src="2h.webp" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('forets-sacrees.jpg', 'Forêts sacrées')">
+                        <img src="forets-sacrees.jpg" alt="Forêts sacrées" title="Forêts sacrées">
+                        <div class="gallery-caption">Forêts sacrées</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('2i.jpg')">
-                        <img src="2i.jpg" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('villages-traditionnels.jpg', 'Villages traditionnels')">
+                        <img src="villages-traditionnels.jpg" alt="Villages traditionnels" title="Villages traditionnels">
+                        <div class="gallery-caption">Villages traditionnels</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('2j.jpg')">
-                        <img src="2j.jpg" alt="Ambanja">
+                    <div class="gallery-item" onclick="openLightbox('manongarivo.jpg', 'Manongarivo')">
+                        <img src="manongarivo.jpg" alt="Manongarivo" title="Manongarivo">
+                        <div class="gallery-caption">Manongarivo</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('tsaratanana.jpg', 'Massif du Tsaratanana')">
+                        <img src="tsaratanana.jpg" alt="Massif du Tsaratanana" title="Massif du Tsaratanana">
+                        <div class="gallery-caption">Massif du Tsaratanana (trek)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ampasindava.jpg', 'Presqu\'île d\'Ampasindava')">
+                        <img src="ampasindava.jpg" alt="Presqu'île d'Ampasindava" title="Presqu'île d'Ampasindava">
+                        <div class="gallery-caption">Presqu'île d'Ampasindava</div>
                     </div>
                 </div>
+                <div class="carousel-dots" id="ambanjaDots"></div>
             </div>
 
-            <!-- Galerie Antananarivo -->
+            <!-- ===== SAVA & MASOALA (6 photos) ===== -->
+            <div class="region-gallery" id="sava-gallery">
+                <div class="gallery-grid" id="savaGrid">
+                    <div class="gallery-item" onclick="openLightbox('marojejy.jpg', 'Parc national de Marojejy')">
+                        <img src="marojejy.jpg" alt="Parc national de Marojejy" title="Parc national de Marojejy">
+                        <div class="gallery-caption">Parc national de Marojejy (trek)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('anjanaharibe.jpg', 'Anjanaharibe-Sud')">
+                        <img src="anjanaharibe.jpg" alt="Anjanaharibe-Sud" title="Anjanaharibe-Sud">
+                        <div class="gallery-caption">Anjanaharibe-Sud</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('masoala.jpg', 'Parc national de Masoala')">
+                        <img src="masoala.jpg" alt="Parc national de Masoala" title="Parc national de Masoala">
+                        <div class="gallery-caption">Parc national de Masoala</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('nosy-mangabe.jpg', 'Nosy Mangabe')">
+                        <img src="nosy-mangabe.jpg" alt="Nosy Mangabe" title="Nosy Mangabe">
+                        <div class="gallery-caption">Nosy Mangabe</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('vanille.jpg', 'Plantations de vanille')">
+                        <img src="vanille.jpg" alt="Plantations de vanille" title="Plantations de vanille">
+                        <div class="gallery-caption">Plantations de vanille (Sambava, Antalaha)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('pangalanes.jpg', 'Canal des Pangalanes')">
+                        <img src="pangalanes.jpg" alt="Canal des Pangalanes" title="Canal des Pangalanes">
+                        <div class="gallery-caption">Canal des Pangalanes nord et rivières d'Andapa</div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="savaDots"></div>
+            </div>
+
+            <!-- ===== CÔTE EST & SAINTE-MARIE (15 photos) ===== -->
+            <div class="region-gallery" id="coteest-gallery">
+                <div class="gallery-grid" id="coteestGrid">
+                    <div class="gallery-item" onclick="openLightbox('sainte-marie.jpg', 'Île Sainte-Marie')">
+                        <img src="sainte-marie.jpg" alt="Île Sainte-Marie" title="Île Sainte-Marie">
+                        <div class="gallery-caption">Île Sainte-Marie (tour de l'île)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ile-nattes.jpg', 'Île aux Nattes')">
+                        <img src="ile-nattes.jpg" alt="Île aux Nattes" title="Île aux Nattes">
+                        <div class="gallery-caption">Île aux Nattes</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('cimetiere-pirates.jpg', 'Cimetière des pirates')">
+                        <img src="cimetiere-pirates.jpg" alt="Cimetière des pirates" title="Cimetière des pirates">
+                        <div class="gallery-caption">Cimetière des pirates</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('baleines.jpg', 'Observation des baleines')">
+                        <img src="baleines.jpg" alt="Observation des baleines" title="Observation des baleines">
+                        <div class="gallery-caption">Observation des baleines à Sainte-Marie (en saison)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('foulpointe.jpg', 'Foulpointe')">
+                        <img src="foulpointe.jpg" alt="Foulpointe" title="Foulpointe">
+                        <div class="gallery-caption">Foulpointe</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('mahambo.jpg', 'Mahambo et Fénérive-Est')">
+                        <img src="mahambo.jpg" alt="Mahambo et Fénérive-Est" title="Mahambo et Fénérive-Est">
+                        <div class="gallery-caption">Mahambo et Fénérive-Est</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('toamasina.jpg', 'Toamasina')">
+                        <img src="toamasina.jpg" alt="Toamasina" title="Toamasina">
+                        <div class="gallery-caption">Toamasina (visite de ville)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ivoloina.jpg', 'Parc Ivoloina')">
+                        <img src="ivoloina.jpg" alt="Parc Ivoloina" title="Parc Ivoloina">
+                        <div class="gallery-caption">Parc Ivoloina</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('pangalanes.jpg', 'Canal des Pangalanes')">
+                        <img src="pangalanes.jpg" alt="Canal des Pangalanes" title="Canal des Pangalanes">
+                        <div class="gallery-caption">Canal des Pangalanes</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('mananara.jpg', 'Mananara-Nord et Nosy Atafana')">
+                        <img src="mananara.jpg" alt="Mananara-Nord et Nosy Atafana" title="Mananara-Nord">
+                        <div class="gallery-caption">Mananara-Nord et Nosy Atafana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('zahamena.jpg', 'Zahamena')">
+                        <img src="zahamena.jpg" alt="Zahamena" title="Zahamena">
+                        <div class="gallery-caption">Zahamena</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('andasibe.jpg', 'Parc national d\'Andasibe-Mantadia')">
+                        <img src="andasibe.jpg" alt="Parc national d'Andasibe-Mantadia" title="Andasibe-Mantadia">
+                        <div class="gallery-caption">Parc national d'Andasibe-Mantadia</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('analamazaotra.jpg', 'Réserve d\'Analamazaotra')">
+                        <img src="analamazaotra.jpg" alt="Réserve d'Analamazaotra" title="Analamazaotra">
+                        <div class="gallery-caption">Réserve d'Analamazaotra</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('maromizaha.jpg', 'Maromizaha')">
+                        <img src="maromizaha.jpg" alt="Maromizaha" title="Maromizaha">
+                        <div class="gallery-caption">Maromizaha</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('vakona.jpg', 'Vakona')">
+                        <img src="vakona.jpg" alt="Vakona" title="Vakona">
+                        <div class="gallery-caption">Vakona (île aux lémuriens)</div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="coteestDots"></div>
+            </div>
+
+            <!-- ===== ANTANANARIVO (28 photos) ===== -->
             <div class="region-gallery" id="tananarive-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('4a.jpeg')">
-                        <img src="4a.jpeg" alt="Antananarivo">
-                    </div>    
-                    <div class="gallery-item" onclick="openLightbox('4b.JPG')">
-                        <img src="4b.JPG" alt="Antananarivo">
+                <div class="gallery-grid" id="tananariveGrid">
+                    <div class="gallery-item" onclick="openLightbox('rova.jpg', 'Palais de la Reine')">
+                        <img src="rova.jpg" alt="Palais de la Reine" title="Palais de la Reine">
+                        <div class="gallery-caption">Palais de la Reine (Rova)</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4c.jpg')">
-                        <img src="4c.jpg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('marche-analakely.jpg', 'Marché d\'Analakely')">
+                        <img src="marche-analakely.jpg" alt="Marché d'Analakely" title="Marché d'Analakely">
+                        <div class="gallery-caption">Marché d'Analakely</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4d.jpeg')">
-                        <img src="4d.jpeg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('lac-anosy.jpg', 'Lac Anosy')">
+                        <img src="lac-anosy.jpg" alt="Lac Anosy" title="Lac Anosy">
+                        <div class="gallery-caption">Lac Anosy</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4e.webp')">
-                        <img src="4e.webp" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('ambohimanga.jpg', 'Ambohimanga')">
+                        <img src="ambohimanga.jpg" alt="Ambohimanga" title="Ambohimanga">
+                        <div class="gallery-caption">Ambohimanga</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4f.jpg')">
-                        <img src="4f.jpg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('musee-art.jpg', 'Musée d\'Art et d\'Archéologie')">
+                        <img src="musee-art.jpg" alt="Musée d'Art et d'Archéologie" title="Musée d'Art et d'Archéologie">
+                        <div class="gallery-caption">Musée d'Art et d'Archéologie</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4g.webp')">
-                        <img src="4g.webp" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('avenue-independance.jpg', 'Avenue de l\'Indépendance')">
+                        <img src="avenue-independance.jpg" alt="Avenue de l'Indépendance" title="Avenue de l'Indépendance">
+                        <div class="gallery-caption">Avenue de l'Indépendance</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4h.jpg')">
-                        <img src="4h.jpg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('tsarasaotra.jpg', 'Parc de Tsarasaotra')">
+                        <img src="tsarasaotra.jpg" alt="Parc de Tsarasaotra" title="Parc de Tsarasaotra">
+                        <div class="gallery-caption">Parc de Tsarasaotra</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4i.jpeg')">
-                        <img src="4i.jpeg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('andravoahangy.jpg', 'Marché d\'Andravoahangy')">
+                        <img src="andravoahangy.jpg" alt="Marché d'Andravoahangy" title="Marché d'Andravoahangy">
+                        <div class="gallery-caption">Marché d'Andravoahangy</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4j.jpg')">
-                        <img src="4j.jpg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('12-collines.jpg', 'Circuit des 12 Collines')">
+                        <img src="12-collines.jpg" alt="Circuit des 12 Collines" title="Circuit des 12 Collines">
+                        <div class="gallery-caption">Circuit des 12 Collines</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4k.jpeg')">
-                        <img src="4k.jpeg" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('isoraka.jpg', 'Isoraka')">
+                        <img src="isoraka.jpg" alt="Isoraka" title="Isoraka">
+                        <div class="gallery-caption">Isoraka</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('4l.webp')">
-                        <img src="4l.webp" alt="Antananarivo">
+                    <div class="gallery-item" onclick="openLightbox('tsimbazaza.jpg', 'Parc de Tsimbazaza')">
+                        <img src="tsimbazaza.jpg" alt="Parc de Tsimbazaza" title="Parc de Tsimbazaza">
+                        <div class="gallery-caption">Parc de Tsimbazaza</div>
                     </div>
-
+                    <div class="gallery-item" onclick="openLightbox('soie-sauvage.jpg', 'Découverte de la soie sauvage')">
+                        <img src="soie-sauvage.jpg" alt="Découverte de la soie sauvage" title="Soie sauvage">
+                        <div class="gallery-caption">Découverte de la soie sauvage</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('lemurs-park.jpg', 'Lemurs\' Park')">
+                        <img src="lemurs-park.jpg" alt="Lemurs' Park" title="Lemurs' Park">
+                        <div class="gallery-caption">Lemurs' Park</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('croc-farm.jpg', 'Croc Farm')">
+                        <img src="croc-farm.jpg" alt="Croc Farm" title="Croc Farm">
+                        <div class="gallery-caption">Croc Farm</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ampefy.jpg', 'Ampefy')">
+                        <img src="ampefy.jpg" alt="Ampefy" title="Ampefy">
+                        <div class="gallery-caption">Ampefy, chutes de la Lily et geysers d'Analavory</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('lac-itasy.jpg', 'Lac Itasy')">
+                        <img src="lac-itasy.jpg" alt="Lac Itasy" title="Lac Itasy">
+                        <div class="gallery-caption">Lac Itasy</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ambatolampy.jpg', 'Ambatolampy')">
+                        <img src="ambatolampy.jpg" alt="Ambatolampy" title="Ambatolampy">
+                        <div class="gallery-caption">Ambatolampy (fonderies d'aluminium)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ankaratra.jpg', 'Massif de l\'Ankaratra')">
+                        <img src="ankaratra.jpg" alt="Massif de l'Ankaratra" title="Massif de l'Ankaratra">
+                        <div class="gallery-caption">Massif de l'Ankaratra</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('antsirabe.jpg', 'Antsirabe')">
+                        <img src="antsirabe.jpg" alt="Antsirabe" title="Antsirabe">
+                        <div class="gallery-caption">Antsirabe (ville et artisanat)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('andraikiba.jpg', 'Lac Andraikiba et lac Tritriva')">
+                        <img src="andraikiba.jpg" alt="Lac Andraikiba et lac Tritriva" title="Lac Andraikiba">
+                        <div class="gallery-caption">Lac Andraikiba et lac Tritriva</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ambositra.jpg', 'Ambositra')">
+                        <img src="ambositra.jpg" alt="Ambositra" title="Ambositra">
+                        <div class="gallery-caption">Ambositra (artisanat du bois)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('zafimaniry.jpg', 'Villages Zafimaniry')">
+                        <img src="zafimaniry.jpg" alt="Villages Zafimaniry" title="Villages Zafimaniry">
+                        <div class="gallery-caption">Villages Zafimaniry (randonnée)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ranomafana.jpg', 'Parc national de Ranomafana')">
+                        <img src="ranomafana.jpg" alt="Parc national de Ranomafana" title="Ranomafana">
+                        <div class="gallery-caption">Parc national de Ranomafana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('fianarantsoa.jpg', 'Fianarantsoa')">
+                        <img src="fianarantsoa.jpg" alt="Fianarantsoa" title="Fianarantsoa">
+                        <div class="gallery-caption">Fianarantsoa (haute ville)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('sahambavy.jpg', 'Plantation de thé de Sahambavy')">
+                        <img src="sahambavy.jpg" alt="Plantation de thé de Sahambavy" title="Sahambavy">
+                        <div class="gallery-caption">Plantation de thé de Sahambavy</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('anja.jpg', 'Réserve d\'Anja')">
+                        <img src="anja.jpg" alt="Réserve d'Anja" title="Réserve d'Anja">
+                        <div class="gallery-caption">Réserve d'Anja</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('andringitra.jpg', 'Massif de l\'Andringitra')">
+                        <img src="andringitra.jpg" alt="Massif de l'Andringitra" title="Andringitra">
+                        <div class="gallery-caption">Massif de l'Andringitra</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('tsaranoro.jpg', 'Vallée du Tsaranoro')">
+                        <img src="tsaranoro.jpg" alt="Vallée du Tsaranoro" title="Vallée du Tsaranoro">
+                        <div class="gallery-caption">Vallée du Tsaranoro</div>
+                    </div>
                 </div>
+                <div class="carousel-dots" id="tananariveDots"></div>
             </div>
 
-            <!-- Galerie Morondava -->
+            <!-- ===== MAHAJANGA (8 photos) ===== -->
+            <div class="region-gallery" id="mahajanga-gallery">
+                <div class="gallery-grid" id="mahajangaGrid">
+                    <div class="gallery-item" onclick="openLightbox('mahajanga.jpg', 'Mahajanga')">
+                        <img src="mahajanga.jpg" alt="Mahajanga" title="Mahajanga">
+                        <div class="gallery-caption">Mahajanga (bord de mer et baobab)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('cirque-rouge.jpg', 'Cirque Rouge')">
+                        <img src="cirque-rouge.jpg" alt="Cirque Rouge" title="Cirque Rouge">
+                        <div class="gallery-caption">Cirque Rouge</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('anjohibe.jpg', 'Grottes d\'Anjohibe')">
+                        <img src="anjohibe.jpg" alt="Grottes d'Anjohibe" title="Grottes d'Anjohibe">
+                        <div class="gallery-caption">Grottes d'Anjohibe</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('ankarafantsika.jpg', 'Parc national d\'Ankarafantsika')">
+                        <img src="ankarafantsika.jpg" alt="Parc national d'Ankarafantsika" title="Ankarafantsika">
+                        <div class="gallery-caption">Parc national d'Ankarafantsika</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('lac-mangatsa.jpg', 'Lac Sacré de Mangatsa')">
+                        <img src="lac-mangatsa.jpg" alt="Lac Sacré de Mangatsa" title="Lac Sacré de Mangatsa">
+                        <div class="gallery-caption">Lac Sacré de Mangatsa</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('katsepy.jpg', 'Katsepy')">
+                        <img src="katsepy.jpg" alt="Katsepy" title="Katsepy">
+                        <div class="gallery-caption">Katsepy</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('baie-baly.jpg', 'Baie de Baly et Tsingy de Namoroka')">
+                        <img src="baie-baly.jpg" alt="Baie de Baly et Tsingy de Namoroka" title="Baie de Baly">
+                        <div class="gallery-caption">Baie de Baly et Tsingy de Namoroka</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('anjajavy.jpg', 'Anjajavy')">
+                        <img src="anjajavy.jpg" alt="Anjajavy" title="Anjajavy">
+                        <div class="gallery-caption">Anjajavy</div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="mahajangaDots"></div>
+            </div>
+
+            <!-- ===== MORONDAVA (15 photos) ===== -->
             <div class="region-gallery" id="morondava-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('6a.jpg')">
-                        <img src="6a.jpg" alt="Morondava">
+                <div class="gallery-grid" id="morondavaGrid">
+                    <div class="gallery-item" onclick="openLightbox('allee-baobabs.jpg', 'Allée des Baobabs')">
+                        <img src="allee-baobabs.jpg" alt="Allée des Baobabs" title="Allée des Baobabs">
+                        <div class="gallery-caption">Allée des Baobabs</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('6b.jpg')">
-                        <img src="6b.jpg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('tsingy-bemaraha.jpg', 'Tsingy de Bemaraha')">
+                        <img src="tsingy-bemaraha.jpg" alt="Tsingy de Bemaraha" title="Tsingy de Bemaraha">
+                        <div class="gallery-caption">Tsingy de Bemaraha</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('6c.webp')">
-                        <img src="6c.webp" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('kirindy-mitea.jpg', 'Kirindy Mitea')">
+                        <img src="kirindy-mitea.jpg" alt="Kirindy Mitea" title="Kirindy Mitea">
+                        <div class="gallery-caption">Kirindy Mitea</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('6d.jpg')">
-                        <img src="6d.jpg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('baie-morondava.jpg', 'Baie de Morondava')">
+                        <img src="baie-morondava.jpg" alt="Baie de Morondava" title="Baie de Morondava">
+                        <div class="gallery-caption">Baie de Morondava</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('6e.jpeg')">
-                        <img src="6e.jpeg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('mangroves-tsiribihina.jpg', 'Mangroves de Tsiribihina')">
+                        <img src="mangroves-tsiribihina.jpg" alt="Mangroves de Tsiribihina" title="Mangroves de Tsiribihina">
+                        <div class="gallery-caption">Mangroves de Tsiribihina</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('6f.jpeg')">
-                        <img src="6f.jpeg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('plages-sable-blanc.jpg', 'Plages de sable blanc')">
+                        <img src="plages-sable-blanc.jpg" alt="Plages de sable blanc" title="Plages de sable blanc">
+                        <div class="gallery-caption">Plages de sable blanc</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('6g.png')">
-                        <img src="6g.png" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('marche-morondava.jpg', 'Marché de Morondava')">
+                        <img src="marche-morondava.jpg" alt="Marché de Morondava" title="Marché de Morondava">
+                        <div class="gallery-caption">Marché de Morondava</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('6h.jpeg')">
-                        <img src="6h.jpeg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('villages-vezo.jpg', 'Villages Vezo')">
+                        <img src="villages-vezo.jpg" alt="Villages Vezo" title="Villages Vezo">
+                        <div class="gallery-caption">Villages Vezo</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('6i.jpg')">
-                        <img src="6i.jpg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('andranomena.jpg', 'Réserve d\'Andranomena')">
+                        <img src="andranomena.jpg" alt="Réserve d'Andranomena" title="Réserve d'Andranomena">
+                        <div class="gallery-caption">Réserve d'Andranomena</div>
                     </div>
-                     <div class="gallery-item" onclick="openLightbox('6j.webp')">
-                        <img src="6j.webp" alt="Morondava">
-                    </div> 
-                    <div class="gallery-item" onclick="openLightbox('6k.webp')">
-                        <img src="6k.webp" alt="Morondava">
-                    </div> 
-                    <div class="gallery-item" onclick="openLightbox('6l.jpg')">
-                        <img src="6l.jpg" alt="Morondava">
+                    <div class="gallery-item" onclick="openLightbox('delta-tsiribihina.jpg', 'Delta de la Tsiribihina')">
+                        <img src="delta-tsiribihina.jpg" alt="Delta de la Tsiribihina" title="Delta de la Tsiribihina">
+                        <div class="gallery-caption">Delta de la Tsiribihina</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('cimetiere-pirogues.jpg', 'Cimetière de Pirogues')">
+                        <img src="cimetiere-pirogues.jpg" alt="Cimetière de Pirogues" title="Cimetière de Pirogues">
+                        <div class="gallery-caption">Cimetière de Pirogues</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('foret-kirindy.jpg', 'Forêt de Kirindy')">
+                        <img src="foret-kirindy.jpg" alt="Forêt de Kirindy" title="Forêt de Kirindy">
+                        <div class="gallery-caption">Forêt de Kirindy</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('belo-sur-mer.jpg', 'Belo sur Mer')">
+                        <img src="belo-sur-mer.jpg" alt="Belo sur Mer" title="Belo sur Mer">
+                        <div class="gallery-caption">Belo sur Mer</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('tsiribihina.jpg', 'Descente de la Tsiribihina')">
+                        <img src="tsiribihina.jpg" alt="Descente de la Tsiribihina" title="Descente de la Tsiribihina">
+                        <div class="gallery-caption">Descente de la Tsiribihina (plusieurs jours)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('manambolo.jpg', 'Descente du Manambolo')">
+                        <img src="manambolo.jpg" alt="Descente du Manambolo" title="Descente du Manambolo">
+                        <div class="gallery-caption">Descente du Manambolo</div>
                     </div>
                 </div>
+                <div class="carousel-dots" id="morondavaDots"></div>
             </div>
 
-            <!-- Galerie Sud -->
+            <!-- ===== SUD & GRAND SUD (24 photos) ===== -->
             <div class="region-gallery" id="sud-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('5a.jpg')">
-                        <img src="5a.jpg" alt="Sud">
+                <div class="gallery-grid" id="sudGrid">
+                    <div class="gallery-item" onclick="openLightbox('isalo.jpg', 'Parc national d\'Isalo')">
+                        <img src="isalo.jpg" alt="Parc national d'Isalo" title="Parc national d'Isalo">
+                        <div class="gallery-caption">Parc national d'Isalo</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5b.jpg')">
-                        <img src="5b.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('anakao.jpg', 'Anakao')">
+                        <img src="anakao.jpg" alt="Anakao" title="Anakao">
+                        <div class="gallery-caption">Anakao</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5c.jpg')">
-                        <img src="5c.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('ifaty.jpg', 'Ifaty')">
+                        <img src="ifaty.jpg" alt="Ifaty" title="Ifaty">
+                        <div class="gallery-caption">Ifaty</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5d.jpg')">
-                        <img src="5d.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('marche-coquillages.jpg', 'Marché aux Coquillages')">
+                        <img src="marche-coquillages.jpg" alt="Marché aux Coquillages" title="Marché aux Coquillages">
+                        <div class="gallery-caption">Marché aux Coquillages</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5e.jpeg')">
-                        <img src="5e.jpeg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('reniala.jpg', 'Réserve de Reniala')">
+                        <img src="reniala.jpg" alt="Réserve de Reniala" title="Réserve de Reniala">
+                        <div class="gallery-caption">Réserve de Reniala</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5f.jpg')">
-                        <img src="5f.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('mikea.jpg', 'Forêt de Mikea')">
+                        <img src="mikea.jpg" alt="Forêt de Mikea" title="Forêt de Mikea">
+                        <div class="gallery-caption">Forêt de Mikea</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5g.jpg')">
-                        <img src="5g.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('villages-vezo.jpg', 'Villages traditionnels Vezo')">
+                        <img src="villages-vezo.jpg" alt="Villages traditionnels Vezo" title="Villages Vezo">
+                        <div class="gallery-caption">Villages traditionnels Vezo</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5h.jpg')">
-                        <img src="5h.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('canyon-makis.jpg', 'Canyon des Makis')">
+                        <img src="canyon-makis.jpg" alt="Canyon des Makis" title="Canyon des Makis">
+                        <div class="gallery-caption">Canyon des Makis</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5i.jpg')">
-                        <img src="5i.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('plongee.jpg', 'Plongée et snorkeling')">
+                        <img src="plongee.jpg" alt="Plongée et snorkeling" title="Plongée et snorkeling">
+                        <div class="gallery-caption">Plongée et snorkeling</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5j.jpeg')">
-                        <img src="5j.jpeg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('excursion-bateau.jpg', 'Excursion en bateau')">
+                        <img src="excursion-bateau.jpg" alt="Excursion en bateau" title="Excursion en bateau">
+                        <div class="gallery-caption">Excursion en bateau</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('5k.jpg')">
-                        <img src="5k.jpg" alt="Sud">
+                    <div class="gallery-item" onclick="openLightbox('zombitse.jpg', 'Zombitse-Vohibasia')">
+                        <img src="zombitse.jpg" alt="Zombitse-Vohibasia" title="Zombitse-Vohibasia">
+                        <div class="gallery-caption">Zombitse-Vohibasia</div>
                     </div>
-                    
+                    <div class="gallery-item" onclick="openLightbox('nosy-ve.jpg', 'Nosy Ve')">
+                        <img src="nosy-ve.jpg" alt="Nosy Ve" title="Nosy Ve">
+                        <div class="gallery-caption">Nosy Ve</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('tsimanampetsotsa.jpg', 'Lac et parc de Tsimanampetsotsa')">
+                        <img src="tsimanampetsotsa.jpg" alt="Lac et parc de Tsimanampetsotsa" title="Tsimanampetsotsa">
+                        <div class="gallery-caption">Lac et parc de Tsimanampetsotsa</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('antsokay.jpg', 'Arboretum d\'Antsokay')">
+                        <img src="antsokay.jpg" alt="Arboretum d'Antsokay" title="Arboretum d'Antsokay">
+                        <div class="gallery-caption">Arboretum d'Antsokay</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('saint-augustin.jpg', 'Saint-Augustin et Sarodrano')">
+                        <img src="saint-augustin.jpg" alt="Saint-Augustin et Sarodrano" title="Saint-Augustin">
+                        <div class="gallery-caption">Saint-Augustin et Sarodrano</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('berenty.jpg', 'Réserve de Berenty')">
+                        <img src="berenty.jpg" alt="Réserve de Berenty" title="Réserve de Berenty">
+                        <div class="gallery-caption">Réserve de Berenty</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('nahampoana.jpg', 'Réserve de Nahampoana')">
+                        <img src="nahampoana.jpg" alt="Réserve de Nahampoana" title="Réserve de Nahampoana">
+                        <div class="gallery-caption">Réserve de Nahampoana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('fort-dauphin.jpg', 'Fort-Dauphin')">
+                        <img src="fort-dauphin.jpg" alt="Fort-Dauphin" title="Fort-Dauphin">
+                        <div class="gallery-caption">Fort-Dauphin (ville et baies)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('pic-saint-louis.jpg', 'Pic Saint-Louis')">
+                        <img src="pic-saint-louis.jpg" alt="Pic Saint-Louis" title="Pic Saint-Louis">
+                        <div class="gallery-caption">Pic Saint-Louis</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('lokaro.jpg', 'Baie de Lokaro')">
+                        <img src="lokaro.jpg" alt="Baie de Lokaro" title="Baie de Lokaro">
+                        <div class="gallery-caption">Baie de Lokaro</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('andohahela.jpg', 'Parc national d\'Andohahela')">
+                        <img src="andohahela.jpg" alt="Parc national d'Andohahela" title="Andohahela">
+                        <div class="gallery-caption">Parc national d'Andohahela</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('cap-sainte-marie.jpg', 'Cap Sainte-Marie')">
+                        <img src="cap-sainte-marie.jpg" alt="Cap Sainte-Marie" title="Cap Sainte-Marie">
+                        <div class="gallery-caption">Cap Sainte-Marie</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('manombo.jpg', 'Manombo')">
+                        <img src="manombo.jpg" alt="Manombo" title="Manombo">
+                        <div class="gallery-caption">Manombo</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('midongy.jpg', 'Midongy du Sud')">
+                        <img src="midongy.jpg" alt="Midongy du Sud" title="Midongy du Sud">
+                        <div class="gallery-caption">Midongy du Sud</div>
+                    </div>
                 </div>
+                <div class="carousel-dots" id="sudDots"></div>
+            </div>
+
+            <!-- ===== TRANSFERTS (3 photos SANS NOM) ===== -->
+            <div class="region-gallery" id="transferts-gallery">
+                <div class="gallery-grid" id="transfertsGrid">
+                    <div class="gallery-item" onclick="openLightbox('transfert1.jpg')">
+                        <img src="transfert1.jpg" alt="Transfert">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('transfert2.jpg')">
+                        <img src="transfert2.jpg" alt="Transfert">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('transfert3.jpg')">
+                        <img src="transfert3.jpg" alt="Transfert">
+                    </div>
+                </div>
+                <div class="carousel-dots" id="transfertsDots"></div>
             </div>
         </div>
     </section>
@@ -904,28 +1689,29 @@
             <i class="fas fa-times"></i>
         </button>
         <img class="lightbox-content" id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
 
-    <!-- ===== FORMULAIRE SIMPLIFIÉ ===== -->
-    <section class="contact-section">
+    <!-- ===== CONTACT + RÉSERVATION ===== -->
+    <section class="contact-section" id="contact">
         <div class="container">
             <div class="contact-container">
-                <h2 class="section-title fade-in" data-translate="contact-title">Contact Rapide</h2>
-                
+                <h2 class="section-title fade-in" data-translate="contact-title">Contactez-Nous</h2>
+
                 <div class="form-container fade-in delay-1">
+                    <h3 class="form-title" data-translate="form-title">Réserver votre voyage</h3>
                     <form id="contactForm">
-                        <!-- Seulement 4 champs essentiels -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label class="form-label" data-translate="form-name">Nom complet *</label>
-                                <input type="text" class="form-input" id="fullName" required>
+                                <input type="text" class="form-input" id="fullName" required placeholder="Votre nom" data-translate-placeholder="form-name-ph">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" data-translate="form-phone">WhatsApp *</label>
-                                <input type="tel" class="form-input" id="phone" required placeholder="+33">
+                                <input type="tel" class="form-input" id="phone" required placeholder="+261 ...">
                             </div>
                         </div>
-                        
+
                         <div class="form-row">
                             <div class="form-group">
                                 <label class="form-label" data-translate="form-destination">Destination souhaitée</label>
@@ -933,8 +1719,14 @@
                                     <option value="" data-translate="option-choose">Choisir une destination</option>
                                     <option value="Nosy Be" data-translate="option-nosybe">Nosy Be</option>
                                     <option value="Diego Suarez" data-translate="option-diego">Diego Suarez</option>
+                                    <option value="Ambanja" data-translate="option-ambanja">Ambanja</option>
+                                    <option value="SAVA & Masoala" data-translate="option-sava">SAVA & Masoala</option>
+                                    <option value="Côte Est & Sainte-Marie" data-translate="option-coteest">Côte Est & Sainte-Marie</option>
+                                    <option value="Antananarivo" data-translate="option-tana">Antananarivo</option>
+                                    <option value="Mahajanga" data-translate="option-mahajanga">Mahajanga</option>
                                     <option value="Morondava" data-translate="option-morondava">Morondava</option>
-                                    <option value="Autre" data-translate="option-other">Autre région</option>
+                                    <option value="Sud & Grand Sud" data-translate="option-sud">Sud & Grand Sud</option>
+                                    <option value="Transferts" data-translate="option-transferts">Transferts</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -942,41 +1734,35 @@
                                 <input type="text" class="form-input" id="dates" placeholder="JJ/MM - JJ/MM">
                             </div>
                         </div>
-                        
-                        <!-- Un seul champ message -->
+
                         <div class="form-group">
                             <label class="form-label" data-translate="form-message">Votre message *</label>
-                            <textarea class="form-textarea" id="message" placeholder="Ex: Nous sommes 2 personnes, durée 10 jours, budget moyen..." required data-translate="form-placeholder"></textarea>
+                            <textarea class="form-textarea" id="message" required placeholder="Ex: Nous sommes 2 personnes, durée 10 jours, budget moyen..." data-translate-placeholder="form-message-ph"></textarea>
                         </div>
-                        
+
                         <button type="submit" class="submit-btn">
                             <i class="fab fa-whatsapp"></i>
                             <span data-translate="form-submit">Envoyer sur WhatsApp</span>
                         </button>
                     </form>
                 </div>
-                
-                <!-- Contact info simplifié -->
+
                 <div class="contact-info fade-in delay-2">
                     <div class="info-card">
-                        <div class="info-icon">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3 data-translate="contact-whatsapp">WhatsApp Direct</h3>
-                            <p><a href="https://wa.me/261325539635" target="_blank">+261 32 55 396 35</a></p>
-                            <p data-translate="contact-direct">Réponse rapide 24/7</p>
-                        </div>
+                        <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h3 data-translate="contact1-title">WhatsApp</h3>
+                        <p><a href="https://wa.me/261325539635" target="_blank">+261 32 55 396 35</a></p>
+                        <p data-translate="contact1-desc">Réponse rapide 24/7</p>
                     </div>
-                    
                     <div class="info-card">
-                        <div class="info-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3 data-translate="contact-email">Email</h3>
-                            <p><a href="mailto:anjaraamadym@gmail.com">anjaraamadym@gmail.com</a></p>
-                        </div>
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <h3 data-translate="contact2-title">Email</h3>
+                        <p><a href="mailto:anjaraamadym@gmail.com">anjaraamadym@gmail.com</a></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3 data-translate="contact3-title">Localisation</h3>
+                        <p data-translate="contact3-desc">Madagascar - Antsiranana</p>
                     </div>
                 </div>
             </div>
@@ -987,382 +1773,284 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-logo">
-                <i class="fas fa-mountain"></i>
+                <i class="fas fa-map-marked-alt"></i>
                 <span>ISLAND MADA TRAVEL</span>
             </div>
             <div class="copyright">
                 <p>&copy; <span id="currentYear"></span> <span data-translate="footer-rights">Tous droits réservés.</span></p>
-                <p style="margin-top: 10px;" data-translate="footer-tagline">Votre expert pour des voyages inoubliables à Madagascar</p>
+                <p style="margin-top: 8px;" data-translate="footer-tagline">Votre expert pour des voyages inoubliables à Madagascar</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Données de traduction SIMPLIFIÉES
+        // ===== TRADUCTIONS 5 LANGUES =====
         const translations = {
             fr: {
-                // Général
-                'agency-name': 'ISLAND MADA TRAVEL',
-                'agency-tagline': 'Votre expert en voyages à Madagascar',
-                'lang-fr': 'Français',
-                'lang-en': 'English',
-                'lang-de': 'Deutsch',
-                'lang-es': 'Español',
-                'lang-it': 'Italiano',
-                'lang-ar': 'العربية',
-                'lang-zh': '中文',
-                
-                // Galerie
+                'site-title': 'ISLAND MADA TRAVEL',
+                'site-tagline': 'Galerie & Contact',
+                'nav-home': 'Accueil',
+                'nav-gallery': 'Galerie',
+                'nav-contact': 'Contact',
+                'select-language': 'Changer la langue',
+                'lang-fr': 'Français', 'lang-en': 'English', 'lang-de': 'Deutsch',
+                'lang-es': 'Español', 'lang-it': 'Italiano',
                 'gallery-title': 'Galerie Photos',
-                
-                // Formulaire simplifié
-                'contact-title': 'Contact Rapide',
-                'form-name': 'Nom complet *',
+                'contact-title': 'Contactez-Nous',
+                'form-title': 'Réserver votre voyage',
+                'form-name': 'Nom complet *', 'form-name-ph': 'Votre nom',
                 'form-phone': 'WhatsApp *',
                 'form-destination': 'Destination souhaitée',
                 'form-dates': 'Dates approximatives',
                 'form-message': 'Votre message *',
-                'form-placeholder': 'Ex: Nous sommes 2 personnes, durée 10 jours, budget moyen...',
+                'form-message-ph': 'Ex: Nous sommes 2 personnes, durée 10 jours, budget moyen...',
                 'form-submit': 'Envoyer sur WhatsApp',
-                
-                // Options simplifiées
                 'option-choose': 'Choisir une destination',
-                'option-nosybe': 'Nosy Be',
-                'option-diego': 'Diego Suarez',
-                'option-morondava': 'Morondava',
-                'option-other': 'Autre région',
-                
-                // Contact simplifié
-                'contact-whatsapp': 'WhatsApp Direct',
-                'contact-direct': 'Réponse rapide 24/7',
-                'contact-email': 'Email',
-                
-                // Footer
+                'option-nosybe': 'Nosy Be', 'option-diego': 'Diego Suarez',
+                'option-ambanja': 'Ambanja', 'option-sava': 'SAVA & Masoala',
+                'option-coteest': 'Côte Est & Sainte-Marie', 'option-tana': 'Antananarivo',
+                'option-mahajanga': 'Mahajanga', 'option-morondava': 'Morondava',
+                'option-sud': 'Sud & Grand Sud', 'option-transferts': 'Transferts',
+                'contact1-title': 'WhatsApp', 'contact1-desc': 'Réponse rapide 24/7',
+                'contact2-title': 'Email', 'contact3-title': 'Localisation',
+                'contact3-desc': 'Madagascar - Antsiranana',
                 'footer-rights': 'Tous droits réservés.',
                 'footer-tagline': 'Votre expert pour des voyages inoubliables à Madagascar'
             },
             en: {
-                // General
-                'agency-name': 'ISLAND MADA TRAVEL',
-                'agency-tagline': 'Your Madagascar travel expert',
-                'lang-fr': 'French',
-                'lang-en': 'English',
-                'lang-de': 'German',
-                'lang-es': 'Spanish',
-                'lang-it': 'Italian',
-                'lang-ar': 'Arabic',
-                'lang-zh': 'Chinese',
-                
-                // Gallery
-                'gallery-title': 'Photo Gallery',
-                
-                // Simplified form
-                'contact-title': 'Quick Contact',
-                'form-name': 'Full name *',
-                'form-phone': 'WhatsApp *',
-                'form-destination': 'Desired destination',
-                'form-dates': 'Approximate dates',
-                'form-message': 'Your message *',
-                'form-placeholder': 'Ex: We are 2 people, 10 days trip, medium budget...',
+                'site-title': 'ISLAND MADA TRAVEL', 'site-tagline': 'Gallery & Contact',
+                'nav-home': 'Home', 'nav-gallery': 'Gallery', 'nav-contact': 'Contact',
+                'select-language': 'Change Language',
+                'lang-fr': 'French', 'lang-en': 'English', 'lang-de': 'German',
+                'lang-es': 'Spanish', 'lang-it': 'Italian',
+                'gallery-title': 'Photo Gallery', 'contact-title': 'Contact Us',
+                'form-title': 'Book your trip',
+                'form-name': 'Full name *', 'form-name-ph': 'Your name',
+                'form-phone': 'WhatsApp *', 'form-destination': 'Desired destination',
+                'form-dates': 'Approximate dates', 'form-message': 'Your message *',
+                'form-message-ph': 'Ex: We are 2 people, 10 days trip, medium budget...',
                 'form-submit': 'Send via WhatsApp',
-                
-                // Simplified options
                 'option-choose': 'Choose a destination',
-                'option-nosybe': 'Nosy Be',
-                'option-diego': 'Diego Suarez',
-                'option-morondava': 'Morondava',
-                'option-other': 'Other region',
-                
-                // Simplified contact
-                'contact-whatsapp': 'Direct WhatsApp',
-                'contact-direct': 'Quick response 24/7',
-                'contact-email': 'Email',
-                
-                // Footer
+                'option-nosybe': 'Nosy Be', 'option-diego': 'Diego Suarez',
+                'option-ambanja': 'Ambanja', 'option-sava': 'SAVA & Masoala',
+                'option-coteest': 'East Coast & Sainte-Marie', 'option-tana': 'Antananarivo',
+                'option-mahajanga': 'Mahajanga', 'option-morondava': 'Morondava',
+                'option-sud': 'South & Deep South', 'option-transferts': 'Transfers',
+                'contact1-title': 'WhatsApp', 'contact1-desc': 'Quick response 24/7',
+                'contact2-title': 'Email', 'contact3-title': 'Location',
+                'contact3-desc': 'Madagascar - Antsiranana',
                 'footer-rights': 'All rights reserved.',
                 'footer-tagline': 'Your expert for unforgettable trips to Madagascar'
             },
             de: {
-                // Allgemein
-                'agency-name': 'ISLAND MADA TRAVEL',
-                'agency-tagline': 'Ihr Madagaskar Reiseexperte',
-                'lang-fr': 'Französisch',
-                'lang-en': 'Englisch',
-                'lang-de': 'Deutsch',
-                'lang-es': 'Spanisch',
-                'lang-it': 'Italienisch',
-                'lang-ar': 'Arabisch',
-                'lang-zh': 'Chinesisch',
-                
-                // Galerie
-                'gallery-title': 'Fotogalerie',
-                
-                // Vereinfachtes Formular
-                'contact-title': 'Schnellkontakt',
-                'form-name': 'Vollständiger Name *',
-                'form-phone': 'WhatsApp *',
-                'form-destination': 'Gewünschtes Reiseziel',
-                'form-dates': 'Ungefähre Daten',
-                'form-message': 'Ihre Nachricht *',
-                'form-placeholder': 'Z.B.: Wir sind 2 Personen, 10 Tage Reise, mittleres Budget...',
+                'site-title': 'ISLAND MADA TRAVEL', 'site-tagline': 'Galerie & Kontakt',
+                'nav-home': 'Startseite', 'nav-gallery': 'Galerie', 'nav-contact': 'Kontakt',
+                'select-language': 'Sprache ändern',
+                'lang-fr': 'Französisch', 'lang-en': 'Englisch', 'lang-de': 'Deutsch',
+                'lang-es': 'Spanisch', 'lang-it': 'Italienisch',
+                'gallery-title': 'Fotogalerie', 'contact-title': 'Kontaktieren Sie uns',
+                'form-title': 'Buchen Sie Ihre Reise',
+                'form-name': 'Vollständiger Name *', 'form-name-ph': 'Ihr Name',
+                'form-phone': 'WhatsApp *', 'form-destination': 'Gewünschtes Reiseziel',
+                'form-dates': 'Ungefähre Daten', 'form-message': 'Ihre Nachricht *',
+                'form-message-ph': 'Z.B.: Wir sind 2 Personen, 10 Tage Reise, mittleres Budget...',
                 'form-submit': 'Über WhatsApp senden',
-                
-                // Vereinfachte Optionen
                 'option-choose': 'Ziel wählen',
-                'option-nosybe': 'Nosy Be',
-                'option-diego': 'Diego Suarez',
-                'option-morondava': 'Morondava',
-                'option-other': 'Andere Region',
-                
-                // Vereinfachter Kontakt
-                'contact-whatsapp': 'Direkt WhatsApp',
-                'contact-direct': 'Schnelle Antwort 24/7',
-                'contact-email': 'E-Mail',
-                
-                // Footer
+                'option-nosybe': 'Nosy Be', 'option-diego': 'Diego Suarez',
+                'option-ambanja': 'Ambanja', 'option-sava': 'SAVA & Masoala',
+                'option-coteest': 'Ostküste & Sainte-Marie', 'option-tana': 'Antananarivo',
+                'option-mahajanga': 'Mahajanga', 'option-morondava': 'Morondava',
+                'option-sud': 'Süden & Tiefer Süden', 'option-transferts': 'Transfers',
+                'contact1-title': 'WhatsApp', 'contact1-desc': 'Schnelle Antwort 24/7',
+                'contact2-title': 'E-Mail', 'contact3-title': 'Standort',
+                'contact3-desc': 'Madagaskar - Antsiranana',
                 'footer-rights': 'Alle Rechte vorbehalten.',
                 'footer-tagline': 'Ihr Experte für unvergessliche Reisen nach Madagaskar'
             },
             es: {
-                // General
-                'agency-name': 'ISLAND MADA TRAVEL',
-                'agency-tagline': 'Su experto en viajes a Madagascar',
-                'lang-fr': 'Francés',
-                'lang-en': 'Inglés',
-                'lang-de': 'Alemán',
-                'lang-es': 'Español',
-                'lang-it': 'Italiano',
-                'lang-ar': 'Árabe',
-                'lang-zh': 'Chino',
-                
-                // Galería
-                'gallery-title': 'Galería de Fotos',
-                
-                // Formulario simplificado
-                'contact-title': 'Contacto Rápido',
-                'form-name': 'Nombre completo *',
-                'form-phone': 'WhatsApp *',
-                'form-destination': 'Destino deseado',
-                'form-dates': 'Fechas aproximadas',
-                'form-message': 'Su mensaje *',
-                'form-placeholder': 'Ej: Somos 2 personas, viaje de 10 días, presupuesto medio...',
+                'site-title': 'ISLAND MADA TRAVEL', 'site-tagline': 'Galería y Contacto',
+                'nav-home': 'Inicio', 'nav-gallery': 'Galería', 'nav-contact': 'Contacto',
+                'select-language': 'Cambiar Idioma',
+                'lang-fr': 'Francés', 'lang-en': 'Inglés', 'lang-de': 'Alemán',
+                'lang-es': 'Español', 'lang-it': 'Italiano',
+                'gallery-title': 'Galería de Fotos', 'contact-title': 'Contáctenos',
+                'form-title': 'Reserve su viaje',
+                'form-name': 'Nombre completo *', 'form-name-ph': 'Su nombre',
+                'form-phone': 'WhatsApp *', 'form-destination': 'Destino deseado',
+                'form-dates': 'Fechas aproximadas', 'form-message': 'Su mensaje *',
+                'form-message-ph': 'Ej: Somos 2 personas, viaje de 10 días, presupuesto medio...',
                 'form-submit': 'Enviar por WhatsApp',
-                
-                // Opciones simplificadas
                 'option-choose': 'Elegir un destino',
-                'option-nosybe': 'Nosy Be',
-                'option-diego': 'Diego Suarez',
-                'option-morondava': 'Morondava',
-                'option-other': 'Otra región',
-                
-                // Contacto simplificado
-                'contact-whatsapp': 'WhatsApp Directo',
-                'contact-direct': 'Respuesta rápida 24/7',
-                'contact-email': 'Correo electrónico',
-                
-                // Footer
+                'option-nosybe': 'Nosy Be', 'option-diego': 'Diego Suarez',
+                'option-ambanja': 'Ambanja', 'option-sava': 'SAVA & Masoala',
+                'option-coteest': 'Costa Este & Sainte-Marie', 'option-tana': 'Antananarivo',
+                'option-mahajanga': 'Mahajanga', 'option-morondava': 'Morondava',
+                'option-sud': 'Sur & Gran Sur', 'option-transferts': 'Traslados',
+                'contact1-title': 'WhatsApp', 'contact1-desc': 'Respuesta rápida 24/7',
+                'contact2-title': 'Correo electrónico', 'contact3-title': 'Ubicación',
+                'contact3-desc': 'Madagascar - Antsiranana',
                 'footer-rights': 'Todos los derechos reservados.',
                 'footer-tagline': 'Su experto para viajes inolvidables a Madagascar'
             },
             it: {
-                // Generale
-                'agency-name': 'ISLAND MADA TRAVEL',
-                'agency-tagline': 'Il tuo esperto di viaggi in Madagascar',
-                'lang-fr': 'Francese',
-                'lang-en': 'Inglese',
-                'lang-de': 'Tedesco',
-                'lang-es': 'Spagnolo',
-                'lang-it': 'Italiano',
-                'lang-ar': 'Arabo',
-                'lang-zh': 'Cinese',
-                
-                // Galleria
-                'gallery-title': 'Galleria Fotografica',
-                
-                // Form semplificato
-                'contact-title': 'Contatto Rapido',
-                'form-name': 'Nome completo *',
-                'form-phone': 'WhatsApp *',
-                'form-destination': 'Destinazione desiderata',
-                'form-dates': 'Date approssimative',
-                'form-message': 'Il tuo messaggio *',
-                'form-placeholder': 'Es: Siamo 2 persone, viaggio di 10 giorni, budget medio...',
+                'site-title': 'ISLAND MADA TRAVEL', 'site-tagline': 'Galleria & Contatto',
+                'nav-home': 'Home', 'nav-gallery': 'Galleria', 'nav-contact': 'Contatto',
+                'select-language': 'Cambia Lingua',
+                'lang-fr': 'Francese', 'lang-en': 'Inglese', 'lang-de': 'Tedesco',
+                'lang-es': 'Spagnolo', 'lang-it': 'Italiano',
+                'gallery-title': 'Galleria Fotografica', 'contact-title': 'Contattaci',
+                'form-title': 'Prenota il tuo viaggio',
+                'form-name': 'Nome completo *', 'form-name-ph': 'Il tuo nome',
+                'form-phone': 'WhatsApp *', 'form-destination': 'Destinazione desiderata',
+                'form-dates': 'Date approssimative', 'form-message': 'Il tuo messaggio *',
+                'form-message-ph': 'Es: Siamo 2 persone, viaggio di 10 giorni, budget medio...',
                 'form-submit': 'Invia via WhatsApp',
-                
-                // Opzioni semplificate
                 'option-choose': 'Scegli una destinazione',
-                'option-nosybe': 'Nosy Be',
-                'option-diego': 'Diego Suarez',
-                'option-morondava': 'Morondava',
-                'option-other': 'Altra regione',
-                
-                // Contatto semplificato
-                'contact-whatsapp': 'WhatsApp Diretto',
-                'contact-direct': 'Risposta rapida 24/7',
-                'contact-email': 'Email',
-                
-                // Footer
+                'option-nosybe': 'Nosy Be', 'option-diego': 'Diego Suarez',
+                'option-ambanja': 'Ambanja', 'option-sava': 'SAVA & Masoala',
+                'option-coteest': 'Costa Est & Sainte-Marie', 'option-tana': 'Antananarivo',
+                'option-mahajanga': 'Mahajanga', 'option-morondava': 'Morondava',
+                'option-sud': 'Sud & Grande Sud', 'option-transferts': 'Trasferimenti',
+                'contact1-title': 'WhatsApp', 'contact1-desc': 'Risposta rapida 24/7',
+                'contact2-title': 'Email', 'contact3-title': 'Posizione',
+                'contact3-desc': 'Madagascar - Antsiranana',
                 'footer-rights': 'Tutti i diritti riservati.',
                 'footer-tagline': 'Il tuo esperto per viaggi indimenticabili in Madagascar'
-            },
-            ar: {
-                // عام
-                'agency-name': 'آيلاند مادا ترافل',
-                'agency-tagline': 'خبيرك في السفر إلى مدغشقر',
-                'lang-fr': 'الفرنسية',
-                'lang-en': 'الإنجليزية',
-                'lang-de': 'الألمانية',
-                'lang-es': 'الإسبانية',
-                'lang-it': 'الإيطالية',
-                'lang-ar': 'العربية',
-                'lang-zh': 'الصينية',
-                
-                // معرض الصور
-                'gallery-title': 'معرض الصور',
-                
-                // نموذج مبسط
-                'contact-title': 'اتصال سريع',
-                'form-name': 'الاسم الكامل *',
-                'form-phone': 'واتساب *',
-                'form-destination': 'الوجهة المطلوبة',
-                'form-dates': 'التواريخ التقريبية',
-                'form-message': 'رسالتك *',
-                'form-placeholder': 'مثال: نحن شخصان، رحلة 10 أيام، ميزانية متوسطة...',
-                'form-submit': 'إرسال عبر واتساب',
-                
-                // خيارات مبسطة
-                'option-choose': 'اختر وجهة',
-                'option-nosybe': 'نوسي بي',
-                'option-diego': 'دييغو سواريس',
-                'option-morondava': 'موروندافا',
-                'option-other': 'منطقة أخرى',
-                
-                // اتصال مبسط
-                'contact-whatsapp': 'واتساب مباشر',
-                'contact-direct': 'رد سريع 24/7',
-                'contact-email': 'البريد الإلكتروني',
-                
-                // تذييل الصفحة
-                'footer-rights': 'جميع الحقوق محفوظة.',
-                'footer-tagline': 'خبيرك لرحلات لا تنسى إلى مدغشقر'
-            },
-            zh: {
-                // 通用
-                'agency-name': '马达加斯加岛旅游',
-                'agency-tagline': '您的马达加斯加旅行专家',
-                'lang-fr': '法语',
-                'lang-en': '英语',
-                'lang-de': '德语',
-                'lang-es': '西班牙语',
-                'lang-it': '意大利语',
-                'lang-ar': '阿拉伯语',
-                'lang-zh': '中文',
-                
-                // 画廊
-                'gallery-title': '照片画廊',
-                
-                // 简化表单
-                'contact-title': '快速联系',
-                'form-name': '全名 *',
-                'form-phone': 'WhatsApp *',
-                'form-destination': '期望目的地',
-                'form-dates': '大致日期',
-                'form-message': '您的消息 *',
-                'form-placeholder': '例如：我们2个人，10天旅行，中等预算...',
-                'form-submit': '通过WhatsApp发送',
-                
-                // 简化选项
-                'option-choose': '选择目的地',
-                'option-nosybe': '诺西贝',
-                'option-diego': '迭戈苏亚雷斯',
-                'option-morondava': '穆龙达瓦',
-                'option-other': '其他地区',
-                
-                // 简化联系
-                'contact-whatsapp': '直接WhatsApp',
-                'contact-direct': '快速响应 24/7',
-                'contact-email': '电子邮件',
-                
-                // 页脚
-                'footer-rights': '版权所有。',
-                'footer-tagline': '您在马达加斯加难忘旅行的专家'
             }
         };
 
-        // Système de langue
         let currentLang = 'fr';
-        const langBtn = document.querySelector('.language-btn .current-lang');
-        const langOptions = document.querySelectorAll('.language-option');
 
-        function loadLanguage() {
-            const savedLang = localStorage.getItem('islandMadaLang');
-            const browserLang = navigator.language.slice(0, 2);
-            
-            if (savedLang && translations[savedLang]) {
-                currentLang = savedLang;
-            } else if (translations[browserLang]) {
-                currentLang = browserLang;
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            if (!t) return;
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key] !== undefined) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = t[key];
+                    } else {
+                        el.innerHTML = t[key];
+                    }
+                }
+            });
+            document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-translate-placeholder');
+                if (t[key] !== undefined) el.placeholder = t[key];
+            });
+            document.querySelectorAll('.current-lang, .current-lang-mobile').forEach(el => {
+                el.textContent = lang.toUpperCase();
+            });
+            document.querySelectorAll('.language-option, .mobile-language-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.getAttribute('data-lang') === lang) opt.classList.add('active');
+            });
+            localStorage.setItem('islandMadaLang', lang);
+            if (document.getElementById('mobileMenu').classList.contains('active')) {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.body.style.overflow = '';
+                document.getElementById('menuToggle').innerHTML = '<i class="fas fa-bars"></i>';
             }
-            
-            updateLanguage();
         }
 
-        function updateLanguage() {
-            document.querySelectorAll('[data-translate]').forEach(element => {
-                const key = element.getAttribute('data-translate');
-                if (translations[currentLang] && translations[currentLang][key]) {
-                    element.textContent = translations[currentLang][key];
-                }
-            });
+        // ===== MENU MOBILE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileLangBtn = document.getElementById('mobileLangBtn');
 
-            langBtn.textContent = currentLang.toUpperCase();
-            
-            langOptions.forEach(option => {
-                option.classList.remove('active');
-                if (option.getAttribute('data-lang') === currentLang) {
-                    option.classList.add('active');
-                }
-            });
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+        });
 
-            localStorage.setItem('islandMadaLang', currentLang);
-        }
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
 
-        langOptions.forEach(option => {
-            option.addEventListener('click', () => {
-                const lang = option.getAttribute('data-lang');
-                if (lang && translations[lang]) {
-                    currentLang = lang;
-                    updateLanguage();
-                }
+        mobileLangBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+            setTimeout(() => {
+                const sec = document.querySelector('.mobile-language-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
             });
         });
 
-        // Système d'onglets de galerie
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('active') &&
+                !mobileMenu.contains(e.target) &&
+                !menuToggle.contains(e.target) &&
+                !mobileLangBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        document.querySelectorAll('.language-option, .mobile-language-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                e.preventDefault();
+                changeLanguage(opt.getAttribute('data-lang'));
+            });
+        });
+
+        // ===== ONGLETS RÉGIONS =====
         const regionTabs = document.querySelectorAll('.region-tab');
         const regionGalleries = document.querySelectorAll('.region-gallery');
 
+        function activateRegion(region) {
+            regionTabs.forEach(t => t.classList.remove('active'));
+            regionGalleries.forEach(g => g.classList.remove('active'));
+            regionTabs.forEach(t => {
+                if (t.getAttribute('data-region') === region) t.classList.add('active');
+            });
+            regionGalleries.forEach(g => {
+                if (g.id === `${region}-gallery`) g.classList.add('active');
+            });
+            const grid = document.getElementById(`${region}Grid`);
+            const dots = document.getElementById(`${region}Dots`);
+            if (grid && dots) buildDots(grid, dots);
+        }
+
         regionTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                const region = tab.getAttribute('data-region');
-                
-                regionTabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                
-                regionGalleries.forEach(gallery => {
-                    gallery.classList.remove('active');
-                    if (gallery.id === `${region}-gallery`) {
-                        gallery.classList.add('active');
-                    }
-                });
+                activateRegion(tab.getAttribute('data-region'));
             });
         });
 
-        // Lightbox
-        function openLightbox(imageSrc) {
+        // ===== ACTIVATION AUTOMATIQUE DEPUIS L'URL =====
+        const urlParams = new URLSearchParams(window.location.search);
+        const regionFromURL = urlParams.get('region');
+        if (regionFromURL && document.getElementById(`${regionFromURL}-gallery`)) {
+            activateRegion(regionFromURL);
+        }
+
+        // ===== LIGHTBOX =====
+        function openLightbox(imageSrc, caption) {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
-            
+            const lightboxCaption = document.getElementById('lightbox-caption');
             lightboxImg.src = imageSrc;
+            if (caption) {
+                lightboxCaption.textContent = caption;
+                lightboxCaption.style.display = 'block';
+            } else {
+                lightboxCaption.style.display = 'none';
+            }
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -1373,198 +2061,105 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Fermer lightbox avec ESC
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
+            if (e.key === 'Escape') closeLightbox();
         });
 
-        // Fermer lightbox en cliquant à l'extérieur
         document.getElementById('lightbox').addEventListener('click', (e) => {
-            if (e.target.id === 'lightbox') {
-                closeLightbox();
-            }
+            if (e.target.id === 'lightbox') closeLightbox();
         });
 
-        // Animation au scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animationPlayState = 'running';
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // WhatsApp API Integration
-        const whatsappNumber = "261325539635"; // Votre numéro WhatsApp
-
-        function sendToWhatsApp(formData) {
-            // Construire le message simplifié
-            let messageTitle;
-            
-            switch(currentLang) {
-                case 'fr':
-                    messageTitle = '📋 *NOUVELLE DEMANDE - ISLAND MADA TRAVEL* 📋';
-                    break;
-                case 'en':
-                    messageTitle = '📋 *NEW REQUEST - ISLAND MADA TRAVEL* 📋';
-                    break;
-                case 'de':
-                    messageTitle = '📋 *NEUE ANFRAGE - ISLAND MADA TRAVEL* 📋';
-                    break;
-                case 'es':
-                    messageTitle = '📋 *NUEVA SOLICITUD - ISLAND MADA TRAVEL* 📋';
-                    break;
-                case 'it':
-                    messageTitle = '📋 *NUOVA RICHIESTA - ISLAND MADA TRAVEL* 📋';
-                    break;
-                case 'ar':
-                    messageTitle = '📋 *طلب جديد - آيلاند مادا ترافل* 📋';
-                    break;
-                case 'zh':
-                    messageTitle = '📋 *新请求 - 马达加斯加岛旅游* 📋';
-                    break;
-                default:
-                    messageTitle = '📋 *NOUVELLE DEMANDE - ISLAND MADA TRAVEL* 📋';
+        // ===== CARROUSEL DOTS MOBILE =====
+        function buildDots(grid, dotsContainer) {
+            if (!grid || !dotsContainer) return;
+            const cards = grid.children;
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < cards.length; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dotsContainer.appendChild(dot);
             }
-
-            const message = `${messageTitle}
-
-👤 *${currentLang === 'en' ? 'Contact:' : 
-        currentLang === 'de' ? 'Kontakt:' :
-        currentLang === 'es' ? 'Contacto:' :
-        currentLang === 'it' ? 'Contatto:' :
-        currentLang === 'ar' ? 'الاتصال:' :
-        currentLang === 'zh' ? '联系人:' : 'Contact:'}*
-• ${currentLang === 'en' ? 'Name:' : 
-   currentLang === 'de' ? 'Name:' :
-   currentLang === 'es' ? 'Nombre:' :
-   currentLang === 'it' ? 'Nome:' :
-   currentLang === 'ar' ? 'الاسم:' :
-   currentLang === 'zh' ? '姓名:' : 'Nom:'} ${formData.fullName}
-• WhatsApp: ${formData.phone}
-
-🌍 *${currentLang === 'en' ? 'Trip Info:' : 
-        currentLang === 'de' ? 'Reiseinfo:' :
-        currentLang === 'es' ? 'Info viaje:' :
-        currentLang === 'it' ? 'Info viaggio:' :
-        currentLang === 'ar' ? 'معلومات الرحلة:' :
-        currentLang === 'zh' ? '旅行信息:' : 'Info voyage:'}*
-• ${currentLang === 'en' ? 'Destination:' : 
-   currentLang === 'de' ? 'Ziel:' :
-   currentLang === 'es' ? 'Destino:' :
-   currentLang === 'it' ? 'Destinazione:' :
-   currentLang === 'ar' ? 'الوجهة:' :
-   currentLang === 'zh' ? '目的地:' : 'Destination:'} ${formData.destination}
-• ${currentLang === 'en' ? 'Dates:' : 
-   currentLang === 'de' ? 'Daten:' :
-   currentLang === 'es' ? 'Fechas:' :
-   currentLang === 'it' ? 'Date:' :
-   currentLang === 'ar' ? 'التواريخ:' :
-   currentLang === 'zh' ? '日期:' : 'Dates:'} ${formData.dates}
-
-💬 *${currentLang === 'en' ? 'Message:' : 
-        currentLang === 'de' ? 'Nachricht:' :
-        currentLang === 'es' ? 'Mensaje:' :
-        currentLang === 'it' ? 'Messaggio:' :
-        currentLang === 'ar' ? 'الرسالة:' :
-        currentLang === 'zh' ? '消息:' : 'Message:'}*
-${formData.message}
-
-📱 *${currentLang === 'en' ? 'Sent from website' : 
-        currentLang === 'de' ? 'Von Website gesendet' :
-        currentLang === 'es' ? 'Enviado desde sitio web' :
-        currentLang === 'it' ? 'Inviato dal sito web' :
-        currentLang === 'ar' ? 'مرسل من الموقع' :
-        currentLang === 'zh' ? '从网站发送' : 'Envoyé depuis le site'}*`;
-
-            // Encoder le message pour URL
-            const encodedMessage = encodeURIComponent(message);
-            
-            // Créer l'URL WhatsApp
-            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-            
-            // Ouvrir dans un nouvel onglet
-            window.open(whatsappURL, '_blank');
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+            function updateDots() {
+                const scrollLeft = grid.scrollLeft;
+                const cardWidth = cards[0].offsetWidth + 15;
+                const index = Math.round(scrollLeft / cardWidth);
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            }
+            grid.addEventListener('scroll', () => {
+                clearTimeout(grid._scrollTimer);
+                grid._scrollTimer = setTimeout(updateDots, 80);
+            }, { passive: true });
         }
 
-        // Formulaire simplifié
+        // ===== ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('fade-in');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== WHATSAPP =====
+        const whatsappNumber = "261325539635";
+
+        function sendToWhatsApp(formData) {
+            const message = `📋 *NOUVELLE DEMANDE - ISLAND MADA TRAVEL* 📋
+
+👤 *Contact:*
+• Nom: ${formData.fullName}
+• WhatsApp: ${formData.phone}
+
+🌍 *Info voyage:*
+• Destination: ${formData.destination}
+• Dates: ${formData.dates}
+
+💬 *Message:*
+${formData.message}
+
+📱 *Envoyé depuis le site*`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+        }
+
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Récupérer les données du formulaire simplifié
             const formData = {
                 fullName: document.getElementById('fullName').value,
                 phone: document.getElementById('phone').value,
-                destination: document.getElementById('destination').value || (currentLang === 'en' ? 'Not specified' :
-                    currentLang === 'de' ? 'Nicht angegeben' :
-                    currentLang === 'es' ? 'No especificado' :
-                    currentLang === 'it' ? 'Non specificato' :
-                    currentLang === 'ar' ? 'غير محدد' :
-                    currentLang === 'zh' ? '未指定' : 'Non spécifié'),
-                dates: document.getElementById('dates').value || (currentLang === 'en' ? 'Not specified' :
-                    currentLang === 'de' ? 'Nicht angegeben' :
-                    currentLang === 'es' ? 'No especificado' :
-                    currentLang === 'it' ? 'Non specificato' :
-                    currentLang === 'ar' ? 'غير محدد' :
-                    currentLang === 'zh' ? '未指定' : 'Non spécifié'),
+                destination: document.getElementById('destination').value || 'Non spécifié',
+                dates: document.getElementById('dates').value || 'Non spécifié',
                 message: document.getElementById('message').value
             };
-            
-            // Messages de confirmation multilingues
-            const confirmationMessages = {
-                fr: 'Le formulaire va être envoyé sur WhatsApp. Assurez-vous que WhatsApp est installé sur votre appareil.',
-                en: 'The form will be sent via WhatsApp. Make sure WhatsApp is installed on your device.',
-                de: 'Das Formular wird über WhatsApp gesendet. Stellen Sie sicher, dass WhatsApp auf Ihrem Gerät installiert ist.',
-                es: 'El formulario se enviará por WhatsApp. Asegúrese de que WhatsApp esté instalado en su dispositivo.',
-                it: 'Il modulo verrà inviato tramite WhatsApp. Assicurati che WhatsApp sia installato sul tuo dispositivo.',
-                ar: 'سيتم إرسال النموذج عبر واتساب. تأكد من تثبيت واتساب على جهازك.',
-                zh: '表格将通过WhatsApp发送。请确保您的设备上安装了WhatsApp。'
-            };
-
-            const successMessages = {
-                fr: '✅ Demande envoyée! Vous allez être redirigé vers WhatsApp.',
-                en: '✅ Request sent! You will be redirected to WhatsApp.',
-                de: '✅ Anfrage gesendet! Sie werden zu WhatsApp weitergeleitet.',
-                es: '✅ ¡Solicitud enviada! Será redirigido a WhatsApp.',
-                it: '✅ Richiesta inviata! Verrai reindirizzato a WhatsApp.',
-                ar: '✅ تم إرسال الطلب! سيتم تحويلك إلى واتساب.',
-                zh: '✅ 请求已发送！您将被重定向到WhatsApp。'
-            };
-            
-            if (confirm(confirmationMessages[currentLang] || confirmationMessages['fr'])) {
+            if (confirm('Le formulaire va être envoyé sur WhatsApp. Assurez-vous que WhatsApp est installé sur votre appareil.')) {
                 sendToWhatsApp(formData);
-                
-                // Réinitialiser le formulaire
                 this.reset();
-                
-                // Message de succès
-                setTimeout(() => {
-                    alert(successMessages[currentLang] || successMessages['fr']);
-                }, 500);
+                setTimeout(() => alert('✅ Demande envoyée! Vous allez être redirigé vers WhatsApp.'), 500);
             }
         });
 
-        // Initialisation
+        // ===== INITIALISATION =====
         document.addEventListener('DOMContentLoaded', () => {
-            loadLanguage();
+            const savedLang = localStorage.getItem('islandMadaLang') || 'fr';
+            changeLanguage(savedLang);
             document.getElementById('currentYear').textContent = new Date().getFullYear();
-            
-            // Animation initiale
-            document.querySelectorAll('.fade-in').forEach((el, index) => {
-                el.style.animationDelay = `${index * 0.1}s`;
+
+            // Build dots for all galleries
+            regionGalleries.forEach(gallery => {
+                const grid = gallery.querySelector('.gallery-grid');
+                const dots = gallery.querySelector('.carousel-dots');
+                if (grid && dots) buildDots(grid, dots);
             });
+
+            // If URL parameter exists, activate that region
+            if (regionFromURL && document.getElementById(`${regionFromURL}-gallery`)) {
+                activateRegion(regionFromURL);
+            }
+        });
+
+        document.addEventListener('submit', (e) => {
+            if (e.target.tagName === 'FORM') e.preventDefault();
         });
     </script>
 </body>
-
 </html>
-
-
-
-
